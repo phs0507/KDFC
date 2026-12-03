@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Render README figures from the aggregated JSON results in results/.
+
+Static PNGs (light surface). Palette: validated reference categorical slots (blue, orange,
+aqua; max 3 series per chart) and a single-hue blue ramp for magnitudes.
+"""
+
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT / "results"
+OUT = ROOT / "assets"
+S1, S2, S3 = "#257de0", "#f47230", "#00b894"
+TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
+BLUES = LinearSegmentedColormap.from_list(
+    "kdfc_blues", ["#f5f9ff", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"])
+MODELS = ("RawNet2", "RawGAT-ST", "AASIST", "SSL-AASIST")
+KNOWN = ("GPT-SoVITS", "XTTS", "Zonos", "Fish-Speech", "RVC", "SeedVC")
+UNSEEN = ("OpenVoice", "Chatterbox", "CosyVoice", "FreeVC", "Diff-HierVC", "Tacotron2", "SuperTonic",
+          "ElevenLabs", "Typecast")
+ATTACKS = KNOWN + UNSEEN
+
+plt.rcParams.update({"font.size": 9, "axes.edgecolor": TEXT2, "axes.labelcolor": TEXT, "xtick.color": TEXT2,
+                     "ytick.color": TEXT2, "text.color": TEXT, "axes.titleweight": "bold",
+                     "axes.titlesize": 10, "figure.dpi": 150, "savefig.bbox": "tight"})
+
+
+def heat(ax, m, rows, cols, title, vmax=50):
+    ax.imshow(m, cmap=BLUES, vmin=0, vmax=vmax, aspect="auto")
+    for i in range(m.shape[0]):
+        for j in range(m.shape[1]):
+            v = m[i, j]
+            ax.text(j, i, f"{v:.0f}" if v >= 10 else f"{v:.1f}", ha="center", va="center", fontsize=7,
+                    color="white" if v > vmax * 0.55 else TEXT)
+    ax.set_xticks(range(len(cols)), cols)
+    ax.set_yticks(range(len(rows)), rows)
+    ax.axhline(len(KNOWN) - 0.5, color="white", lw=2)
+    ax.set_title(title)
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+
+
+def fig_per_generator():
+    d = json.load(open(RES / "per_generator.json"))
+    conds = ("Clean", "Codec", "RIR", "Both")
+    fig, axes = plt.subplots(1, 4, figsize=(11, 4.6), sharey=True)
+    for ax, model in zip(axes, MODELS):
+        m = np.array([[next(x["eer"] for x in d if x["model"] == model and x["condition"] == c and x["attack"] == a)
+                       for c in conds] for a in ATTACKS])
+        heat(ax, m, ATTACKS, conds, model)
+    axes[0].set_ylabel("Generator (known: top 6, unseen: bottom 9)")
+    fig.suptitle("Per-generator EER (%) by processing condition (KDFC eval, 101,897 common trials)",
+                 x=0.02, ha="left", fontweight="bold")
+    fig.savefig(OUT / "per_generator_eer.png")
+
+
+def fig_factor(fname, field, levels, labels, cond, title):
+    d = json.load(open(RES / fname))
+    fig, axes = plt.subplots(1, 4, figsize=(11, 4.6), sharey=True)
+    for ax, model in zip(axes, MODELS):
+        m = np.array([[next(x["eer"] for x in d if x["model"] == model and x["attack"] == a and x["factor"] == f)
+                       for f in levels] for a in ATTACKS])
+        heat(ax, m, ATTACKS, labels, model)
+        ax.tick_params(axis="x", rotation=45)
+    fig.suptitle(title, x=0.02, ha="left", fontweight="bold")
+    fig.savefig(OUT / f"attack_x_{field}.png")
+
+
+def fig_fixed_threshold():
+    d = json.load(open(RES / "fixed_threshold.json"))
+    conds = ("Clean", "Codec", "RIR", "Both")
+    fig, axes = plt.subplots(1, 4, figsize=(11, 2.9), sharey=True)
+    w = 0.26
+    for ax, model in zip(axes, MODELS):
+        rows = [next(x for x in d if x["model"] == model and x["condition"] == c) for c in conds]
+        x = np.arange(len(conds))
+        for k, (key, col, lab) in enumerate((("frr", S1, "FRR (bona fide rejected)"),
+                                             ("far_known_macro", S2, "FAR known attacks"),
+                                             ("far_unseen_macro", S3, "FAR unseen attacks"))):
+            ax.bar(x + (k - 1) * w, [r[key] for r in rows], w - 0.03, color=col, label=lab, zorder=3)
+        ax.set_xticks(x, conds)
+        ax.set_title(model)
+        ax.grid(axis="y", color=GRID, zorder=0)
+        for s in ("top", "right"):
+            ax.spines[s].set_visible(False)
+    axes[0].set_ylabel("Error rate (%)")
+    axes[0].legend(frameon=False, loc="upper left", fontsize=8)
+    fig.suptitle("Errors at the development-set EER threshold: processing mainly causes bona fide rejection",
+                 x=0.02, y=1.06, ha="left", fontweight="bold")
+    fig.savefig(OUT / "fixed_threshold_errors.png")
+
+
+def fig_bootstrap():
+    d = json.load(open(RES / "speaker_bootstrap.json"))["pairs"]
+    conds = ("Clean", "Codec", "RIR", "Both")
+    labels = [f"{c}-{g}" for c in conds for g in "KU"]
+    fig, ax = plt.subplots(figsize=(7.5, 3.2))
+    y = np.arange(len(labels))
+    for k, (pair, col, lab) in enumerate((("M+K - M+M", S1, "no augmentation"),
+                                          ("M+K aug - M+M aug", S2, "matched channel augmentation"))):
+        vals = [d[pair][c][g] for c in conds for g in "KU"]
+        mid = [v["diff"] for v in vals]
+        lo = [v["diff"] - v["ci95"][0] for v in vals]
+        hi = [v["ci95"][1] - v["diff"] for v in vals]
+        ax.errorbar(mid, y + (k - 0.5) * 0.28, xerr=[lo, hi], fmt="o", ms=5, color=col, ecolor=col,
+                    elinewidth=2, capsize=0, label=lab)
+    ax.axvline(0, color=TEXT2, lw=1)
+    ax.set_yticks(y, labels)
+    ax.invert_yaxis()
+    ax.set_xlabel("EER difference, M+K − M+M (percentage points; negative = KDFC data helps)")
+    ax.grid(axis="x", color=GRID)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    ax.legend(frameon=False, fontsize=8, ncol=2, loc="upper left", bbox_to_anchor=(0, 1.13))
+    ax.set_title("Equal-budget adaptation: speaker-cluster bootstrap 95% CIs (28 speakers, B=2000)", loc="left",
+                 pad=24)
+    fig.savefig(OUT / "adaptation_bootstrap_ci.png")
+
+
+def fig_speechfake():
+    d = json.load(open(RES / "speechfake_decomposition.json"))
+    names = [("T5_KDFC", "KDFC"), ("T5_ASV5", "ASV5"), ("M0", "MLAAD (M0)"), ("T5_19LA", "19LA"),
+             ("MplusM", "M+M"), ("MplusK", "M+K"), ("MplusM_aug", "M+M aug"), ("MplusK_aug", "M+K aug")]
+    names = [(k, v) for k, v in names if k in d]
+    fig, ax = plt.subplots(figsize=(9, 3.2))
+    x = np.arange(len(names))
+    w = 0.26
+    for k, (key, col, lab) in enumerate((("speechfake", S1, "SpeechFake-KO (CV real vs SF fake)"),
+                                         ("kdfc_bona_vs_sf_spoof", S2, "KDFC real vs SF fake"),
+                                         ("cv_bona_vs_kdfc_spoof", S3, "CV real vs KDFC fake"))):
+        ax.bar(x + (k - 1) * w, [d[n][key] for n, _ in names], w - 0.03, color=col, label=lab, zorder=3)
+    ax.set_xticks(x, [v for _, v in names])
+    ax.axvline(3.5, color=TEXT2, lw=1, ls=":")
+    ax.text(1.5, -0.2, "single-source training", transform=ax.get_xaxis_transform(), ha="center", color=TEXT2)
+    ax.text(5.5, -0.2, "equal-budget adaptation from M0", transform=ax.get_xaxis_transform(), ha="center", color=TEXT2)
+    ax.set_ylabel("Pooled EER (%)")
+    ax.grid(axis="y", color=GRID, zorder=0)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.18))
+    ax.set_title("SpeechFake-KO zero-shot: swapping one class at a time locates the failure", loc="left", pad=34)
+    fig.savefig(OUT / "speechfake_decomposition.png")
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    fig_per_generator()
+    fig_factor("attack_x_codec.json", "codec", ("aac", "mp3", "opus", "vorbis", "amrwb", "speex", "encodec", "dac"),
+               ("AAC", "MP3", "Opus", "Vorbis", "AMR-WB", "Speex", "EnCodec", "DAC"), "Codec",
+               "Attack × codec EER (%) under the Codec condition")
+    fig_factor("attack_x_rir.json", "rir", ("sim", "meas-A", "meas-B", "meas-C"),
+               ("Sim.", "Meas. A", "Meas. B", "Meas. C"), "RIR",
+               "Attack × RIR EER (%) under the RIR condition (measured A/B/C = wet .15–.30/.30–.45/.45–.60)")
+    fig_fixed_threshold()
+    fig_bootstrap()
+    fig_speechfake()
+    print(sorted(p.name for p in OUT.glob("*.png")))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,5186 @@
+[
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "aac",
+  "eer": 27.88589730338637,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "mp3",
+  "eer": 26.915176579718946,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "opus",
+  "eer": 27.65693830797994,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "vorbis",
+  "eer": 28.000376801089583,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "amrwb",
+  "eer": 30.41644291346317,
+  "n_bona": 910,
+  "n_spoof": 839
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "speex",
+  "eer": 41.453260684488335,
+  "n_bona": 910,
+  "n_spoof": 839
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "encodec",
+  "eer": 36.811869185969904,
+  "n_bona": 910,
+  "n_spoof": 834
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "dac",
+  "eer": 26.471793998611638,
+  "n_bona": 910,
+  "n_spoof": 839
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "aac",
+  "eer": 29.62058006797623,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "mp3",
+  "eer": 30.73599972635369,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "opus",
+  "eer": 29.62058006797623,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "vorbis",
+  "eer": 30.861705998140447,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "amrwb",
+  "eer": 33.11069949880148,
+  "n_bona": 910,
+  "n_spoof": 706
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "speex",
+  "eer": 47.154997976527724,
+  "n_bona": 910,
+  "n_spoof": 706
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "encodec",
+  "eer": 33.16564455374654,
+  "n_bona": 910,
+  "n_spoof": 706
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "dac",
+  "eer": 29.211192998618152,
+  "n_bona": 910,
+  "n_spoof": 668
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "aac",
+  "eer": 28.43371458128295,
+  "n_bona": 911,
+  "n_spoof": 851
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "mp3",
+  "eer": 29.073868405759672,
+  "n_bona": 911,
+  "n_spoof": 850
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "opus",
+  "eer": 29.115549473016188,
+  "n_bona": 911,
+  "n_spoof": 851
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "vorbis",
+  "eer": 29.983534577387484,
+  "n_bona": 911,
+  "n_spoof": 850
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "amrwb",
+  "eer": 30.96509372979961,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "speex",
+  "eer": 39.88623141564318,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "encodec",
+  "eer": 35.73949579831933,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "dac",
+  "eer": 27.55591467356173,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "aac",
+  "eer": 29.32691235538552,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "mp3",
+  "eer": 30.272342302383958,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "opus",
+  "eer": 29.10427605414634,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "vorbis",
+  "eer": 31.60816010981904,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "amrwb",
+  "eer": 33.74172103291742,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "speex",
+  "eer": 42.09361744350458,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "encodec",
+  "eer": 42.53913129759631,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "dac",
+  "eer": 29.231637437055046,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "aac",
+  "eer": 27.577523036973446,
+  "n_bona": 911,
+  "n_spoof": 826
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "mp3",
+  "eer": 27.24777966270831,
+  "n_bona": 911,
+  "n_spoof": 825
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "opus",
+  "eer": 27.632407779015157,
+  "n_bona": 911,
+  "n_spoof": 826
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "vorbis",
+  "eer": 29.83774074443668,
+  "n_bona": 911,
+  "n_spoof": 825
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "amrwb",
+  "eer": 33.947718947718954,
+  "n_bona": 910,
+  "n_spoof": 825
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "speex",
+  "eer": 40.86380286380287,
+  "n_bona": 910,
+  "n_spoof": 825
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "encodec",
+  "eer": 37.83011509038906,
+  "n_bona": 910,
+  "n_spoof": 803
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "dac",
+  "eer": 25.705627705627705,
+  "n_bona": 910,
+  "n_spoof": 825
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "aac",
+  "eer": 29.53672288194791,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "mp3",
+  "eer": 30.27976775088105,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "opus",
+  "eer": 29.995496299875523,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "vorbis",
+  "eer": 30.05038104191724,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "amrwb",
+  "eer": 36.942399705557605,
+  "n_bona": 910,
+  "n_spoof": 836
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "speex",
+  "eer": 35.05139597244861,
+  "n_bona": 910,
+  "n_spoof": 836
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "encodec",
+  "eer": 36.045930117786405,
+  "n_bona": 910,
+  "n_spoof": 835
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "dac",
+  "eer": 28.996512469566362,
+  "n_bona": 910,
+  "n_spoof": 835
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "aac",
+  "eer": 25.112159934520783,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "mp3",
+  "eer": 25.225116685854015,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "opus",
+  "eer": 25.112159934520783,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "vorbis",
+  "eer": 24.831361689812603,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "amrwb",
+  "eer": 23.827838827838825,
+  "n_bona": 910,
+  "n_spoof": 861
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "speex",
+  "eer": 28.57142857142857,
+  "n_bona": 910,
+  "n_spoof": 861
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "encodec",
+  "eer": 36.58938622353256,
+  "n_bona": 910,
+  "n_spoof": 861
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "dac",
+  "eer": 23.502427804753385,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "aac",
+  "eer": 31.733400976370675,
+  "n_bona": 911,
+  "n_spoof": 608
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "mp3",
+  "eer": 32.93988719241487,
+  "n_bona": 911,
+  "n_spoof": 607
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "opus",
+  "eer": 31.100751025811203,
+  "n_bona": 911,
+  "n_spoof": 607
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "vorbis",
+  "eer": 33.735942001204386,
+  "n_bona": 911,
+  "n_spoof": 607
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "amrwb",
+  "eer": 36.253779169759405,
+  "n_bona": 910,
+  "n_spoof": 607
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "speex",
+  "eer": 50.42571102702899,
+  "n_bona": 910,
+  "n_spoof": 607
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "encodec",
+  "eer": 41.25071517351589,
+  "n_bona": 910,
+  "n_spoof": 557
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "dac",
+  "eer": 31.11781957745714,
+  "n_bona": 910,
+  "n_spoof": 607
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "aac",
+  "eer": 33.83571748006435,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "mp3",
+  "eer": 34.429576196864886,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "opus",
+  "eer": 33.351628247347236,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "vorbis",
+  "eer": 34.429576196864886,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "amrwb",
+  "eer": 40.997150997150996,
+  "n_bona": 910,
+  "n_spoof": 378
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "speex",
+  "eer": 50.05494505494505,
+  "n_bona": 910,
+  "n_spoof": 378
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "encodec",
+  "eer": 41.848193357888654,
+  "n_bona": 910,
+  "n_spoof": 361
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "dac",
+  "eer": 33.11671087533157,
+  "n_bona": 910,
+  "n_spoof": 377
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "aac",
+  "eer": 34.13017594558277,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "mp3",
+  "eer": 34.24732718824715,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "opus",
+  "eer": 35.880062826967475,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "vorbis",
+  "eer": 35.23942187160388,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "amrwb",
+  "eer": 43.16447891260859,
+  "n_bona": 910,
+  "n_spoof": 802
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "speex",
+  "eer": 44.86147269189663,
+  "n_bona": 910,
+  "n_spoof": 802
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "encodec",
+  "eer": 44.19588123958304,
+  "n_bona": 910,
+  "n_spoof": 778
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "dac",
+  "eer": 34.17020635225124,
+  "n_bona": 910,
+  "n_spoof": 802
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "aac",
+  "eer": 36.777193181674804,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "mp3",
+  "eer": 37.955637987811805,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "opus",
+  "eer": 37.4257864359685,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "vorbis",
+  "eer": 38.84171464700629,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "amrwb",
+  "eer": 43.854023214637024,
+  "n_bona": 910,
+  "n_spoof": 782
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "speex",
+  "eer": 39.77502037604339,
+  "n_bona": 910,
+  "n_spoof": 782
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "encodec",
+  "eer": 39.57323401049145,
+  "n_bona": 910,
+  "n_spoof": 773
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "dac",
+  "eer": 35.634365634365636,
+  "n_bona": 910,
+  "n_spoof": 715
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "aac",
+  "eer": 28.897497074325734,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "mp3",
+  "eer": 28.66966383581492,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "opus",
+  "eer": 28.897497074325734,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "vorbis",
+  "eer": 29.977631389666115,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "amrwb",
+  "eer": 36.78720806380381,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "speex",
+  "eer": 50.45618683916556,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "encodec",
+  "eer": 32.97287818564414,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "dac",
+  "eer": 27.78998778998779,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "aac",
+  "eer": 29.305388915834886,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "mp3",
+  "eer": 28.853291808133154,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "opus",
+  "eer": 28.514218977356855,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "vorbis",
+  "eer": 30.322607408163787,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "amrwb",
+  "eer": 29.547661640684897,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "speex",
+  "eer": 41.86429849220547,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "encodec",
+  "eer": 36.271403015589065,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "dac",
+  "eer": 26.83682596473294,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "aac",
+  "eer": 28.4043373779927,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "mp3",
+  "eer": 28.84910157138478,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "opus",
+  "eer": 28.84910157138478,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "vorbis",
+  "eer": 30.07220310321298,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "amrwb",
+  "eer": 33.09251559251559,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "speex",
+  "eer": 43.26997326997327,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "encodec",
+  "eer": 41.01310752381778,
+  "n_bona": 910,
+  "n_spoof": 887
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "dac",
+  "eer": 27.82443599241795,
+  "n_bona": 910,
+  "n_spoof": 887
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "aac",
+  "eer": 28.444619504889,
+  "n_bona": 911,
+  "n_spoof": 889
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "mp3",
+  "eer": 28.84910157138478,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "opus",
+  "eer": 29.11138577491206,
+  "n_bona": 911,
+  "n_spoof": 889
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "vorbis",
+  "eer": 29.961012054864966,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "amrwb",
+  "eer": 32.202504702504704,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "speex",
+  "eer": 48.10872685872686,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "encodec",
+  "eer": 39.5437332937333,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "dac",
+  "eer": 27.58625383625384,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "aac",
+  "eer": 28.730225037825402,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "mp3",
+  "eer": 29.08748907130094,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "opus",
+  "eer": 28.854207997001563,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "vorbis",
+  "eer": 30.056983212131744,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "amrwb",
+  "eer": 33.187345971376374,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "speex",
+  "eer": 41.08388439273588,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "encodec",
+  "eer": 37.02203100730126,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "dac",
+  "eer": 27.862113213840104,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "aac",
+  "eer": 30.737832265695076,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "mp3",
+  "eer": 31.113189337545595,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "opus",
+  "eer": 30.915843540954956,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "vorbis",
+  "eer": 31.93460781804443,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "amrwb",
+  "eer": 35.52524012461154,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "speex",
+  "eer": 44.154195909045974,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "encodec",
+  "eer": 39.25094800264399,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "dac",
+  "eer": 29.731003758616833,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "aac",
+  "eer": 29.307290790848366,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "mp3",
+  "eer": 29.966245212455377,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "opus",
+  "eer": 29.198835480903256,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "vorbis",
+  "eer": 30.725744133322387,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "amrwb",
+  "eer": 34.28475017474511,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "speex",
+  "eer": 42.52660111948116,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "encodec",
+  "eer": 37.36362145317369,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "dac",
+  "eer": 28.68293264844989,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "aac",
+  "eer": 25.486537865238663,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "mp3",
+  "eer": 24.456222385909733,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "opus",
+  "eer": 24.685181381316163,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "vorbis",
+  "eer": 24.341742888206518,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "amrwb",
+  "eer": 23.84202805537728,
+  "n_bona": 910,
+  "n_spoof": 839
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "speex",
+  "eer": 28.702995455081272,
+  "n_bona": 910,
+  "n_spoof": 839
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "encodec",
+  "eer": 34.74872848973568,
+  "n_bona": 910,
+  "n_spoof": 834
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "dac",
+  "eer": 23.49840862355761,
+  "n_bona": 910,
+  "n_spoof": 839
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "aac",
+  "eer": 30.861705998140447,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "mp3",
+  "eer": 29.62058006797623,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "opus",
+  "eer": 30.73599972635369,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "vorbis",
+  "eer": 30.987412269927205,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "amrwb",
+  "eer": 24.379105313949506,
+  "n_bona": 910,
+  "n_spoof": 706
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "speex",
+  "eer": 25.927372910375745,
+  "n_bona": 910,
+  "n_spoof": 706
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "encodec",
+  "eer": 33.59788936276188,
+  "n_bona": 910,
+  "n_spoof": 706
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "dac",
+  "eer": 30.54418635256959,
+  "n_bona": 910,
+  "n_spoof": 668
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "aac",
+  "eer": 33.25757390091852,
+  "n_bona": 911,
+  "n_spoof": 851
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "mp3",
+  "eer": 32.82230257635436,
+  "n_bona": 911,
+  "n_spoof": 850
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "opus",
+  "eer": 32.17993682127697,
+  "n_bona": 911,
+  "n_spoof": 851
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "vorbis",
+  "eer": 33.163427390714794,
+  "n_bona": 911,
+  "n_spoof": 850
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "amrwb",
+  "eer": 32.33031674208145,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "speex",
+  "eer": 38.01098901098901,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "encodec",
+  "eer": 35.62572721396251,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "dac",
+  "eer": 32.840336134453786,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "aac",
+  "eer": 35.225225671687646,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "mp3",
+  "eer": 34.00072601487215,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "opus",
+  "eer": 33.72320497159126,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "vorbis",
+  "eer": 34.44599861735051,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "amrwb",
+  "eer": 31.23644978046784,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "speex",
+  "eer": 34.96688413166969,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "encodec",
+  "eer": 39.754669709522986,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "dac",
+  "eer": 34.74412720462382,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "aac",
+  "eer": 33.677702973875924,
+  "n_bona": 911,
+  "n_spoof": 826
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "mp3",
+  "eer": 34.04457306323388,
+  "n_bona": 911,
+  "n_spoof": 825
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "opus",
+  "eer": 32.58406136459682,
+  "n_bona": 911,
+  "n_spoof": 826
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "vorbis",
+  "eer": 35.02338422645777,
+  "n_bona": 911,
+  "n_spoof": 825
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "amrwb",
+  "eer": 43.053613053613056,
+  "n_bona": 910,
+  "n_spoof": 825
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "speex",
+  "eer": 45.3040293040293,
+  "n_bona": 910,
+  "n_spoof": 825
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "encodec",
+  "eer": 40.98018419936228,
+  "n_bona": 910,
+  "n_spoof": 803
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "dac",
+  "eer": 33.601065601065606,
+  "n_bona": 910,
+  "n_spoof": 825
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "aac",
+  "eer": 38.86699772582839,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "mp3",
+  "eer": 38.17883759893697,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "opus",
+  "eer": 37.43579273000384,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "vorbis",
+  "eer": 39.38065588579772,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "amrwb",
+  "eer": 40.6645985593354,
+  "n_bona": 910,
+  "n_spoof": 836
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "speex",
+  "eer": 37.80062043219938,
+  "n_bona": 910,
+  "n_spoof": 836
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "encodec",
+  "eer": 43.49476870434954,
+  "n_bona": 910,
+  "n_spoof": 835
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "dac",
+  "eer": 39.540698822135944,
+  "n_bona": 910,
+  "n_spoof": 835
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "aac",
+  "eer": 29.96611297460003,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "mp3",
+  "eer": 29.853156223266797,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "opus",
+  "eer": 29.175415715267395,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "vorbis",
+  "eer": 29.514285969267096,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "amrwb",
+  "eer": 24.16689002054856,
+  "n_bona": 910,
+  "n_spoof": 861
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "speex",
+  "eer": 29.588582149557762,
+  "n_bona": 910,
+  "n_spoof": 861
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "encodec",
+  "eer": 34.61315107656571,
+  "n_bona": 910,
+  "n_spoof": 861
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "dac",
+  "eer": 26.271403015589062,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "aac",
+  "eer": 31.733400976370675,
+  "n_bona": 911,
+  "n_spoof": 608
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "mp3",
+  "eer": 30.167439152080465,
+  "n_bona": 911,
+  "n_spoof": 607
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "opus",
+  "eer": 30.304696217021686,
+  "n_bona": 911,
+  "n_spoof": 607
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "vorbis",
+  "eer": 30.82623689592876,
+  "n_bona": 911,
+  "n_spoof": 607
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "amrwb",
+  "eer": 28.206546336694604,
+  "n_bona": 910,
+  "n_spoof": 607
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "speex",
+  "eer": 32.43613881999384,
+  "n_bona": 910,
+  "n_spoof": 607
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "encodec",
+  "eer": 35.17667251958096,
+  "n_bona": 910,
+  "n_spoof": 557
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "dac",
+  "eer": 30.458659956188782,
+  "n_bona": 910,
+  "n_spoof": 607
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "aac",
+  "eer": 39.70954646036973,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "mp3",
+  "eer": 38.68648325289379,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "opus",
+  "eer": 39.467501844011174,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "vorbis",
+  "eer": 39.170572485610904,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "amrwb",
+  "eer": 40.16076516076516,
+  "n_bona": 910,
+  "n_spoof": 378
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "speex",
+  "eer": 40.997150997150996,
+  "n_bona": 910,
+  "n_spoof": 378
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "encodec",
+  "eer": 41.29645977291406,
+  "n_bona": 910,
+  "n_spoof": 361
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "dac",
+  "eer": 39.54149298976885,
+  "n_bona": 910,
+  "n_spoof": 377
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "aac",
+  "eer": 45.449555932541664,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "mp3",
+  "eer": 45.449555932541664,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "opus",
+  "eer": 46.441650615898396,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "vorbis",
+  "eer": 46.207348130569635,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "amrwb",
+  "eer": 45.50286371982133,
+  "n_bona": 910,
+  "n_spoof": 802
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "speex",
+  "eer": 49.00674138828752,
+  "n_bona": 910,
+  "n_spoof": 802
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "encodec",
+  "eer": 50.651007090595776,
+  "n_bona": 910,
+  "n_spoof": 778
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "dac",
+  "eer": 45.033706941437615,
+  "n_bona": 910,
+  "n_spoof": 802
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "aac",
+  "eer": 37.955637987811805,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "mp3",
+  "eer": 38.1931213927126,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "opus",
+  "eer": 41.02497781478818,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "vorbis",
+  "eer": 37.4257864359685,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "amrwb",
+  "eer": 36.820915657232796,
+  "n_bona": 910,
+  "n_spoof": 782
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "speex",
+  "eer": 35.28442146089205,
+  "n_bona": 910,
+  "n_spoof": 782
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "encodec",
+  "eer": 45.690260580299395,
+  "n_bona": 910,
+  "n_spoof": 773
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "dac",
+  "eer": 37.47752247752247,
+  "n_bona": 910,
+  "n_spoof": 715
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "aac",
+  "eer": 32.13790002034688,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "mp3",
+  "eer": 29.40804829338908,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "opus",
+  "eer": 30.82993246649568,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "vorbis",
+  "eer": 31.513432182028133,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "amrwb",
+  "eer": 35.591795910944846,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "speex",
+  "eer": 40.432546177227024,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "encodec",
+  "eer": 33.59805678954615,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "dac",
+  "eer": 28.474268048736135,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "aac",
+  "eer": 33.597056646159345,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "mp3",
+  "eer": 32.579838153830444,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "opus",
+  "eer": 31.16866208868353,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "vorbis",
+  "eer": 33.48403236923391,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "amrwb",
+  "eer": 35.592895476616405,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "speex",
+  "eer": 42.542806031178124,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "encodec",
+  "eer": 36.836825964732945,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "dac",
+  "eer": 30.90467671863021,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "aac",
+  "eer": 37.07581758487357,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "mp3",
+  "eer": 36.57616864943978,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "opus",
+  "eer": 34.129965585783374,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "vorbis",
+  "eer": 37.07581758487357,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "amrwb",
+  "eer": 34.593728343728344,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "speex",
+  "eer": 38.26502326502326,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "encodec",
+  "eer": 40.45653332011844,
+  "n_bona": 910,
+  "n_spoof": 887
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "dac",
+  "eer": 35.39242043187928,
+  "n_bona": 910,
+  "n_spoof": 887
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "aac",
+  "eer": 32.38897415539852,
+  "n_bona": 911,
+  "n_spoof": 889
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "mp3",
+  "eer": 31.295304635041187,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "opus",
+  "eer": 30.61093076867038,
+  "n_bona": 911,
+  "n_spoof": 889
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "vorbis",
+  "eer": 32.5184061668694,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "amrwb",
+  "eer": 32.202504702504704,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "speex",
+  "eer": 37.82001782001782,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "encodec",
+  "eer": 39.98873873873874,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "dac",
+  "eer": 30.97873972873973,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "aac",
+  "eer": 32.89595735594826,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "mp3",
+  "eer": 32.18720695121389,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "opus",
+  "eer": 31.890696165856454,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "vorbis",
+  "eer": 32.89043687974242,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "amrwb",
+  "eer": 32.58435191747075,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "speex",
+  "eer": 35.11881520739073,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "encodec",
+  "eer": 38.03366127994914,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "dac",
+  "eer": 32.46147045640106,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "aac",
+  "eer": 35.5571114153858,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "mp3",
+  "eer": 34.68990174279954,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "opus",
+  "eer": 34.79485923517998,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "vorbis",
+  "eer": 35.30399091337221,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "amrwb",
+  "eer": 34.75987836987297,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "speex",
+  "eer": 38.48593645659204,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "encodec",
+  "eer": 39.81196731701024,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "dac",
+  "eer": 33.83698781205469,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "aac",
+  "eer": 33.698953973907976,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "mp3",
+  "eer": 33.47679496065768,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "opus",
+  "eer": 32.16048742833978,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "vorbis",
+  "eer": 33.81012591782777,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "amrwb",
+  "eer": 33.84563470947814,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "speex",
+  "eer": 37.25299755078733,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "encodec",
+  "eer": 37.59291454813843,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "dac",
+  "eer": 33.077414284310834,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "aac",
+  "eer": 37.657409309341915,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "mp3",
+  "eer": 36.80116808337771,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "opus",
+  "eer": 36.80116808337771,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "vorbis",
+  "eer": 37.31397081623228,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "amrwb",
+  "eer": 42.42452422428584,
+  "n_bona": 910,
+  "n_spoof": 839
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "speex",
+  "eer": 48.371294974393905,
+  "n_bona": 910,
+  "n_spoof": 839
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "encodec",
+  "eer": 40.53851424355022,
+  "n_bona": 910,
+  "n_spoof": 834
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "dac",
+  "eer": 35.27741031316717,
+  "n_bona": 910,
+  "n_spoof": 839
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "aac",
+  "eer": 33.14743005693709,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "mp3",
+  "eer": 33.021723785150336,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "opus",
+  "eer": 33.88573089995429,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "vorbis",
+  "eer": 33.453727342552305,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "amrwb",
+  "eer": 30.320642530274256,
+  "n_bona": 910,
+  "n_spoof": 706
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "speex",
+  "eer": 33.417177723126734,
+  "n_bona": 910,
+  "n_spoof": 706
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "encodec",
+  "eer": 31.436665317685147,
+  "n_bona": 910,
+  "n_spoof": 706
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "dac",
+  "eer": 31.87717970652102,
+  "n_bona": 910,
+  "n_spoof": 668
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "aac",
+  "eer": 37.62687662606529,
+  "n_bona": 911,
+  "n_spoof": 851
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "mp3",
+  "eer": 37.4215793891651,
+  "n_bona": 911,
+  "n_spoof": 850
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "opus",
+  "eer": 37.8541549233097,
+  "n_bona": 911,
+  "n_spoof": 851
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "vorbis",
+  "eer": 36.966746303351194,
+  "n_bona": 911,
+  "n_spoof": 850
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "amrwb",
+  "eer": 41.533936651583716,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "speex",
+  "eer": 47.045895281189395,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "encodec",
+  "eer": 34.374272786037494,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "dac",
+  "eer": 37.38720103425986,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "aac",
+  "eer": 41.73656314966561,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "mp3",
+  "eer": 41.84788130028521,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "opus",
+  "eer": 40.84601794470889,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "vorbis",
+  "eer": 42.01408419294651,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "amrwb",
+  "eer": 45.48991640413762,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "speex",
+  "eer": 48.55207997420187,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "encodec",
+  "eer": 44.82164562300003,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "dac",
+  "eer": 39.365589264009124,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "aac",
+  "eer": 31.375002325624664,
+  "n_bona": 911,
+  "n_spoof": 826
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "mp3",
+  "eer": 32.60379868941888,
+  "n_bona": 911,
+  "n_spoof": 825
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "opus",
+  "eer": 32.182924333475974,
+  "n_bona": 911,
+  "n_spoof": 826
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "vorbis",
+  "eer": 33.467119049995006,
+  "n_bona": 911,
+  "n_spoof": 825
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "amrwb",
+  "eer": 40.57775557775558,
+  "n_bona": 910,
+  "n_spoof": 825
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "speex",
+  "eer": 44.49517149517149,
+  "n_bona": 910,
+  "n_spoof": 825
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "encodec",
+  "eer": 34.26614481409002,
+  "n_bona": 910,
+  "n_spoof": 803
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "dac",
+  "eer": 33.08391608391609,
+  "n_bona": 910,
+  "n_spoof": 825
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "aac",
+  "eer": 40.64228278509866,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "mp3",
+  "eer": 39.95412265820724,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "opus",
+  "eer": 39.21107778927411,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "vorbis",
+  "eer": 42.01367916848303,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "amrwb",
+  "eer": 41.86708028813292,
+  "n_bona": 910,
+  "n_spoof": 836
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "speex",
+  "eer": 40.77935222672065,
+  "n_bona": 910,
+  "n_spoof": 836
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "encodec",
+  "eer": 41.662499177469236,
+  "n_bona": 910,
+  "n_spoof": 835
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "dac",
+  "eer": 39.25610317825887,
+  "n_bona": 910,
+  "n_spoof": 835
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "aac",
+  "eer": 31.828305737973484,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "mp3",
+  "eer": 32.844916499972584,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "opus",
+  "eer": 33.012757993347535,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "vorbis",
+  "eer": 32.50604624597288,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "amrwb",
+  "eer": 34.1610828196194,
+  "n_bona": 910,
+  "n_spoof": 861
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "speex",
+  "eer": 37.88751898507996,
+  "n_bona": 910,
+  "n_spoof": 861
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "encodec",
+  "eer": 33.93504869114625,
+  "n_bona": 910,
+  "n_spoof": 861
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "dac",
+  "eer": 30.90467671863021,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "aac",
+  "eer": 40.29072664509793,
+  "n_bona": 911,
+  "n_spoof": 608
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "mp3",
+  "eer": 39.39060756595663,
+  "n_bona": 911,
+  "n_spoof": 607
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "opus",
+  "eer": 39.06120869403248,
+  "n_bona": 911,
+  "n_spoof": 607
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "vorbis",
+  "eer": 40.70820305365322,
+  "n_bona": 911,
+  "n_spoof": 607
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "amrwb",
+  "eer": 43.97143219219002,
+  "n_bona": 910,
+  "n_spoof": 607
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "speex",
+  "eer": 48.58554954106849,
+  "n_bona": 910,
+  "n_spoof": 607
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "encodec",
+  "eer": 41.65002860694064,
+  "n_bona": 910,
+  "n_spoof": 557
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "dac",
+  "eer": 38.03899560077484,
+  "n_bona": 910,
+  "n_spoof": 607
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "aac",
+  "eer": 42.59157620848071,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "mp3",
+  "eer": 42.88850556688097,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "opus",
+  "eer": 42.05260223372188,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "vorbis",
+  "eer": 42.59157620848071,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "amrwb",
+  "eer": 44.232804232804234,
+  "n_bona": 910,
+  "n_spoof": 378
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "speex",
+  "eer": 45.74074074074074,
+  "n_bona": 910,
+  "n_spoof": 378
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "encodec",
+  "eer": 40.19299260296491,
+  "n_bona": 910,
+  "n_spoof": 361
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "dac",
+  "eer": 41.05153467222433,
+  "n_bona": 910,
+  "n_spoof": 377
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "aac",
+  "eer": 47.43374529925512,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "mp3",
+  "eer": 46.32449937323402,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "opus",
+  "eer": 49.94142437866781,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "vorbis",
+  "eer": 46.32449937323402,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "amrwb",
+  "eer": 49.12403058288345,
+  "n_bona": 910,
+  "n_spoof": 802
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "speex",
+  "eer": 52.97977583513743,
+  "n_bona": 910,
+  "n_spoof": 802
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "encodec",
+  "eer": 51.4212265883217,
+  "n_bona": 910,
+  "n_spoof": 778
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "dac",
+  "eer": 44.91641774684169,
+  "n_bona": 910,
+  "n_spoof": 802
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "aac",
+  "eer": 38.72297294455589,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "mp3",
+  "eer": 38.1931213927126,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "opus",
+  "eer": 40.49512626294488,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "vorbis",
+  "eer": 38.549346500063784,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "amrwb",
+  "eer": 38.238526179702646,
+  "n_bona": 910,
+  "n_spoof": 782
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "speex",
+  "eer": 34.63505803659256,
+  "n_bona": 910,
+  "n_spoof": 782
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "encodec",
+  "eer": 42.71903387686052,
+  "n_bona": 910,
+  "n_spoof": 773
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "dac",
+  "eer": 37.04795204795205,
+  "n_bona": 910,
+  "n_spoof": 715
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "aac",
+  "eer": 33.16314959364555,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "mp3",
+  "eer": 34.24328390898593,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "opus",
+  "eer": 33.7876174319643,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "vorbis",
+  "eer": 33.7876174319643,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "amrwb",
+  "eer": 41.116826435975376,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "speex",
+  "eer": 44.589016184760865,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "encodec",
+  "eer": 22.21001221001221,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "dac",
+  "eer": 34.96661730704284,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "aac",
+  "eer": 39.63897327240702,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "mp3",
+  "eer": 38.50873050315268,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "opus",
+  "eer": 37.43662726878207,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "vorbis",
+  "eer": 40.937125060628496,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "amrwb",
+  "eer": 44.972527472527474,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "speex",
+  "eer": 50.0,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "encodec",
+  "eer": 36.271403015589065,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "dac",
+  "eer": 37.68336314847943,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "aac",
+  "eer": 42.24549055092414,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "mp3",
+  "eer": 42.91263684101225,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "opus",
+  "eer": 40.856313228706206,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "vorbis",
+  "eer": 42.579063695968195,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "amrwb",
+  "eer": 48.331229581229586,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "speex",
+  "eer": 52.502475002475,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "encodec",
+  "eer": 44.296182960219035,
+  "n_bona": 910,
+  "n_spoof": 887
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "dac",
+  "eer": 39.23207007197988,
+  "n_bona": 910,
+  "n_spoof": 887
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "aac",
+  "eer": 38.55588303931822,
+  "n_bona": 911,
+  "n_spoof": 889
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "mp3",
+  "eer": 38.29891911670177,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "opus",
+  "eer": 37.77798905762466,
+  "n_bona": 911,
+  "n_spoof": 889
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "vorbis",
+  "eer": 38.521301213397805,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "amrwb",
+  "eer": 43.38122463122463,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "speex",
+  "eer": 45.60625185625186,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "encodec",
+  "eer": 40.32249282249282,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "dac",
+  "eer": 37.375012375012375,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "aac",
+  "eer": 37.03092737545554,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "mp3",
+  "eer": 36.94171231760075,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "opus",
+  "eer": 36.79684566235011,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "vorbis",
+  "eer": 37.53822114559339,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "amrwb",
+  "eer": 40.36897594602832,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "speex",
+  "eer": 43.77682861246734,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "encodec",
+  "eer": 37.84995699363869,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "dac",
+  "eer": 36.04123326335536,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "aac",
+  "eer": 39.38564703240646,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "mp3",
+  "eer": 39.28946897428994,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "opus",
+  "eer": 39.38018517219909,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "vorbis",
+  "eer": 39.61164208704038,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "amrwb",
+  "eer": 43.05885379201743,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "speex",
+  "eer": 45.83626513134521,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "encodec",
+  "eer": 39.22426904161634,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "dac",
+  "eer": 37.912959965437516,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "aac",
+  "eer": 37.98093096479519,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "mp3",
+  "eer": 37.4303803456614,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "opus",
+  "eer": 37.42986229760673,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "vorbis",
+  "eer": 38.17722851170003,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "amrwb",
+  "eer": 41.867927921580694,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "speex",
+  "eer": 44.50683869867268,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "encodec",
+  "eer": 38.6796785304248,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "dac",
+  "eer": 37.1282612661923,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "aac",
+  "eer": 19.19958551880146,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "mp3",
+  "eer": 19.77198300731753,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "opus",
+  "eer": 18.856147025691815,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "vorbis",
+  "eer": 17.770946804321174,
+  "n_bona": 911,
+  "n_spoof": 839
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "amrwb",
+  "eer": 20.35553838295197,
+  "n_bona": 910,
+  "n_spoof": 839
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "speex",
+  "eer": 20.983182490929806,
+  "n_bona": 910,
+  "n_spoof": 839
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "encodec",
+  "eer": 32.11110232692966,
+  "n_bona": 910,
+  "n_spoof": 834
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "GPT-SoVITS",
+  "factor": "dac",
+  "eer": 18.92611560072823,
+  "n_bona": 910,
+  "n_spoof": 839
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "aac",
+  "eer": 29.439989054147762,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "mp3",
+  "eer": 32.84113277132187,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "opus",
+  "eer": 30.48458718278019,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "vorbis",
+  "eer": 30.61029345456694,
+  "n_bona": 911,
+  "n_spoof": 706
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "amrwb",
+  "eer": 33.29141113843663,
+  "n_bona": 910,
+  "n_spoof": 706
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "speex",
+  "eer": 33.29141113843663,
+  "n_bona": 910,
+  "n_spoof": 706
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "encodec",
+  "eer": 42.63596177193911,
+  "n_bona": 910,
+  "n_spoof": 706
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "XTTS",
+  "factor": "dac",
+  "eer": 29.340988352964402,
+  "n_bona": 910,
+  "n_spoof": 668
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "aac",
+  "eer": 27.751879689549714,
+  "n_bona": 911,
+  "n_spoof": 851
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "mp3",
+  "eer": 30.60696067669658,
+  "n_bona": 911,
+  "n_spoof": 850
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "opus",
+  "eer": 30.9299061864327,
+  "n_bona": 911,
+  "n_spoof": 851
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "vorbis",
+  "eer": 29.756118034480533,
+  "n_bona": 911,
+  "n_spoof": 850
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "amrwb",
+  "eer": 32.21654815772463,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "speex",
+  "eer": 30.79638009049774,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "encodec",
+  "eer": 41.078862314156424,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Zonos",
+  "factor": "dac",
+  "eer": 27.387201034259856,
+  "n_bona": 910,
+  "n_spoof": 850
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "aac",
+  "eer": 20.534327122974034,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "mp3",
+  "eer": 22.370302274929195,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "opus",
+  "eer": 20.979599725452395,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "vorbis",
+  "eer": 19.53246376739772,
+  "n_bona": 911,
+  "n_spoof": 886
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "amrwb",
+  "eer": 23.71914766948627,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "speex",
+  "eer": 22.773174906357752,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "encodec",
+  "eer": 44.82164562300003,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Fish-Speech",
+  "factor": "dac",
+  "eer": 19.76595639123856,
+  "n_bona": 910,
+  "n_spoof": 886
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "aac",
+  "eer": 29.995641114917753,
+  "n_bona": 911,
+  "n_spoof": 826
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "mp3",
+  "eer": 34.56142101586668,
+  "n_bona": 911,
+  "n_spoof": 825
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "opus",
+  "eer": 34.25479012234115,
+  "n_bona": 911,
+  "n_spoof": 826
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "vorbis",
+  "eer": 31.1630243156039,
+  "n_bona": 911,
+  "n_spoof": 825
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "amrwb",
+  "eer": 38.15684315684316,
+  "n_bona": 910,
+  "n_spoof": 825
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "speex",
+  "eer": 36.137529137529135,
+  "n_bona": 910,
+  "n_spoof": 825
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "encodec",
+  "eer": 56.80011769052865,
+  "n_bona": 910,
+  "n_spoof": 803
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "RVC",
+  "factor": "dac",
+  "eer": 31.125208125208125,
+  "n_bona": 910,
+  "n_spoof": 825
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "aac",
+  "eer": 29.766109590911714,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "mp3",
+  "eer": 33.37156445149397,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "opus",
+  "eer": 34.1146093204271,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "vorbis",
+  "eer": 30.509154459844858,
+  "n_bona": 911,
+  "n_spoof": 836
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "amrwb",
+  "eer": 34.19317524580683,
+  "n_bona": 910,
+  "n_spoof": 836
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "speex",
+  "eer": 30.52592144697408,
+  "n_bona": 910,
+  "n_spoof": 836
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "encodec",
+  "eer": 55.931104823320396,
+  "n_bona": 910,
+  "n_spoof": 835
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SeedVC",
+  "factor": "dac",
+  "eer": 29.455813647430418,
+  "n_bona": 910,
+  "n_spoof": 835
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "aac",
+  "eer": 14.390830359612988,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "mp3",
+  "eer": 15.914152868986742,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "opus",
+  "eer": 17.211561875694027,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "vorbis",
+  "eer": 13.826046602946821,
+  "n_bona": 911,
+  "n_spoof": 861
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "amrwb",
+  "eer": 17.673099258465115,
+  "n_bona": 910,
+  "n_spoof": 861
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "speex",
+  "eer": 16.827034753864023,
+  "n_bona": 910,
+  "n_spoof": 861
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "encodec",
+  "eer": 46.131510765657104,
+  "n_bona": 910,
+  "n_spoof": 861
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "OpenVoice",
+  "factor": "dac",
+  "eer": 13.502427804753387,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "aac",
+  "eer": 29.429505604021028,
+  "n_bona": 911,
+  "n_spoof": 608
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "mp3",
+  "eer": 29.508641408232172,
+  "n_bona": 911,
+  "n_spoof": 607
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "opus",
+  "eer": 28.98710072932509,
+  "n_bona": 911,
+  "n_spoof": 607
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "vorbis",
+  "eer": 28.13616117849386,
+  "n_bona": 911,
+  "n_spoof": 607
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "amrwb",
+  "eer": 29.99176276771005,
+  "n_bona": 910,
+  "n_spoof": 607
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "speex",
+  "eer": 30.184025200499665,
+  "n_bona": 910,
+  "n_spoof": 607
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "encodec",
+  "eer": 37.497484562116526,
+  "n_bona": 910,
+  "n_spoof": 557
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Chatterbox",
+  "factor": "dac",
+  "eer": 27.025544472002462,
+  "n_bona": 910,
+  "n_spoof": 607
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "aac",
+  "eer": 41.51362825896305,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "mp3",
+  "eer": 46.84848326450961,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "opus",
+  "eer": 45.23156134023313,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "vorbis",
+  "eer": 43.85668403231521,
+  "n_bona": 911,
+  "n_spoof": 378
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "amrwb",
+  "eer": 49.405779405779406,
+  "n_bona": 910,
+  "n_spoof": 378
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "speex",
+  "eer": 46.28001628001628,
+  "n_bona": 910,
+  "n_spoof": 378
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "encodec",
+  "eer": 49.62740860247785,
+  "n_bona": 910,
+  "n_spoof": 361
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "CosyVoice",
+  "factor": "dac",
+  "eer": 42.186434255399774,
+  "n_bona": 910,
+  "n_spoof": 377
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "aac",
+  "eer": 37.74710095101656,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "mp3",
+  "eer": 42.473271882471465,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "opus",
+  "eer": 40.84053624375114,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "vorbis",
+  "eer": 38.73919563437329,
+  "n_bona": 911,
+  "n_spoof": 803
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "amrwb",
+  "eer": 42.17122030089611,
+  "n_bona": 910,
+  "n_spoof": 802
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "speex",
+  "eer": 40.88843824504672,
+  "n_bona": 910,
+  "n_spoof": 802
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "encodec",
+  "eer": 49.76157518573971,
+  "n_bona": 910,
+  "n_spoof": 778
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "FreeVC",
+  "factor": "dac",
+  "eer": 40.65385985585487,
+  "n_bona": 910,
+  "n_spoof": 802
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "aac",
+  "eer": 29.222585316684256,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "mp3",
+  "eer": 32.46555158815275,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "opus",
+  "eer": 32.940518397954335,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "vorbis",
+  "eer": 30.930881674664555,
+  "n_bona": 911,
+  "n_spoof": 783
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "amrwb",
+  "eer": 34.8088867654085,
+  "n_bona": 910,
+  "n_spoof": 782
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "speex",
+  "eer": 33.27239256906776,
+  "n_bona": 910,
+  "n_spoof": 782
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "encodec",
+  "eer": 61.079851584379405,
+  "n_bona": 910,
+  "n_spoof": 773
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Diff-HierVC",
+  "factor": "dac",
+  "eer": 28.496503496503493,
+  "n_bona": 910,
+  "n_spoof": 715
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "aac",
+  "eer": 43.91375514017965,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "mp3",
+  "eer": 45.449555932541664,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "opus",
+  "eer": 44.65213959775381,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "vorbis",
+  "eer": 44.87997283626463,
+  "n_bona": 911,
+  "n_spoof": 847
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "amrwb",
+  "eer": 49.771906580417216,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "speex",
+  "eer": 52.504871015509316,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "encodec",
+  "eer": 43.5076507416933,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Tacotron2",
+  "factor": "dac",
+  "eer": 47.26703556490791,
+  "n_bona": 910,
+  "n_spoof": 846
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "aac",
+  "eer": 23.489520843438083,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "mp3",
+  "eer": 24.393715058841547,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "opus",
+  "eer": 22.304393332142038,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "vorbis",
+  "eer": 24.50673933576698,
+  "n_bona": 911,
+  "n_spoof": 860
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "amrwb",
+  "eer": 24.74635829286992,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "speex",
+  "eer": 25.70598006644518,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "encodec",
+  "eer": 35.93214924610273,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "SuperTonic",
+  "factor": "dac",
+  "eer": 23.502427804753385,
+  "n_bona": 910,
+  "n_spoof": 860
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "aac",
+  "eer": 28.73791052303676,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "mp3",
+  "eer": 33.24043719899922,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "opus",
+  "eer": 32.68448195725912,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "vorbis",
+  "eer": 30.29458519990902,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "amrwb",
+  "eer": 34.593728343728344,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "speex",
+  "eer": 29.032521532521532,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "encodec",
+  "eer": 46.577424829961465,
+  "n_bona": 910,
+  "n_spoof": 887
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "ElevenLabs",
+  "factor": "dac",
+  "eer": 28.547270091802226,
+  "n_bona": 910,
+  "n_spoof": 887
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "aac",
+  "eer": 29.94416449864733,
+  "n_bona": 911,
+  "n_spoof": 889
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "mp3",
+  "eer": 32.29602407017336,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "opus",
+  "eer": 32.055591020387,
+  "n_bona": 911,
+  "n_spoof": 889
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "vorbis",
+  "eer": 30.961731489997135,
+  "n_bona": 911,
+  "n_spoof": 888
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "amrwb",
+  "eer": 32.202504702504704,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "speex",
+  "eer": 34.48247698247698,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "encodec",
+  "eer": 46.162508662508664,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "Typecast",
+  "factor": "dac",
+  "eer": 29.47752697752698,
+  "n_bona": 910,
+  "n_spoof": 888
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "aac",
+  "eer": 26.114588681883742,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "mp3",
+  "eer": 28.920560699604305,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "opus",
+  "eer": 28.269939927187554,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "vorbis",
+  "eer": 26.55700013936919,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "amrwb",
+  "eer": 30.32211062520825,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "speex",
+  "eer": 29.08459986845419,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "encodec",
+  "eer": 45.563132424979045,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "K-macro",
+  "factor": "dac",
+  "eer": 26.00021385863826,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "aac",
+  "eer": 30.93211127728886,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "mp3",
+  "eer": 33.62109258587873,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "opus",
+  "eer": 32.9897649438333,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "vorbis",
+  "eer": 31.79244422052572,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "amrwb",
+  "eer": 35.04058293530883,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "speex",
+  "eer": 34.35308407171639,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "encodec",
+  "eer": 46.25306268673742,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "U-macro",
+  "factor": "dac",
+  "eer": 31.184336702611606,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "aac",
+  "eer": 29.41697698302076,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "mp3",
+  "eer": 32.16455572335794,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "opus",
+  "eer": 31.50234255113166,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "vorbis",
+  "eer": 30.067516055534455,
+  "n_bona": 911,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "amrwb",
+  "eer": 33.42760917166181,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "speex",
+  "eer": 32.08917284841024,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "encodec",
+  "eer": 46.04543217976054,
+  "n_bona": 910,
+  "n_spoof": 0
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "attack": "pooled",
+  "factor": "dac",
+  "eer": 29.539691896013736,
+  "n_bona": 910,
+  "n_spoof": 0
+ }
+]

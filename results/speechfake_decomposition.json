@@ -1,0 +1,66 @@
+{
+ "T5_KDFC": {
+  "kdfc_clean": 7.989223367241399,
+  "speechfake": 25.572,
+  "kdfc_bona_vs_sf_spoof": 1.6883163097199338,
+  "cv_bona_vs_kdfc_spoof": 40.4718920232949,
+  "cv_frr_at_kdfc_threshold": 89.12,
+  "kdfc_frr_at_kdfc_threshold": 7.990115321252059
+ },
+ "T5_19LA": {
+  "kdfc_clean": 31.260135692628456,
+  "speechfake": 70.088,
+  "kdfc_bona_vs_sf_spoof": 31.494842394288852,
+  "cv_bona_vs_kdfc_spoof": 68.8729003413907,
+  "cv_frr_at_kdfc_threshold": 89.32,
+  "kdfc_frr_at_kdfc_threshold": 31.260296540362436
+ },
+ "T5_ASV5": {
+  "kdfc_clean": 30.805330562683597,
+  "speechfake": 31.240000000000002,
+  "kdfc_bona_vs_sf_spoof": 20.023101592531578,
+  "cv_bona_vs_kdfc_spoof": 41.52609197467578,
+  "cv_frr_at_kdfc_threshold": 61.72,
+  "kdfc_frr_at_kdfc_threshold": 30.766062602965405
+ },
+ "M0": {
+  "kdfc_clean": 20.362379294041748,
+  "speechfake": 54.767999999999994,
+  "kdfc_bona_vs_sf_spoof": 12.560889621087313,
+  "cv_bona_vs_kdfc_spoof": 67.562883958864,
+  "cv_frr_at_kdfc_threshold": 94.92,
+  "kdfc_frr_at_kdfc_threshold": 20.359692476661177
+ },
+ "MplusM": {
+  "kdfc_clean": 19.41417363126472,
+  "speechfake": 45.196000000000005,
+  "kdfc_bona_vs_sf_spoof": 12.642075782537068,
+  "cv_bona_vs_kdfc_spoof": 58.396304947523056,
+  "cv_frr_at_kdfc_threshold": 89.64,
+  "kdfc_frr_at_kdfc_threshold": 19.41241076331686
+ },
+ "MplusK": {
+  "kdfc_clean": 14.68582283226169,
+  "speechfake": 52.69200000000001,
+  "kdfc_bona_vs_sf_spoof": 9.783424492037343,
+  "cv_bona_vs_kdfc_spoof": 62.4202578926786,
+  "cv_frr_at_kdfc_threshold": 93.84,
+  "kdfc_frr_at_kdfc_threshold": 14.689730917078528
+ },
+ "MplusM_aug": {
+  "kdfc_clean": 20.09613428669882,
+  "speechfake": 42.992,
+  "kdfc_bona_vs_sf_spoof": 12.457974739154311,
+  "cv_bona_vs_kdfc_spoof": 55.68078297908321,
+  "cv_frr_at_kdfc_threshold": 86.83999999999999,
+  "kdfc_frr_at_kdfc_threshold": 20.112575507962656
+ },
+ "MplusK_aug": {
+  "kdfc_clean": 16.33712789462003,
+  "speechfake": 41.432,
+  "kdfc_bona_vs_sf_spoof": 11.028081274025261,
+  "cv_bona_vs_kdfc_spoof": 51.83979960470548,
+  "cv_frr_at_kdfc_threshold": 85.52,
+  "kdfc_frr_at_kdfc_threshold": 16.33717737506864
+ }
+}

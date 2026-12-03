@@ -1,0 +1,52 @@
+{
+  "MLAAD_train": {
+    "audio_dir": "/",
+    "protocol": "protocols/MLAAD_8lang_4arch_natural/MLAAD_train.csv",
+    "format": "manifest"
+  },
+  "MLAAD_dev": {
+    "audio_dir": "/",
+    "protocol": "protocols/MLAAD_8lang_4arch_natural/MLAAD_dev.csv",
+    "format": "manifest"
+  },
+  "KDFC_clean": {
+    "audio_dir": "data/KDFC/eval/flac",
+    "protocol": "data/KDFC/INFO/KDFC_eval_info.txt",
+    "format": "asv"
+  },
+  "KDFC_codec": {
+    "audio_dir": "data/KDFC/eval_codec/flac",
+    "protocol": "data/KDFC/INFO/KDFC_eval_codec_info.txt",
+    "format": "asv"
+  },
+  "KDFC_rir": {
+    "audio_dir": "data/KDFC/eval_rir/flac",
+    "protocol": "data/KDFC/INFO/KDFC_eval_rir_info.txt",
+    "format": "asv"
+  },
+  "KDFC_both": {
+    "audio_dir": "data/KDFC/eval_both/flac",
+    "protocol": "data/KDFC/INFO/KDFC_eval_both_info.txt",
+    "format": "asv"
+  },
+  "19LA_eval": {
+    "audio_dir": "data/ASVspoof2019_LA/ASVspoof2019_LA_eval/flac",
+    "protocol": "data/ASVspoof2019_LA/ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.eval.trl.txt",
+    "format": "asv"
+  },
+  "21DF_eval": {
+    "audio_dir": "data/ASVspoof2021_DF/eval/flac",
+    "protocol": "protocols/external/21DF_eval_trials.txt",
+    "format": "asv"
+  },
+  "ASV5_eval": {
+    "audio_dir": "data/ASVspoof5/eval/flac",
+    "protocol": "protocols/external/ASV5_eval_trials.txt",
+    "format": "asv"
+  },
+  "ITW_eval": {
+    "audio_dir": "data/in_the_wild",
+    "protocol": "data/in_the_wild/meta.csv",
+    "format": "itw"
+  }
+}

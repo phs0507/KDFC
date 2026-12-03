@@ -1,0 +1,178 @@
+[
+ {
+  "model": "RawNet2",
+  "condition": "Clean",
+  "dev_threshold": -4.176060676574707,
+  "dev_eer": 0.30334239509270877,
+  "frr": 0.027457440966501923,
+  "far_known": 1.3097560357712867,
+  "far_unseen": 11.644903881030105,
+  "far_known_macro": 1.2425127151857784,
+  "far_unseen_macro": 14.89907824431144
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Codec",
+  "dev_threshold": -4.176060676574707,
+  "dev_eer": 0.30334239509270877,
+  "frr": 22.58374519494783,
+  "far_known": 2.905783700250804,
+  "far_unseen": 12.257889009793253,
+  "far_known_macro": 2.7736516849933146,
+  "far_unseen_macro": 14.526956715346632
+ },
+ {
+  "model": "RawNet2",
+  "condition": "RIR",
+  "dev_threshold": -4.176060676574707,
+  "dev_eer": 0.30334239509270877,
+  "frr": 33.95112575507962,
+  "far_known": 4.848884047323486,
+  "far_unseen": 15.513239027928908,
+  "far_known_macro": 4.954643221066934,
+  "far_unseen_macro": 17.730165083849414
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "dev_threshold": -4.176060676574707,
+  "dev_eer": 0.30334239509270877,
+  "frr": 47.22679846238331,
+  "far_known": 7.1922579991386515,
+  "far_unseen": 14.646354733405875,
+  "far_known_macro": 7.187402022386369,
+  "far_unseen_macro": 16.118445422579505
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Clean",
+  "dev_threshold": -0.5665663480758667,
+  "dev_eer": 0.11327199219294576,
+  "frr": 0.16474464579901155,
+  "far_known": 0.032933904187672586,
+  "far_unseen": 13.44758795792528,
+  "far_known_macro": 0.03206122436920091,
+  "far_unseen_macro": 13.169240245474231
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Codec",
+  "dev_threshold": -0.5665663480758667,
+  "dev_eer": 0.11327199219294576,
+  "frr": 33.88248215266337,
+  "far_known": 1.0032173891014111,
+  "far_unseen": 9.029742473703301,
+  "far_known_macro": 0.9567880994932129,
+  "far_unseen_macro": 9.683211140804346
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "RIR",
+  "dev_threshold": -0.5665663480758667,
+  "dev_eer": 0.11327199219294576,
+  "frr": 40.513454146073585,
+  "far_known": 4.025536442631672,
+  "far_unseen": 12.479143997098294,
+  "far_known_macro": 3.960473177773469,
+  "far_unseen_macro": 13.087727101211891
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "dev_threshold": -0.5665663480758667,
+  "dev_eer": 0.11327199219294576,
+  "frr": 57.67435475013729,
+  "far_known": 3.7316646821878248,
+  "far_unseen": 8.46209648168299,
+  "far_known_macro": 3.6425446785201343,
+  "far_unseen_macro": 9.024570147140963
+ },
+ {
+  "model": "AASIST",
+  "condition": "Clean",
+  "dev_threshold": -0.479326069355011,
+  "dev_eer": 0.11327199219294576,
+  "frr": 0.0,
+  "far_known": 0.5725432574164618,
+  "far_unseen": 19.377947043888284,
+  "far_known_macro": 0.5529360206485965,
+  "far_unseen_macro": 21.380891993168273
+ },
+ {
+  "model": "AASIST",
+  "condition": "Codec",
+  "dev_threshold": -0.479326069355011,
+  "dev_eer": 0.11327199219294576,
+  "frr": 36.07907742998353,
+  "far_known": 1.1552200238137462,
+  "far_unseen": 7.874501269495829,
+  "far_known_macro": 1.088751106107063,
+  "far_unseen_macro": 8.666253873579347
+ },
+ {
+  "model": "AASIST",
+  "condition": "RIR",
+  "dev_threshold": -0.479326069355011,
+  "dev_eer": 0.11327199219294576,
+  "frr": 43.355299286106536,
+  "far_known": 4.0964710054974285,
+  "far_unseen": 13.853826623141096,
+  "far_known_macro": 3.95322905464976,
+  "far_unseen_macro": 14.721791621097848
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "dev_threshold": -0.479326069355011,
+  "dev_eer": 0.11327199219294576,
+  "frr": 60.584843492586494,
+  "far_known": 4.020469688141262,
+  "far_unseen": 8.888284367065651,
+  "far_known_macro": 3.83605465795378,
+  "far_unseen_macro": 9.581028522705898
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Clean",
+  "dev_threshold": -0.3806016743183136,
+  "dev_eer": 2.112017287048655,
+  "frr": 1.9769357495881383,
+  "far_known": 2.6575127302206574,
+  "far_unseen": 20.331882480957564,
+  "far_known_macro": 2.5999108723928868,
+  "far_unseen_macro": 22.61304105877602
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Codec",
+  "dev_threshold": -0.3806016743183136,
+  "dev_eer": 2.112017287048655,
+  "frr": 14.538714991762768,
+  "far_known": 3.2807235325412307,
+  "far_unseen": 15.558578164671744,
+  "far_known_macro": 3.2131333794159422,
+  "far_unseen_macro": 17.35187020028679
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "RIR",
+  "dev_threshold": -0.3806016743183136,
+  "dev_eer": 2.112017287048655,
+  "frr": 30.75233388248215,
+  "far_known": 20.50008866820358,
+  "far_unseen": 32.28146536089953,
+  "far_known_macro": 20.775816923044545,
+  "far_unseen_macro": 33.72926206282371
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "dev_threshold": -0.3806016743183136,
+  "dev_eer": 2.112017287048655,
+  "frr": 40.17023613399231,
+  "far_known": 22.235452081169406,
+  "far_unseen": 29.909321726514328,
+  "far_known_macro": 22.4806318609998,
+  "far_unseen_macro": 31.158828010735927
+ }
+]

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/
+pretrained/
+exp_result/
+*.pth
+*.pt
+*.flac
+*.wav
+.venv/
+venv/
+external/

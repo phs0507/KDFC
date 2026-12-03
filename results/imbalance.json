@@ -1,0 +1,146 @@
+[
+ {
+  "model": "RawNet2",
+  "condition": "Clean",
+  "pooled": 1.551464617506294,
+  "balanced_mean": 1.5483937397034595,
+  "balanced_sd": 0.07469076911848384,
+  "attack_balanced_pooled": 1.8703122219774253,
+  "attack_macro_all": 1.2107494387766429
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Codec",
+  "pooled": 17.160666551384477,
+  "balanced_mean": 17.15266337177375,
+  "balanced_sd": 0.11917130391239376,
+  "attack_balanced_pooled": 17.763162088782348,
+  "attack_macro_all": 17.439993358343422
+ },
+ {
+  "model": "RawNet2",
+  "condition": "RIR",
+  "pooled": 29.859750048106314,
+  "balanced_mean": 29.864772103239975,
+  "balanced_sd": 0.062397751989636784,
+  "attack_balanced_pooled": 30.147216458534523,
+  "attack_macro_all": 30.135984226737047
+ },
+ {
+  "model": "RawNet2",
+  "condition": "Both",
+  "pooled": 36.93035053116434,
+  "balanced_mean": 36.923187808896216,
+  "balanced_sd": 0.12247817355340267,
+  "attack_balanced_pooled": 37.23076126714172,
+  "attack_macro_all": 37.251915768561865
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Clean",
+  "pooled": 4.32159619074955,
+  "balanced_mean": 4.31267160900604,
+  "balanced_sd": 0.154175899610311,
+  "attack_balanced_pooled": 4.277794493385551,
+  "attack_macro_all": 1.819095372811785
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Codec",
+  "pooled": 13.646232222291504,
+  "balanced_mean": 13.63474739154311,
+  "balanced_sd": 0.23042215709048033,
+  "attack_balanced_pooled": 14.198363094422541,
+  "attack_macro_all": 12.89476135553511
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "RIR",
+  "pooled": 33.512057366697654,
+  "balanced_mean": 33.53239978034048,
+  "balanced_sd": 0.08442884053553937,
+  "attack_balanced_pooled": 33.63240663099939,
+  "attack_macro_all": 34.067598280794584
+ },
+ {
+  "model": "RawGAT-ST",
+  "condition": "Both",
+  "pooled": 34.85697673425824,
+  "balanced_mean": 34.8610653487095,
+  "balanced_sd": 0.11841894849560197,
+  "attack_balanced_pooled": 34.92330698295885,
+  "attack_macro_all": 35.473846120173576
+ },
+ {
+  "model": "AASIST",
+  "condition": "Clean",
+  "pooled": 2.536645887722286,
+  "balanced_mean": 2.5453047775947284,
+  "balanced_sd": 0.1258183117648089,
+  "attack_balanced_pooled": 2.639205626820677,
+  "attack_macro_all": 1.2909835348249579
+ },
+ {
+  "model": "AASIST",
+  "condition": "Codec",
+  "pooled": 17.66884127869482,
+  "balanced_mean": 17.63948380010983,
+  "balanced_sd": 0.1990903051468301,
+  "attack_balanced_pooled": 18.15741917227233,
+  "attack_macro_all": 16.098779210183913
+ },
+ {
+  "model": "AASIST",
+  "condition": "RIR",
+  "pooled": 37.449617367545756,
+  "balanced_mean": 37.453116419549694,
+  "balanced_sd": 0.11068258866660352,
+  "attack_balanced_pooled": 37.57862298467316,
+  "attack_macro_all": 38.14483702857216
+ },
+ {
+  "model": "AASIST",
+  "condition": "Both",
+  "pooled": 39.09933702409305,
+  "balanced_mean": 39.1338550247117,
+  "balanced_sd": 0.1621848889081501,
+  "attack_balanced_pooled": 39.238056616037554,
+  "attack_macro_all": 39.99034591694031
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Clean",
+  "pooled": 6.547634366450855,
+  "balanced_mean": 6.520730367929709,
+  "balanced_sd": 0.16438335589957023,
+  "attack_balanced_pooled": 7.239408388056396,
+  "attack_macro_all": 5.773873433814786
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Codec",
+  "pooled": 12.424394454932461,
+  "balanced_mean": 12.391543108182319,
+  "balanced_sd": 0.16109470387106198,
+  "attack_balanced_pooled": 13.087485015325377,
+  "attack_macro_all": 11.782595736446721
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "RIR",
+  "pooled": 29.063680295520804,
+  "balanced_mean": 29.077018121911042,
+  "balanced_sd": 0.2145325524850158,
+  "attack_balanced_pooled": 29.622540805264816,
+  "attack_macro_all": 28.751918356886435
+ },
+ {
+  "model": "SSL-AASIST",
+  "condition": "Both",
+  "pooled": 33.33350948953456,
+  "balanced_mean": 33.33374519494783,
+  "balanced_sd": 0.2733943270720088,
+  "attack_balanced_pooled": 33.85848316181111,
+  "attack_macro_all": 33.01331519047363
+ }
+]
