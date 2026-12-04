@@ -12,7 +12,7 @@ Official code, protocols and analysis results for **KDFC**, a Korean speech deep
 <p align="center"><img src="assets/kdfc_overview.png" width="520"></p>
 
 - **15 generators:** 9 open-source TTS, 4 open-source VC and 2 commercial TTS APIs. Six generators are *known* (seen in training); nine are *unseen* (evaluation only).
-- **Disjoint splits:** 70 speakers from a Korean multi-speaker corpus are split into train/dev/eval groups of 30/12/28, with no shared speakers or transcripts.
+- **Disjoint splits:** 70 speakers (35 female, 35 male) from a Korean multi-speaker TTS corpus ([AI-Hub](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=542)) are split into train/dev/eval groups of 30/12/28, with no shared speakers or transcripts. All audio is 16-kHz mono FLAC.
 - **Utterance-paired evaluation:** every evaluation utterance exists as **Clean**, **Codec**, **RIR** and **Both** (codec→RIR) versions. Both bona fide and spoof utterances are processed.
 
 > **Data availability.** The bona fide speech comes from the AI-Hub *다화자 음성합성 데이터* corpus. Redistribution requires approval from NIA (National Information Society Agency) and the data provider, which we have requested. Until then, this repository releases code, configuration files and aggregated results. Audio, utterance-level protocols and model checkpoints will be published on Hugging Face after approval; see [Data](#data).
@@ -56,9 +56,11 @@ Counts are before codec/RIR processing.
 
 All synthesized speech was filtered by character error rate (Faster-Whisper large-v2, CER ≤ 15%). Neither class was silence-trimmed or loudness-normalized.
 
+**Labels.** Labels describe authenticity *before* processing: bona fide speech keeps its bona fide label after codec (including neural-codec) or RIR processing. This differs from CodecFake, which treats codec resynthesis itself as a spoof source.
+
 ### Processing conditions
 
-The development set assigns each utterance to one condition (Clean 60%, Codec 20%, RIR 15%, Both 5%). The evaluation set provides all four paired versions of every utterance.
+The development set assigns each utterance to one condition (Clean 60%, Codec 20%, RIR 15%, Both 5%). The evaluation set provides all four paired versions of every utterance. Each evaluation utterance is assigned one codec configuration and one RIR, and codec assignments are balanced within each attack group, including bona fide. Both applies the codec before RIR convolution; the Codec and RIR versions reuse the same plan and seeds. RIR outputs are cropped to the input length and peak-limited for storage.
 
 | Codec | Dev. | Eval. |
 |---|---|---|
@@ -77,7 +79,15 @@ The development set assigns each utterance to one condition (Clean 60%, Codec 20
 | Simulated (eval) | .30–.60 | 4–10 / 4–8 / 2.4–3.6 | 0.5–3.0 |
 | Measured, BUT ReverbDB (eval only) | A .15–.30 · B .30–.45 · C .45–.60 | various | – |
 
-All KDFC tables use the **101,897 common trials** (7,284 bona fide) that exist in all four conditions. K/U is the equal-weight mean of attack-specific EERs over the 6 known / 9 unseen generators. Each attack is scored against all bona fide trials.
+Simulated RT60 is 0.30–0.60 s (dev) and 0.60–1.10 s (eval), with 0–20 ms pre-delay. A/B/C denote wet ranges, not room identities. α is a linear mixing weight; RIR convolution models reverberation and coloration, not complete physical replay.
+
+All KDFC tables use the **101,897 common trials** (7,284 bona fide) that exist in all four conditions. K/U is the equal-weight mean of attack-specific EERs over the 6 known / 9 unseen generators. Each attack is scored against all bona fide trials. K/U refer to exposure in KDFC training; for detectors trained on other sources (Table 5, SpeechFake-KO), they do not mean globally unseen generators.
+
+### Scope and limitations
+
+- The bona fide speech comes from one corpus.
+- The codec and RIR ranges define a stress test with controlled exposure. They do not cover all channels or physical replay, and they do not reflect how often each condition occurs in real recordings.
+- The equal-budget adaptation changes corpus, language and generator composition together. Its KDFC-domain gains do not establish a causal language effect or general Korean cross-corpus superiority.
 
 ---
 
@@ -94,16 +104,16 @@ The tables below report attack-macro EER (%) on the common trials. Brackets in t
 | AASIST | 0.06 | 2.11 | 11.66 | 19.06 | 36.79 | 39.05 | 38.51 | 40.98 |
 | SSL-AASIST (frozen XLS-R 300M) | 2.00 | 8.29 | 7.26 | 14.80 | 25.34 | 31.03 | 30.33 | 34.80 |
 
-**Cross-domain generalization (paper Table 5).** Frozen SSL-AASIST. KDFC columns are attack-macro EER; external columns are pooled EER. C = Clean, B = Both.
+**Cross-domain generalization (paper Table 5).** Frozen SSL-AASIST. KDFC columns are attack-macro EER; external columns are pooled EER. C = Clean, B = Both. The MLAAD model (M0) uses a subset of generators in eight languages (de/en/es/fr/it/pl/ru/uk) with M-AILABS bona fide speech; it does not represent full MLAAD.
 
 | Train | KDFC KC | KDFC KB | KDFC UC | KDFC UB | 19LA | ASV5 | 21DF | ITW |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | KDFC | **2.71** | **34.28** | **10.13** | **38.39** | 8.74 | 22.25 | 16.46 | 22.39 |
 | ASVspoof 2019 LA | 29.79 | 49.64 | 32.12 | 47.35 | **4.44** | 18.75 | **8.22** | 27.01 |
 | ASVspoof 5 | 28.36 | 51.79 | 30.31 | 50.81 | 24.52 | **9.42** | 33.06 | **12.45** |
-| MLAAD (8 languages) | 16.23 | 43.26 | 20.01 | 43.25 | 11.77 | 12.19 | 15.95 | 20.07 |
+| MLAAD subset (8 languages) | 16.23 | 43.26 | 20.01 | 43.25 | 11.77 | 12.19 | 15.95 | 20.07 |
 
-**Equal-budget adaptation (paper Table 6).** Both branches start from the MLAAD model M0 and add 6,000 samples, either multilingual (M+M) or KDFC Clean (M+K). Both use 20 epochs and the final checkpoint.
+**Equal-budget adaptation (paper Table 6).** Both branches start from M0, reuse 6,000 MLAAD samples and add 6,000 class-balanced samples, either from a multilingual reserve that excludes M0 train/dev source utterances (M+M) or from KDFC Clean training data (M+K). Both use 20 epochs and the final checkpoint. *Aug.* = matched channel augmentation: within each class and data source, 25% of samples receive each of Clean, Codec, RIR and Both, using six conventional codec families and simulated RIRs (no measured evaluation RIRs).
 
 | Model | Aug. | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -118,7 +128,7 @@ The tables below report attack-macro EER (%) on the common trials. Brackets in t
 
 ## Detailed analyses
 
-Every number in this section can be recomputed from score files with the scripts in [`analysis/`](analysis/). Full tables, with an explanation of each, are in [`docs/analyses.md`](docs/analyses.md).
+The scripts in [`analysis/`](analysis/) recompute every number in this section from model score files, which will be released with the checkpoints. Full tables, with an explanation of each, are in [`docs/analyses.md`](docs/analyses.md).
 
 ### Per-generator, codec and RIR breakdown
 
@@ -138,7 +148,7 @@ The threshold is fixed at each model's development-set EER, so it is set without
 
 <p align="center"><img src="assets/fixed_threshold_errors.png" width="100%"></p>
 
-Processing raises the **bona fide rejection rate** far more than the false acceptance rate: AASIST under Both has an FRR of 60.6% versus a known-attack FAR of 3.8%. This suggests that the raw-waveform detectors treat codec/RIR artifacts as evidence of spoofing. SSL-AASIST also has a higher FAR under RIR and Both (21–34%).
+Processing raises the false rejection rate of bona fide speech (**FRR**) far more than the false acceptance rate of spoofs (FAR): AASIST under Both has an FRR of 60.6% versus a known-attack FAR of 3.8%. This suggests that the raw-waveform detectors treat codec/RIR artifacts as evidence of spoofing. SSL-AASIST also has a higher FAR under RIR and Both (21–34%).
 
 Training SSL-AASIST on KDFC with channel (codec/RIR) augmentation lowers Both K/U EER from 34.27/38.38% to 22.70/33.25%. Known generators benefit most; unseen generators under RIR and Both stay near 33% ([`results/kdfc_aug_baseline.md`](results/kdfc_aug_baseline.md)).
 
@@ -155,8 +165,8 @@ We resample the 28 evaluation speakers with replacement (B=2000). Every bona fid
 
 <p align="center"><img src="assets/speechfake_decomposition.png" width="90%"></p>
 
-We evaluate zero-shot on the Korean subset of [SpeechFake](https://github.com/YMLLG/SpeechFake) (Huang et al., ACL 2025; Common Voice bona fide speech + 5 generators). All detectors use the same frozen SSL-AASIST.
-- **Single-source training.** The KDFC-only detector gives the lowest SpeechFake-KO EER (25.6%) among single-source detectors: ASVspoof 5 31.2%, multilingual MLAAD 54.8%, ASVspoof 2019 LA 70.1%.
+We evaluate on the Korean subset of [SpeechFake](https://github.com/YMLLG/SpeechFake) (Huang et al., ACL 2025; Common Voice bona fide speech + 5 generators) without using any SpeechFake data in training (cross-dataset evaluation). All detectors use the same frozen SSL-AASIST.
+- **Single-source training.** The KDFC-only detector gives the lowest SpeechFake-KO EER (25.6%) among single-source detectors: ASVspoof 5 31.2%, multilingual MLAAD 54.8%, ASVspoof 2019 LA 70.1%. This is a single external corpus and does not establish general cross-corpus superiority.
 - **Bona fide side.** Swapping KDFC data in one class at a time identifies Common Voice bona fide speech as the main source of the remaining errors. SpeechFake spoofs stay detectable against KDFC bona fide speech (1.7–12.6% for KDFC- and MLAAD-based models), while Common Voice bona fide speech is largely rejected at the KDFC threshold, even by models that never saw KDFC (MLAAD M0: 94.9% rejected). The paper states this single-corpus limitation (Sec. 4).
 - **Equal-budget adaptation.** Without augmentation, M+K trails M+M (52.7 vs. 45.2%) because it rejects more Common Voice bona fide speech, while detecting SpeechFake spoofs better (9.8 vs. 12.6%). With matched channel augmentation, M+K is better (41.4 vs. 43.0%).
 

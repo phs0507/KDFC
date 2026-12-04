@@ -1,4 +1,4 @@
-# SpeechFake-KO zero-shot, decomposed (pooled EER %)
+# SpeechFake-KO cross-dataset evaluation, decomposed (pooled EER %)
 
 Swapping one class at a time shows which side shifts: a high 'CV bona fide vs. KDFC spoof' EER means that the
 detector rejects bona fide Korean speech from another corpus.

@@ -23,6 +23,8 @@ NICE = {"fish-speech": "Fish-Speech", "seed-vc": "SeedVC", "taco2": "Tacotron2",
         "chatterbox": "Chatterbox", "supertonic": "SuperTonic",
         "elevenlabs-python": "ElevenLabs", "typecast-python": "Typecast"}
 CODECS = ("aac", "mp3", "opus", "vorbis", "amrwb", "speex", "encodec", "dac")
+CODEC_NAMES = {"aac": "AAC", "mp3": "MP3", "opus": "Opus", "vorbis": "Vorbis", "amrwb": "AMR-WB",
+               "speex": "Speex", "encodec": "EnCodec", "dac": "DAC"}
 RIRS = ("sim", "meas-A", "meas-B", "meas-C")  # measured buckets mild/mid/strong = wet ranges A/B/C
 
 T4 = {
@@ -31,7 +33,7 @@ T4 = {
     "AASIST": ("Dev_variants_train/LA_AASIST_ep100_bs24", "LA_AASIST_db_{}_only_ep100_bs24"),
 }
 CSV_RUNS = {
-    "SSL-AASIST (T5 run)": RES / "Table5_frozen_bs64_w16/KDFC",
+    "SSL-AASIST (Table 5 run)": RES / "Table5_frozen_bs64_w16/KDFC",
     "M0": RES / "Table5_MLAAD_frozen_bs64_w16/MLAAD",
     "M+M": RES / "Equal_budget_MLAAD_KDFC_bs64/MplusM",
     "M+K": RES / "Equal_budget_MLAAD_KDFC_bs64/MplusK",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Aggregate the rebuttal experiments that need new inference/training.
 
-  speechfake : SpeechFake-KO zero-shot, decomposed into bona fide-side vs spoof-side shift
+  speechfake : SpeechFake-KO cross-dataset evaluation, decomposed into bona fide-side vs spoof-side shift
   seeds      : Table 6 adaptation over seeds {1234, 1235, 1236}
   loudnorm   : Table 4 models on loudness-normalized clean eval vs original clean
   utmos      : UTMOSv2 per class
@@ -72,7 +72,7 @@ def speechfake():
                    rows)
     json.dump(out, open(OUT / "speechfake_decomposition.json", "w"), indent=1)
     (OUT / "speechfake_decomposition.md").write_text(
-        "# SpeechFake-KO zero-shot, decomposed (pooled EER %)\n\n"
+        "# SpeechFake-KO cross-dataset evaluation, decomposed (pooled EER %)\n\n"
         "Swapping one class at a time shows which side shifts: a high 'CV bona fide vs. KDFC spoof' EER means that the\n"
         "detector rejects bona fide Korean speech from another corpus.\n\n" + tab + "\n")
     print(tab)

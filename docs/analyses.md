@@ -4,6 +4,7 @@ This page collects the supplementary analyses prepared during the ICASSP 2027 re
 Unless stated otherwise, every table is recomputed from score files on the **101,897-trial common cohort**
 (7,284 bona fide) that exists in all four processing conditions. EERs are in %. *K* and *U* are equal-weight means of
 attack-specific EERs over the 6 known and 9 unseen generators; each attack is scored against all bona fide trials.
+K/U refer to exposure in KDFC training, not to generators that are unseen by every training source.
 Differences are in percentage points ("points"). Values recomputed here can differ from the paper tables by 0.01 because of
 rounding. Scripts are in [`analysis/`](../analysis/) and machine-readable results in [`results/`](../results/).
 
@@ -42,10 +43,10 @@ rounding. Scripts are in [`analysis/`](../analysis/) and machine-readable result
 | SSL-AASIST | Codec | 3.83 | 4.76 | 7.66 | 8.28 | 10.35 | 8.68 | 2.87 | 13.96 | 27.41 | 21.06 | 7.29 | 16.48 | 14.20 | 14.53 | 15.38 | 7.26 | 14.80 |
 | SSL-AASIST | RIR | 17.74 | 28.31 | 27.68 | 19.43 | 30.12 | 28.75 | 13.36 | 26.86 | 43.02 | 39.62 | 28.73 | 45.32 | 23.85 | 28.83 | 29.67 | 25.34 | 31.03 |
 | SSL-AASIST | Both | 21.16 | 33.12 | 31.59 | 24.65 | 36.49 | 34.98 | 19.86 | 30.37 | 45.94 | 42.12 | 35.27 | 46.99 | 25.73 | 33.33 | 33.61 | 30.33 | 34.80 |
-| SSL-AASIST (T5 run) | Clean | 0.81 | 0.71 | 3.68 | 2.75 | 4.21 | 4.10 | 0.13 | 9.05 | 23.22 | 14.19 | 1.21 | 11.72 | 11.40 | 9.13 | 11.15 | 2.71 | 10.13 |
-| SSL-AASIST (T5 run) | Codec | 3.31 | 3.60 | 7.59 | 7.11 | 9.61 | 8.18 | 1.99 | 16.27 | 30.30 | 21.07 | 5.55 | 19.42 | 17.33 | 15.21 | 16.10 | 6.57 | 15.91 |
-| SSL-AASIST (T5 run) | RIR | 22.12 | 30.44 | 32.12 | 28.69 | 34.95 | 33.74 | 22.13 | 34.61 | 43.48 | 41.70 | 33.20 | 42.08 | 31.23 | 36.15 | 35.83 | 30.35 | 35.60 |
-| SSL-AASIST (T5 run) | Both | 24.16 | 35.04 | 36.14 | 32.15 | 39.79 | 38.33 | 25.42 | 37.79 | 46.48 | 43.36 | 37.82 | 44.74 | 31.73 | 39.58 | 38.54 | 34.27 | 38.38 |
+| SSL-AASIST (Table 5 run) | Clean | 0.81 | 0.71 | 3.68 | 2.75 | 4.21 | 4.10 | 0.13 | 9.05 | 23.22 | 14.19 | 1.21 | 11.72 | 11.40 | 9.13 | 11.15 | 2.71 | 10.13 |
+| SSL-AASIST (Table 5 run) | Codec | 3.31 | 3.60 | 7.59 | 7.11 | 9.61 | 8.18 | 1.99 | 16.27 | 30.30 | 21.07 | 5.55 | 19.42 | 17.33 | 15.21 | 16.10 | 6.57 | 15.91 |
+| SSL-AASIST (Table 5 run) | RIR | 22.12 | 30.44 | 32.12 | 28.69 | 34.95 | 33.74 | 22.13 | 34.61 | 43.48 | 41.70 | 33.20 | 42.08 | 31.23 | 36.15 | 35.83 | 30.35 | 35.60 |
+| SSL-AASIST (Table 5 run) | Both | 24.16 | 35.04 | 36.14 | 32.15 | 39.79 | 38.33 | 25.42 | 37.79 | 46.48 | 43.36 | 37.82 | 44.74 | 31.73 | 39.58 | 38.54 | 34.27 | 38.38 |
 | M0 | Clean | 15.31 | 1.64 | 28.69 | 25.58 | 17.01 | 9.06 | 2.03 | 25.26 | 25.68 | 18.17 | 7.22 | 16.05 | 24.11 | 32.46 | 29.00 | 16.22 | 20.00 |
 | M0 | Codec | 26.35 | 6.70 | 34.07 | 34.20 | 24.07 | 15.30 | 6.67 | 33.11 | 33.82 | 27.41 | 13.11 | 27.03 | 31.77 | 40.75 | 34.82 | 23.45 | 27.61 |
 | M0 | RIR | 38.75 | 30.80 | 46.97 | 46.21 | 42.25 | 35.60 | 25.51 | 43.70 | 46.56 | 40.23 | 39.64 | 39.85 | 39.12 | 48.44 | 45.83 | 40.10 | 40.99 |
@@ -79,7 +80,7 @@ Attack × codec EER under the *Codec* condition (each cell: one attack vs. all b
 
 #### RawNet2
 
-| Attack | aac | mp3 | opus | vorbis | amrwb | speex | encodec | dac |
+| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 0.1 | 0.1 | 0.3 | 0.1 | 9.2 | 39.5 | 19.4 | 0.2 |
 | XTTS | 0.1 | 0.0 | 0.1 | 0.0 | 8.2 | 27.7 | 2.7 | 0.1 |
@@ -102,7 +103,7 @@ Attack × codec EER under the *Codec* condition (each cell: one attack vs. all b
 
 #### RawGAT-ST
 
-| Attack | aac | mp3 | opus | vorbis | amrwb | speex | encodec | dac |
+| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 0.2 | 0.1 | 0.2 | 0.1 | 2.1 | 9.4 | 10.2 | 0.2 |
 | XTTS | 0.0 | 0.0 | 0.1 | 0.0 | 1.9 | 2.1 | 2.7 | 1.2 |
@@ -125,7 +126,7 @@ Attack × codec EER under the *Codec* condition (each cell: one attack vs. all b
 
 #### AASIST
 
-| Attack | aac | mp3 | opus | vorbis | amrwb | speex | encodec | dac |
+| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 0.0 | 0.1 | 0.2 | 0.1 | 6.8 | 38.6 | 13.8 | 0.3 |
 | XTTS | 0.0 | 0.0 | 0.0 | 0.0 | 2.2 | 4.5 | 3.0 | 0.1 |
@@ -148,7 +149,7 @@ Attack × codec EER under the *Codec* condition (each cell: one attack vs. all b
 
 #### SSL-AASIST
 
-| Attack | aac | mp3 | opus | vorbis | amrwb | speex | encodec | dac |
+| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 1.1 | 0.6 | 0.7 | 0.9 | 1.8 | 2.3 | 19.1 | 0.7 |
 | XTTS | 1.1 | 0.9 | 1.0 | 0.7 | 2.7 | 5.0 | 23.1 | 1.1 |
@@ -281,7 +282,7 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 
 #### RawNet2
 
-| Attack | aac | mp3 | opus | vorbis | amrwb | speex | encodec | dac |
+| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 27.9 | 26.9 | 27.7 | 28.0 | 30.4 | 41.5 | 36.8 | 26.5 |
 | XTTS | 29.6 | 30.7 | 29.6 | 30.9 | 33.1 | 47.2 | 33.2 | 29.2 |
@@ -304,7 +305,7 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 
 #### RawGAT-ST
 
-| Attack | aac | mp3 | opus | vorbis | amrwb | speex | encodec | dac |
+| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 25.5 | 24.5 | 24.7 | 24.3 | 23.8 | 28.7 | 34.7 | 23.5 |
 | XTTS | 30.9 | 29.6 | 30.7 | 31.0 | 24.4 | 25.9 | 33.6 | 30.5 |
@@ -327,7 +328,7 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 
 #### AASIST
 
-| Attack | aac | mp3 | opus | vorbis | amrwb | speex | encodec | dac |
+| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 37.7 | 36.8 | 36.8 | 37.3 | 42.4 | 48.4 | 40.5 | 35.3 |
 | XTTS | 33.1 | 33.0 | 33.9 | 33.5 | 30.3 | 33.4 | 31.4 | 31.9 |
@@ -350,7 +351,7 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 
 #### SSL-AASIST
 
-| Attack | aac | mp3 | opus | vorbis | amrwb | speex | encodec | dac |
+| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 19.2 | 19.8 | 18.9 | 17.8 | 20.4 | 21.0 | 32.1 | 18.9 |
 | XTTS | 29.4 | 32.8 | 30.5 | 30.6 | 33.3 | 33.3 | 42.6 | 29.3 |
@@ -550,7 +551,7 @@ dependence among utterances from the same speaker. Paired differences use the sa
 | RawGAT-ST | 0.06 [0.0, 0.1] | 2.99 [2.2, 3.7] | 8.31 [7.2, 9.4] | 15.95 [15.0, 16.9] | 32.66 [31.2, 34.0] | 35.00 [33.7, 36.2] | 34.12 [32.9, 35.2] | 36.38 [35.4, 37.3] |
 | AASIST | 0.06 [0.0, 0.1] | 2.11 [1.6, 2.6] | 11.66 [10.7, 12.6] | 19.06 [18.2, 19.9] | 36.79 [35.7, 37.9] | 39.05 [38.0, 40.0] | 38.51 [37.5, 39.6] | 40.98 [40.1, 42.0] |
 | SSL-AASIST | 2.00 [1.3, 2.8] | 8.29 [6.7, 9.9] | 7.26 [6.3, 8.3] | 14.80 [13.3, 16.3] | 25.34 [24.1, 26.7] | 31.03 [29.8, 32.2] | 30.33 [28.7, 32.0] | 34.80 [33.2, 36.6] |
-| SSL-AASIST (T5 run) | 2.71 [1.9, 3.4] | 10.13 [8.5, 11.6] | 6.57 [5.6, 7.5] | 15.91 [14.4, 17.4] | 30.35 [29.4, 31.4] | 35.60 [34.5, 36.6] | 34.27 [32.8, 35.9] | 38.38 [36.9, 40.1] |
+| SSL-AASIST (Table 5 run) | 2.71 [1.9, 3.4] | 10.13 [8.5, 11.6] | 6.57 [5.6, 7.5] | 15.91 [14.4, 17.4] | 30.35 [29.4, 31.4] | 35.60 [34.5, 36.6] | 34.27 [32.8, 35.9] | 38.38 [36.9, 40.1] |
 | M0 | 16.22 [14.1, 18.4] | 20.00 [17.3, 22.7] | 23.45 [21.6, 25.3] | 27.61 [25.2, 30.1] | 40.10 [38.4, 41.9] | 40.99 [38.9, 43.1] | 43.26 [41.7, 44.7] | 43.25 [41.2, 45.4] |
 | M+M | 14.90 [13.0, 16.7] | 20.11 [17.9, 22.3] | 21.54 [19.9, 23.2] | 27.39 [25.4, 29.3] | 39.29 [37.6, 40.9] | 40.54 [38.6, 42.4] | 41.97 [40.6, 43.3] | 42.68 [41.0, 44.4] |
 | M+K | 9.72 [8.3, 11.1] | 15.96 [14.2, 17.7] | 17.01 [15.7, 18.4] | 23.92 [22.1, 25.7] | 38.11 [36.8, 39.4] | 40.66 [38.9, 42.3] | 41.11 [39.7, 42.5] | 42.59 [40.9, 44.3] |
@@ -683,7 +684,7 @@ Removing level differences at test time changes Clean EER by at most 2.1 points,
 
 ## 10. Independent Korean corpus (SpeechFake-KO)
 
-Zero-shot evaluation on the Korean subset of [SpeechFake](https://github.com/YMLLG/SpeechFake) (Huang et al., ACL 2025): Common Voice (CV) bona fide speech plus 5 generators
+Cross-dataset evaluation (no SpeechFake data in training) on the Korean subset of [SpeechFake](https://github.com/YMLLG/SpeechFake) (Huang et al., ACL 2025): Common Voice (CV) bona fide speech plus 5 generators
 (CosyVoice, EdgeTTS, MeloTTS, OpenVoice, SeedVC; 15,000 trials). To find which side the errors come from, we swap one class
 at a time between the two corpora.
 
@@ -702,7 +703,7 @@ at a time between the two corpora.
 | M+K aug | 16.34 | 41.43 | 11.03 | 51.84 | 85.5 |
 
 **Observations.**
-- **Single-source training.** All detectors use the same frozen SSL-AASIST and differ only in training data. The **KDFC-only detector has the lowest SpeechFake-KO EER: 25.6%**, vs. ASVspoof 5 31.2%, multilingual MLAAD 54.8% and ASVspoof 2019 LA 70.1%. In this evaluation, KDFC training transfers to the independent Korean corpus better than the English or multilingual sources.
+- **Single-source training.** All detectors use the same frozen SSL-AASIST and differ only in training data. The **KDFC-only detector has the lowest SpeechFake-KO EER: 25.6%**, vs. ASVspoof 5 31.2%, multilingual MLAAD 54.8% and ASVspoof 2019 LA 70.1%. In this evaluation, KDFC training transfers to the independent Korean corpus better than the English or multilingual sources. This is a single external corpus and does not establish general cross-corpus superiority (paper Sec. 4).
 - **Spoof side.** For the KDFC- and MLAAD-based models, SpeechFake spoofs remain detectable against KDFC bona fide speech (1.7–12.6%). Every model that saw KDFC is better on this side than the corresponding model that did not.
 - **Bona fide side.** CV bona fide speech (crowd-sourced, compressed recordings) is the main source of the remaining errors. At each model's KDFC threshold, 62–95% of CV bona fide speech is rejected, including models that never saw KDFC (MLAAD M0: 94.9%). This bona fide domain shift is common to all training sources.
 - **Equal-budget adaptation.** Without augmentation, M+K is worse than M+M on SpeechFake-KO (52.7 vs. 45.2%) because it rejects more CV bona fide speech, although it detects SpeechFake spoofs better (9.8 vs. 12.6%). With matched channel augmentation, M+K is better (41.4 vs. 43.0%). The paper states the single bona fide corpus as a limitation (Sec. 4).

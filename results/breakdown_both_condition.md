@@ -2,7 +2,7 @@
 
 #### RawNet2 (Both condition)
 
-| Attack | aac | mp3 | opus | vorbis | amrwb | speex | encodec | dac |
+| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 27.9 | 26.9 | 27.7 | 28.0 | 30.4 | 41.5 | 36.8 | 26.5 |
 | XTTS | 29.6 | 30.7 | 29.6 | 30.9 | 33.1 | 47.2 | 33.2 | 29.2 |
@@ -25,7 +25,7 @@
 
 #### RawGAT-ST (Both condition)
 
-| Attack | aac | mp3 | opus | vorbis | amrwb | speex | encodec | dac |
+| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 25.5 | 24.5 | 24.7 | 24.3 | 23.8 | 28.7 | 34.7 | 23.5 |
 | XTTS | 30.9 | 29.6 | 30.7 | 31.0 | 24.4 | 25.9 | 33.6 | 30.5 |
@@ -48,7 +48,7 @@
 
 #### AASIST (Both condition)
 
-| Attack | aac | mp3 | opus | vorbis | amrwb | speex | encodec | dac |
+| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 37.7 | 36.8 | 36.8 | 37.3 | 42.4 | 48.4 | 40.5 | 35.3 |
 | XTTS | 33.1 | 33.0 | 33.9 | 33.5 | 30.3 | 33.4 | 31.4 | 31.9 |
@@ -71,7 +71,7 @@
 
 #### SSL-AASIST (Both condition)
 
-| Attack | aac | mp3 | opus | vorbis | amrwb | speex | encodec | dac |
+| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 19.2 | 19.8 | 18.9 | 17.8 | 20.4 | 21.0 | 32.1 | 18.9 |
 | XTTS | 29.4 | 32.8 | 30.5 | 30.6 | 33.3 | 33.3 | 42.6 | 29.3 |

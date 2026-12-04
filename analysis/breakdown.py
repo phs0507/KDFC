@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import (CODECS, CONDS, KNOWN, OUT, RES, RIRS, UNSEEN, ALL_MODELS, common_cohort,
+from common import (CODEC_NAMES, CODECS, CONDS, KNOWN, OUT, RES, RIRS, UNSEEN, ALL_MODELS, common_cohort,
                     eer, fmt, load_meta, load_model, macro, md_table, nice, read_txt)
 
 ATTACKS = KNOWN + UNSEEN
@@ -53,7 +53,7 @@ def factor(models, cohort, cond, field, levels):
                                  n_bona=int(bmask.sum()), n_spoof=int(((cohort.algo == a) & (fac == f)).sum())))
                 row.append(fmt(v, 1))
             rows.append(row)
-        blocks.append(f"#### {m} ({cond} condition)\n\n" + md_table(["Attack"] + list(levels), rows))
+        blocks.append(f"#### {m} ({cond} condition)\n\n" + md_table(["Attack"] + [CODEC_NAMES.get(l, l) for l in levels], rows))
     return recs, "\n\n".join(blocks)
 
 

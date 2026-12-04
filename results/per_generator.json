@@ -1680,420 +1680,420 @@
   "eer": 33.60665581352001
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "GPT-SoVITS",
   "group": "K",
   "eer": 0.8075617391224607
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "XTTS",
   "group": "K",
   "eer": 0.713452971423705
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "Zonos",
   "group": "K",
   "eer": 3.6773433404039673
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "Fish-Speech",
   "group": "K",
   "eer": 2.7484363824108753
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "RVC",
   "group": "K",
   "eer": 4.212221816063521
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "SeedVC",
   "group": "K",
   "eer": 4.101501444821549
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "OpenVoice",
   "group": "U",
   "eer": 0.13398409900402886
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "Chatterbox",
   "group": "U",
   "eer": 9.048264949054365
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "CosyVoice",
   "group": "U",
   "eer": 23.217746275707785
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "FreeVC",
   "group": "U",
   "eer": 14.188117470453632
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "Diff-HierVC",
   "group": "U",
   "eer": 1.2104673235140126
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "Tacotron2",
   "group": "U",
   "eer": 11.724538129514137
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "SuperTonic",
   "group": "U",
   "eer": 11.3950934191538
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "ElevenLabs",
   "group": "U",
   "eer": 9.126894745136028
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Clean",
   "attack": "Typecast",
   "group": "U",
   "eer": 11.153652241502451
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "GPT-SoVITS",
   "group": "K",
   "eer": 3.3092981449053656
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "XTTS",
   "group": "K",
   "eer": 3.5988188895447353
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "Zonos",
   "group": "K",
   "eer": 7.588993271837062
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "Fish-Speech",
   "group": "K",
   "eer": 7.111043345568318
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "RVC",
   "group": "K",
   "eer": 9.607483780080086
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "SeedVC",
   "group": "K",
   "eer": 8.181795856267238
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "OpenVoice",
   "group": "U",
   "eer": 1.9899597942051441
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "Chatterbox",
   "group": "U",
   "eer": 16.268238178192224
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "CosyVoice",
   "group": "U",
   "eer": 30.30267033204322
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "FreeVC",
   "group": "U",
   "eer": 21.07462911848736
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "Diff-HierVC",
   "group": "U",
   "eer": 5.547708458099519
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "Tacotron2",
   "group": "U",
   "eer": 19.41530166045347
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "SuperTonic",
   "group": "U",
   "eer": 17.325613322605776
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "ElevenLabs",
   "group": "U",
   "eer": 15.209203121812836
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Codec",
   "attack": "Typecast",
   "group": "U",
   "eer": 16.101602114246138
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "GPT-SoVITS",
   "group": "K",
   "eer": 22.121552785221077
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "XTTS",
   "group": "K",
   "eer": 30.439054759240825
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "Zonos",
   "group": "K",
   "eer": 32.12454189831107
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "Fish-Speech",
   "group": "K",
   "eer": 28.69470703592276
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "RVC",
   "group": "K",
   "eer": 34.94700046235326
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "SeedVC",
   "group": "K",
   "eer": 33.7442853122978
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "OpenVoice",
   "group": "U",
   "eer": 22.130068493298143
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "Chatterbox",
   "group": "U",
   "eer": 34.61314453443844
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "CosyVoice",
   "group": "U",
   "eer": 43.47928251130907
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "FreeVC",
   "group": "U",
   "eer": 41.695077133257705
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "Diff-HierVC",
   "group": "U",
   "eer": 33.204175910908596
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "Tacotron2",
   "group": "U",
   "eer": 42.08179219728617
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "SuperTonic",
   "group": "U",
   "eer": 31.233749026218664
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "ElevenLabs",
   "group": "U",
   "eer": 36.14623449536069
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "RIR",
   "attack": "Typecast",
   "group": "U",
   "eer": 35.8304187333163
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "GPT-SoVITS",
   "group": "K",
   "eer": 24.158208571257568
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "XTTS",
   "group": "K",
   "eer": 35.04012897655693
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "Zonos",
   "group": "K",
   "eer": 36.14207574701436
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "Fish-Speech",
   "group": "K",
   "eer": 32.1527989545099
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "RVC",
   "group": "K",
   "eer": 39.79413178570177
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "SeedVC",
   "group": "K",
   "eer": 38.33159578573044
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "OpenVoice",
   "group": "U",
   "eer": 25.417496031289446
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "Chatterbox",
   "group": "U",
   "eer": 37.78670377847974
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "CosyVoice",
   "group": "U",
   "eer": 46.479583392249005
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "FreeVC",
   "group": "U",
   "eer": 43.35526064993257
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "Diff-HierVC",
   "group": "U",
   "eer": 37.82302009827846
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "Tacotron2",
   "group": "U",
   "eer": 44.73509651298608
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "SuperTonic",
   "group": "U",
   "eer": 31.72836209979183
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "ElevenLabs",
   "group": "U",
   "eer": 39.57997461017934
  },
  {
-  "model": "SSL-AASIST (T5 run)",
+  "model": "SSL-AASIST (Table 5 run)",
   "condition": "Both",
   "attack": "Typecast",
   "group": "U",

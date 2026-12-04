@@ -147,7 +147,7 @@ def fig_speechfake():
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.18))
-    ax.set_title("SpeechFake-KO zero-shot evaluation: swapping one class at a time", loc="left", pad=34)
+    ax.set_title("SpeechFake-KO cross-dataset evaluation: swapping one class at a time", loc="left", pad=34)
     fig.savefig(OUT / "speechfake_decomposition.png")
 
 
