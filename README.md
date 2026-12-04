@@ -140,6 +140,8 @@ The threshold below is fixed at each model's development-set EER operating point
 
 Processing mainly makes detectors **reject bona fide speech**: AASIST under Both has an FRR of 60.6% versus a known-attack FAR of 3.8%. The raw-waveform detectors treat codec/RIR artifacts as evidence of spoofing. SSL-AASIST additionally accepts more spoofs under RIR.
 
+Training SSL-AASIST on KDFC with standard codec/RIR augmentation lowers Both K/U EER from 34.27/38.38% to 22.70/33.25%. Known generators benefit most; unseen generators under RIR and Both stay near 33% ([`results/kdfc_aug_baseline.md`](results/kdfc_aug_baseline.md)).
+
 ### Statistical uncertainty
 
 <p align="center"><img src="assets/adaptation_bootstrap_ci.png" width="80%"></p>

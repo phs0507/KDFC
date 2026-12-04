@@ -191,13 +191,14 @@ def aug():
         if not (run / "KDFC_both_scores.csv").exists():
             continue
         r, n = macro_scores(run, meta)
-        res = json.loads((run / "results.json").read_text()) if (run / "results.json").exists() else {}
-        ext = {k: v for k, v in res.get("targets", {}).items() if not k.startswith("KDFC")}
-        out[tag] = dict(kdfc={c: dict(K=r[c][0], U=r[c][1]) for c in CONDS}, external=ext)
+        out[tag] = dict(kdfc={c: dict(K=r[c][0], U=r[c][1]) for c in CONDS})
         rows.append([tag] + [f"{r[c][j]:.2f}" for c in CONDS for j in range(2)])
     tab = md_table(["Train"] + [f"{c} {g}" for c in CONDS for g in "KU"], rows)
     json.dump(out, open(OUT / "kdfc_aug_baseline.json", "w"), indent=1)
-    (OUT / "kdfc_aug_baseline.md").write_text("# KDFC-trained SSL-AASIST with standard channel augmentation\n\n" + tab + "\n")
+    (OUT / "kdfc_aug_baseline.md").write_text(
+        "# KDFC-trained SSL-AASIST with standard channel augmentation (common cohort, attack-macro EER %)\n\n"
+        "Frozen SSL-AASIST trained on KDFC with codec/RIR augmentation of both classes in training (Table 5 setup, 100 epochs, one seed).\n\n"
+        + tab + "\n")
     print(tab)
 
 

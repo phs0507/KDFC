@@ -12,7 +12,7 @@ Scripts are in [`analysis/`](../analysis/) and machine-readable results in [`res
 | [2. Codec breakdown](#2-codec-breakdown) | ... in particular codecs? |
 | [3. RIR breakdown](#3-rir-breakdown) | ... in particular room responses? |
 | [4. Both condition](#4-both-condition-codec--rir) | Do the same factors dominate when codec and RIR are combined? |
-| [5. Errors at a fixed threshold](#5-errors-at-a-fixed-operating-point) | Which error type causes the degradation? |
+| [5. Errors at a fixed threshold](#5-errors-at-a-fixed-operating-point) | Which error type causes the degradation, and does standard augmentation remove it? |
 | [6. Class ratio](#6-class-ratio) | Does the 1:13 bona fide:spoof ratio bias the EERs? |
 | [7. Statistical uncertainty](#7-statistical-uncertainty) | Are the reported differences reliable once speaker dependence is accounted for? |
 | [8. Silence](#8-silence) | Do detectors depend on leading/trailing silence? |
@@ -497,6 +497,19 @@ FRR and FAR at each model's **development-set EER threshold**, i.e. the operatin
 - For the raw-waveform detectors, processing mainly causes **bona fide rejection**, not spoof acceptance (AASIST under Both: FRR 60.6% vs. known-attack FAR 3.8%). The detectors treat codec/RIR artifacts themselves as evidence of spoofing.
 - SSL-AASIST shows a different failure mode: under RIR it also **accepts more spoofs** (FAR 20–34%).
 - Utterance-paired conditions make these two failure modes separable.
+
+#### Standard channel augmentation
+
+Frozen SSL-AASIST trained on KDFC with codec/RIR augmentation applied to both classes during training, compared with the
+same setup without augmentation (paper Table 5 run). One seed; [`results/kdfc_aug_baseline.md`](../results/kdfc_aug_baseline.md).
+
+| Train | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| KDFC (no aug, Table 5 run) | 2.71 | 10.13 | 6.57 | 15.91 | 30.35 | 35.60 | 34.27 | 38.38 |
+| KDFC + codec/RIR aug | 2.37 | 11.51 | 4.24 | 15.43 | 22.25 | 33.05 | 22.70 | 33.25 |
+
+- Augmentation mainly helps **known** generators under reverberation: RIR-K 30.35 → 22.25 and Both-K 34.27 → 22.70.
+- **Unseen** generators under RIR and Both remain at about 33%, so standard augmentation does not close the gap that the processed conditions expose.
 
 ## 6. Class ratio
 
