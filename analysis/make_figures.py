@@ -134,9 +134,9 @@ def fig_speechfake():
     fig, ax = plt.subplots(figsize=(9, 3.2))
     x = np.arange(len(names))
     w = 0.26
-    for k, (key, col, lab) in enumerate((("speechfake", S1, "SpeechFake-KO (CV real vs SF fake)"),
-                                         ("kdfc_bona_vs_sf_spoof", S2, "KDFC real vs SF fake"),
-                                         ("cv_bona_vs_kdfc_spoof", S3, "CV real vs KDFC fake"))):
+    for k, (key, col, lab) in enumerate((("speechfake", S1, "SpeechFake-KO (CV bona fide vs. SF spoof)"),
+                                         ("kdfc_bona_vs_sf_spoof", S2, "KDFC bona fide vs. SF spoof"),
+                                         ("cv_bona_vs_kdfc_spoof", S3, "CV bona fide vs. KDFC spoof"))):
         ax.bar(x + (k - 1) * w, [d[n][key] for n, _ in names], w - 0.03, color=col, label=lab, zorder=3)
     ax.set_xticks(x, [v for _, v in names])
     ax.axvline(3.5, color=TEXT2, lw=1, ls=":")
@@ -147,7 +147,7 @@ def fig_speechfake():
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.18))
-    ax.set_title("SpeechFake-KO zero-shot: swapping one class at a time locates the failure", loc="left", pad=34)
+    ax.set_title("SpeechFake-KO zero-shot evaluation: swapping one class at a time", loc="left", pad=34)
     fig.savefig(OUT / "speechfake_decomposition.png")
 
 

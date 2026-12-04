@@ -97,7 +97,7 @@ def main():
                 star = "*" if (lo > 0 or hi < 0) else ""
                 row.append(f"{p0:+.2f} [{lo:+.1f}, {hi:+.1f}]{star}")
         rows.append(row)
-    tab2 = md_table(["Difference (pp)"] + hdr[1:], rows)
+    tab2 = md_table(["Difference (points)"] + hdr[1:], rows)
     json.dump(result, open(OUT / "speaker_bootstrap.json", "w"), indent=1)
     (OUT / "speaker_bootstrap.md").write_text(
         f"# Speaker-cluster bootstrap (B={B}, {result['n_speakers']} eval speakers)\n\n"

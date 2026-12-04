@@ -17,7 +17,7 @@ Attack-macro EER % with 95% percentile CI.
 
 ## Paired differences (same resampled speakers; * = 95% CI excludes 0)
 
-| Difference (pp) | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
+| Difference (points) | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | M+K − M+M | -5.18 [-6.1, -4.4]* | -4.15 [-5.3, -3.1]* | -4.53 [-5.0, -3.9]* | -3.48 [-4.3, -2.6]* | -1.19 [-1.8, -0.6]* | +0.12 [-0.5, +0.8] | -0.86 [-1.4, -0.4]* | -0.08 [-0.6, +0.5] |
 | M+K aug − M+M aug | -3.87 [-4.5, -3.3]* | -3.06 [-4.0, -2.3]* | -3.90 [-4.3, -3.4]* | -2.81 [-3.5, -2.0]* | -0.93 [-1.4, -0.4]* | +0.27 [-0.4, +0.9] | -1.47 [-1.8, -1.1]* | -0.62 [-1.2, -0.1]* |

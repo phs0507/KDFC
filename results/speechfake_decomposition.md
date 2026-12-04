@@ -1,9 +1,9 @@
 # SpeechFake-KO zero-shot, decomposed (pooled EER %)
 
-Swapping one class isolates which side shifts: a high 'CV real vs KDFC fake' EER means the
-detector rejects out-of-corpus real Korean speech (bona fide corpus shortcut).
+Swapping one class at a time shows which side shifts: a high 'CV bona fide vs. KDFC spoof' EER means that the
+detector rejects bona fide Korean speech from another corpus.
 
-| Train | KDFC clean (pooled) | SpeechFake-KO (CV real vs SF fake) | KDFC real vs SF fake | CV real vs KDFC fake | CV real rejected @ KDFC EER thr (%) |
+| Train | KDFC Clean (pooled) | SpeechFake-KO (CV bona fide vs. SF spoof) | KDFC bona fide vs. SF spoof | CV bona fide vs. KDFC spoof | CV bona fide rejected at KDFC EER threshold (%) |
 |---|---:|---:|---:|---:|---:|
 | KDFC only | 7.99 | 25.57 | 1.69 | 40.47 | 89.1 |
 | 19LA only | 31.26 | 70.09 | 31.49 | 68.87 | 89.3 |

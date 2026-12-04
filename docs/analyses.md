@@ -1,10 +1,11 @@
 # KDFC detailed analyses
 
-This page reports the analyses added in response to the ICASSP 2027 reviews, together with what each table shows.
+This page collects the supplementary analyses prepared during the ICASSP 2027 review, each followed by a short summary.
 Unless stated otherwise, every table is recomputed from score files on the **101,897-trial common cohort**
 (7,284 bona fide) that exists in all four processing conditions. EERs are in %. *K* and *U* are equal-weight means of
 attack-specific EERs over the 6 known and 9 unseen generators; each attack is scored against all bona fide trials.
-Scripts are in [`analysis/`](../analysis/) and machine-readable results in [`results/`](../results/).
+Differences are in percentage points ("points"). Values recomputed here can differ from the paper tables by 0.01 because of
+rounding. Scripts are in [`analysis/`](../analysis/) and machine-readable results in [`results/`](../results/).
 
 | Section | Question addressed |
 |---|---|
@@ -66,11 +67,11 @@ Scripts are in [`analysis/`](../analysis/) and machine-readable results in [`res
 | M+K aug | RIR | 35.10 | 25.31 | 40.44 | 38.42 | 36.99 | 31.46 | 20.59 | 40.46 | 45.92 | 41.96 | 35.35 | 51.12 | 39.66 | 41.64 | 40.74 | 34.62 | 39.71 |
 | M+K aug | Both | 37.97 | 25.85 | 40.44 | 40.19 | 38.37 | 32.58 | 20.66 | 41.90 | 47.61 | 43.51 | 35.34 | 53.28 | 40.91 | 42.79 | 40.92 | 35.90 | 40.77 |
 
-**What it shows.**
+**Observations.**
 - *Clean* is the reference condition. Raw-waveform detectors trained on KDFC are near ceiling on the known generators (< 1%).
-- Difficulty comes from the processed conditions: every generator rises to 10–50% under Codec, RIR and Both. The benchmark is therefore far from saturated where it matters, namely under channel effects.
-- Degradation is not uniform. **FreeVC** and **CosyVoice** are the hardest generators under every condition (RawGAT-ST FreeVC: 22.4% already in Clean). **OpenVoice** is among the easiest.
-- The unseen split is informative: U > K for every model in every condition.
+- Processing raises per-generator EERs to 3–41% under Codec, 13–46% under RIR and 20–50% under Both (four KDFC-trained models), so the benchmark is not saturated under channel effects.
+- Degradation is not uniform. The unseen **FreeVC** and **CosyVoice** are among the hardest generators in every condition (top four for every model; RawGAT-ST FreeVC: 22.4% even in Clean). Other generators lead in some cells: Diff-HierVC for RawNet2 and Tacotron2 for SSL-AASIST under RIR and Both. **OpenVoice** is among the easiest.
+- U > K for every model in every condition except M0 under Both (43.26 vs. 43.25), so the unseen split is harder than the known split.
 
 ## 2. Codec breakdown
 
@@ -168,15 +169,15 @@ Attack × codec EER under the *Codec* condition (each cell: one attack vs. all b
 | U-macro | 10.5 | 9.0 | 10.9 | 9.3 | 12.4 | 15.2 | 31.8 | 10.0 |
 | pooled | 8.0 | 6.8 | 8.8 | 7.0 | 10.0 | 12.2 | 30.1 | 8.2 |
 
-**What it shows.**
-- Codec degradation is **concentrated in low-bitrate speech codecs and neural codecs**. **Speex** (up to 37%), **EnCodec** (16–30%) and **AMR-WB** (9–16%) account for most codec failures.
-- AAC, MP3, Opus, Vorbis and DAC stay at roughly 2–9% pooled EER (`pooled` rows).
+**Observations.**
+- Codec errors are concentrated in two speech codecs and one neural codec: **Speex** (pooled EER up to 37%), **EnCodec** (16–30%) and **AMR-WB** (9–16%).
+- AAC, MP3, Opus, Vorbis and DAC stay at about 2–9% pooled EER (`pooled` rows).
 - SSL-AASIST differs: EnCodec is its main codec failure (30.1%), while Speex hurts it much less (12.2%) than the raw-waveform models (21–37%).
-- A single codec-macro number would hide this; per-codec reporting identifies which codec families future augmentation must cover.
+- A single codec-averaged EER would hide these differences; per-codec results show which codecs channel augmentation should cover.
 
 ## 3. RIR breakdown
 
-Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs; *Meas. A/B/C* = measured BUT ReverbDB RIRs with wet ratio α in .15–.30 / .30–.45 / .45–.60.
+Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs; *Meas. A/B/C* = measured BUT ReverbDB RIRs with wet coefficient α in .15–.30 / .30–.45 / .45–.60.
 
 #### RawNet2
 
@@ -270,9 +271,9 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 | U-macro | 20.3 | 33.0 | 36.7 | 48.1 |
 | pooled | 17.7 | 29.9 | 34.9 | 48.4 |
 
-**What it shows.**
+**Observations.**
 - Simulated evaluation RIRs affect the raw-waveform detectors far less than measured RIRs (4.6–6.1% pooled; SSL-AASIST 17.7%).
-- **Measured** RIRs raise EER to 27–34% already in the mildest wet range (A) and to 47–51% in C. Measured room responses are therefore the main source of RIR difficulty; this is why KDFC includes them in evaluation only.
+- **Measured** RIRs raise pooled EER to 27–34% even in the mildest wet range (A) and to 47–51% in C, so they are the main source of RIR difficulty. Measured RIRs appear only in evaluation, so this gap reflects generalization to rooms not seen in training or development.
 
 ## 4. Both condition (codec → RIR)
 
@@ -465,12 +466,12 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 | U-macro | 27.0 | 35.5 | 40.0 | 47.6 |
 | pooled | 24.8 | 33.5 | 38.6 | 47.8 |
 
-**What it shows.** The same factors dominate when codec and RIR are combined: Speex and EnCodec among codecs, and
+**Observations.** The same factors dominate when codec and RIR are combined: Speex and EnCodec among codecs, and
 measured RIRs among room responses.
 
 ## 5. Errors at a fixed operating point
 
-FRR and FAR at each model's **development-set EER threshold**, i.e. the operating point a deployed system would use.
+FRR and FAR at each model's **development-set EER threshold**, which is fixed without access to evaluation data.
 
 | Model | Cond. | FRR (bona fide) | FAR K (macro) | FAR U (macro) |
 |---|---:|---:|---:|---:|
@@ -493,12 +494,12 @@ FRR and FAR at each model's **development-set EER threshold**, i.e. the operatin
 
 <p align="center"><img src="../assets/fixed_threshold_errors.png" width="100%"></p>
 
-**What it shows.**
+**Observations.**
 - For the raw-waveform detectors, processing raises the **bona fide rejection rate** far more than the false acceptance rate (AASIST under Both: FRR 60.6% vs. known-attack FAR 3.8%). This suggests that the detectors treat codec/RIR artifacts themselves as evidence of spoofing. Because spoofed trials outnumber bona fide trials, this is a statement about rates, not error counts.
-- SSL-AASIST shows a different failure mode: under RIR it also **accepts more spoofs** (FAR 20–34%).
-- Utterance-paired conditions make these two failure modes separable.
+- SSL-AASIST shows a different failure mode: under RIR and Both its FAR also rises (21–34%).
+- Because the same utterances appear in every condition, these FRR/FAR changes can be attributed to processing rather than to differences in content.
 
-#### Standard channel augmentation
+#### Channel augmentation
 
 Frozen SSL-AASIST trained on KDFC with codec/RIR augmentation applied to both classes during training, compared with the
 same setup without augmentation (paper Table 5 run). One seed; [`results/kdfc_aug_baseline.md`](../results/kdfc_aug_baseline.md).
@@ -532,7 +533,7 @@ same setup without augmentation (paper Table 5 run). One seed; [`results/kdfc_au
 | SSL-AASIST | RIR | 29.06 | 29.08 ± 0.21 | 29.62 | 28.75 |
 | SSL-AASIST | Both | 33.33 | 33.33 ± 0.27 | 33.86 | 33.01 |
 
-**What it shows.** EER is invariant to the class ratio. Subsampling spoofs to 1:1 changes pooled EER by ≤ 0.3 points.
+**Observations.** EER is invariant to the class ratio. Subsampling spoofs to 1:1 changes pooled EER by ≤ 0.3 points.
 Differences between pooled and attack-macro EER come from **attack composition** (some generators are harder than
 others), not from imbalance. This is why the paper reports attack-macro K/U.
 
@@ -558,7 +559,7 @@ dependence among utterances from the same speaker. Paired differences use the sa
 
 #### Paired differences (same resampled speakers; * = 95% CI excludes 0)
 
-| Difference (pp) | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
+| Difference (points) | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | M+K − M+M | -5.18 [-6.1, -4.4]* | -4.15 [-5.3, -3.1]* | -4.53 [-5.0, -3.9]* | -3.48 [-4.3, -2.6]* | -1.19 [-1.8, -0.6]* | +0.12 [-0.5, +0.8] | -0.86 [-1.4, -0.4]* | -0.08 [-0.6, +0.5] |
 | M+K aug − M+M aug | -3.87 [-4.5, -3.3]* | -3.06 [-4.0, -2.3]* | -3.90 [-4.3, -3.4]* | -2.81 [-3.5, -2.0]* | -0.93 [-1.4, -0.4]* | +0.27 [-0.4, +0.9] | -1.47 [-1.8, -1.1]* | -0.62 [-1.2, -0.1]* |
@@ -570,10 +571,10 @@ dependence among utterances from the same speaker. Paired differences use the sa
 
 <p align="center"><img src="../assets/adaptation_bootstrap_ci.png" width="80%"></p>
 
-**What it shows.**
-- The KDFC adaptation benefit (M+K − M+M) is significant in all eight Clean/Codec × K/U comparisons, with and without augmentation: −5.18 [−6.1, −4.4] on Clean-K and −4.15 [−5.3, −3.1] on Clean-U.
+**Observations.**
+- The KDFC adaptation benefit (M+K − M+M) is significant (95% CI excludes zero) in all eight Clean/Codec × K/U comparisons, with and without augmentation: −5.18 [−6.1, −4.4] on Clean-K and −4.15 [−5.3, −3.1] on Clean-U.
 - **RIR-U and Both-U** differences are small, and their intervals include zero without augmentation. The paper does not claim an adaptation benefit there.
-- The SSL-AASIST runs reported in paper Tables 4 and 5 are separate training runs (Clean-K 2.00 [1.3, 2.8] vs. 2.71 [1.9, 3.4]); their intervals overlap.
+- The SSL-AASIST models in paper Tables 4 and 5 come from separate training runs (Clean-K 2.00 [1.3, 2.8] and 2.71 [1.9, 3.4]).
 - **Training seeds.** We repeated the equal-budget adaptation (paper Table 6) with two more seeds (1235 and 1236, in addition to the paper's 1234). The seed SD is at most 0.21 points for every model and condition, and M+K is better than M+M in every seed on Clean and Codec (K and U), with and without augmentation. Per-seed values and paired differences: [`results/seed_sweep.md`](../results/seed_sweep.md).
 
 #### Table 6 over three training seeds (mean ± SD, attack-macro EER %)
@@ -587,7 +588,7 @@ dependence among utterances from the same speaker. Paired differences use the sa
 
 ## 8. Silence
 
-Detectors retrained **and** evaluated on silence-trimmed audio, compared with the original models (paper Table 4). Common cohort of the trimmed sets: 101,876 trials.
+Detectors retrained **and** evaluated on silence-trimmed audio, compared with the original models (paper Table 4). Both versions are scored on the 101,876 trials common to the trimmed sets, so the *original* rows can differ from Table 4 by 0.01.
 
 | Model | Train/eval audio | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -607,11 +608,11 @@ Leading-silence-only detector, using the feature of Müller et al. (librosa trim
 | KDFC | FCNN (paper) | 26.92 |
 | ASVspoof 2019 LA | FCNN (paper) | 16.23 |
 
-**What it shows.**
+**Observations.**
 - After trimming, Clean-K EER stays at 0.3–1.7% for the raw-waveform models and 5.3% for SSL-AASIST (from 2.0%), so the detectors do **not** rely on silence alone.
 - Clean-U EER rises (AASIST 2.11 → 4.47%; RawNet2 1.84 → 9.83%; SSL-AASIST 8.29 → 11.67%). Silence is therefore one of the cues the detectors use, mainly for unseen generators.
 - Under processing the effect is model-dependent: RawNet2 changes little (Both-K 35.97 → 33.80), whereas RawGAT-ST degrades mainly on Codec (Codec-U 15.95 → 26.39) and SSL-AASIST by 1.7–4.6 points in every condition.
-- We release the silence-trimmed variant so that future work can report both.
+- [`data_prep/build_silence_trim.py`](../data_prep/build_silence_trim.py) builds the silence-trimmed variant, so future work can report results on both versions.
 
 ## 9. Duration, loudness, bandwidth and perceptual quality
 
@@ -662,7 +663,7 @@ on Korean speech are a relative proxy only.
 | ElevenLabs | U | 300 | 2.79 | 2.83 [2.60, 3.02] |
 | Typecast | U | 300 | 2.93 | 2.94 [2.72, 3.15] |
 
-**What it shows.**
+**Observations.**
 - **Speech quality.** Most generators are close to bona fide speech in predicted quality: 12 of 15 fall within 2.68–3.12 vs. 2.99 for bona fide. Generator MOS shows **no clear correlation** with generator EER (Spearman ρ = 0.14, p = .63 on Clean), so easier generators are not simply lower-quality ones.
 - **Signal statistics.**
   - Duration, level and bandwidth vary by generator, as expected from their native output formats; for example, XTTS outputs are longer and peak-normalized.
@@ -678,18 +679,18 @@ on Korean speech are a relative proxy only.
 | AASIST | 0.06 / 2.11 | 0.23 / 1.35 |
 | SSL-AASIST | 2.00 / 8.29 | 4.08 / 8.49 |
 
-Removing level differences at test time changes EER by at most 2.1 points, and every detector stays at or below 4.1% K / 8.5% U. The detectors therefore do not depend on loudness differences between classes or generators.
+Removing level differences at test time changes Clean EER by at most 2.1 points, and every detector stays at or below 4.1% K / 8.5% U. Level differences between classes or generators are therefore not a major cue for these detectors.
 
 ## 10. Independent Korean corpus (SpeechFake-KO)
 
 Zero-shot evaluation on the Korean subset of [SpeechFake](https://github.com/YMLLG/SpeechFake) (Huang et al., ACL 2025): Common Voice (CV) bona fide speech plus 5 generators
-(CosyVoice, EdgeTTS, MeloTTS, OpenVoice, SeedVC; 15,000 trials). To locate where errors come from, we swap one class
+(CosyVoice, EdgeTTS, MeloTTS, OpenVoice, SeedVC; 15,000 trials). To find which side the errors come from, we swap one class
 at a time between the two corpora.
 
 <p align="center"><img src="../assets/speechfake_decomposition.png" width="90%"></p>
 
 
-| Train | KDFC clean (pooled) | SpeechFake-KO (CV real vs SF fake) | KDFC real vs SF fake | CV real vs KDFC fake | CV real rejected @ KDFC EER thr (%) |
+| Train | KDFC Clean (pooled) | SpeechFake-KO (CV bona fide vs. SF spoof) | KDFC bona fide vs. SF spoof | CV bona fide vs. KDFC spoof | CV bona fide rejected at KDFC EER threshold (%) |
 |---|---:|---:|---:|---:|---:|
 | KDFC only | 7.99 | 25.57 | 1.69 | 40.47 | 89.1 |
 | 19LA only | 31.26 | 70.09 | 31.49 | 68.87 | 89.3 |
@@ -700,8 +701,8 @@ at a time between the two corpora.
 | M+M aug | 20.10 | 42.99 | 12.46 | 55.68 | 86.8 |
 | M+K aug | 16.34 | 41.43 | 11.03 | 51.84 | 85.5 |
 
-**What it shows.**
-- **Single-source training.** All detectors use the same frozen SSL-AASIST and differ only in training data. The **KDFC-only detector has the lowest SpeechFake-KO EER: 25.6%**, vs. ASVspoof 5 31.2%, multilingual MLAAD 54.8% and ASVspoof 2019 LA 70.1%. Training on KDFC transfers to an independent Korean corpus better than the English or multilingual sources.
+**Observations.**
+- **Single-source training.** All detectors use the same frozen SSL-AASIST and differ only in training data. The **KDFC-only detector has the lowest SpeechFake-KO EER: 25.6%**, vs. ASVspoof 5 31.2%, multilingual MLAAD 54.8% and ASVspoof 2019 LA 70.1%. In this evaluation, KDFC training transfers to the independent Korean corpus better than the English or multilingual sources.
 - **Spoof side.** For the KDFC- and MLAAD-based models, SpeechFake spoofs remain detectable against KDFC bona fide speech (1.7–12.6%). Every model that saw KDFC is better on this side than the corresponding model that did not.
-- **Bona fide side.** Most errors come from CV bona fide speech (crowd-sourced, compressed recordings). At each model's KDFC threshold, 62–95% of CV bona fide speech is rejected, including models that never saw KDFC (MLAAD M0: 94.9%). This bona fide domain shift is common to all training sources.
-- **Equal-budget adaptation.** Without augmentation, M+K is worse than M+M on SpeechFake-KO (52.7 vs. 45.2%) because it rejects more CV bona fide speech, although it detects SpeechFake spoofs better (9.8 vs. 12.6%). With matched channel augmentation, M+K is better (41.4 vs. 43.0%). We will add CV-KO bona fide speech as an out-of-corpus evaluation track.
+- **Bona fide side.** CV bona fide speech (crowd-sourced, compressed recordings) is the main source of the remaining errors. At each model's KDFC threshold, 62–95% of CV bona fide speech is rejected, including models that never saw KDFC (MLAAD M0: 94.9%). This bona fide domain shift is common to all training sources.
+- **Equal-budget adaptation.** Without augmentation, M+K is worse than M+M on SpeechFake-KO (52.7 vs. 45.2%) because it rejects more CV bona fide speech, although it detects SpeechFake spoofs better (9.8 vs. 12.6%). With matched channel augmentation, M+K is better (41.4 vs. 43.0%). The paper states the single bona fide corpus as a limitation (Sec. 4).

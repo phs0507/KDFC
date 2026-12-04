@@ -66,14 +66,15 @@ def speechfake():
                          kdfc_frr_at_kdfc_threshold=100 * float(np.mean(kb < thr)))
         rows.append([LABEL[name], f"{kdfc:.2f}", f"{native:.2f}", f"{spoof_side:.2f}", f"{bona_side:.2f}",
                      f"{frr_cv:.1f}"])
-    tab = md_table(["Train", "KDFC clean (pooled)", "SpeechFake-KO (CV real vs SF fake)",
-                    "KDFC real vs SF fake", "CV real vs KDFC fake", "CV real rejected @ KDFC EER thr (%)"],
+    tab = md_table(["Train", "KDFC Clean (pooled)", "SpeechFake-KO (CV bona fide vs. SF spoof)",
+                    "KDFC bona fide vs. SF spoof", "CV bona fide vs. KDFC spoof",
+                    "CV bona fide rejected at KDFC EER threshold (%)"],
                    rows)
     json.dump(out, open(OUT / "speechfake_decomposition.json", "w"), indent=1)
     (OUT / "speechfake_decomposition.md").write_text(
         "# SpeechFake-KO zero-shot, decomposed (pooled EER %)\n\n"
-        "Swapping one class isolates which side shifts: a high 'CV real vs KDFC fake' EER means the\n"
-        "detector rejects out-of-corpus real Korean speech (bona fide corpus shortcut).\n\n" + tab + "\n")
+        "Swapping one class at a time shows which side shifts: a high 'CV bona fide vs. KDFC spoof' EER means that the\n"
+        "detector rejects bona fide Korean speech from another corpus.\n\n" + tab + "\n")
     print(tab)
 
 
