@@ -6,7 +6,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 from common import CONDS, KNOWN, OUT, RES, UNSEEN, Cohort, eer, load_meta, md_table, read_txt
 
-TRIM = {"RawNet2": "RawNet2", "RawGAT-ST": "RawGATST", "AASIST": "AASIST"}
+TRIM = {"RawNet2": "RawNet2", "RawGAT-ST": "RawGATST", "AASIST": "AASIST", "SSL-AASIST": "SSL"}
 SUF = {"Clean": "clean", "Codec": "codec", "RIR": "rir", "Both": "both"}
 
 def main():

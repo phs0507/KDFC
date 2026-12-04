@@ -166,7 +166,7 @@ Details: [`docs/analyses.md`](docs/analyses.md#10-independent-korean-corpus-spee
 
 | Check | Result |
 |---|---|
-| Silence-trimmed retraining (train and eval trimmed) | Clean K stays below 2% for every model. Clean U rises (AASIST 2.11 → 4.47%, RawNet2 1.84 → 9.83%). Detectors use silence partly, not exclusively. |
+| Silence-trimmed retraining (train and eval trimmed) | Clean K stays at 0.3–1.7% for the raw-waveform models and 5.3% for SSL-AASIST (from 2.0%). Clean U rises (AASIST 2.11 → 4.47%, RawNet2 1.84 → 9.83%, SSL-AASIST 8.29 → 11.67%). Detectors use silence partly, not exclusively. |
 | Leading-silence-only detector (feature of Müller et al., as in the paper) | KDFC 26.9% vs. ASVspoof 2019 LA 16.2% pooled EER |
 | UTMOSv2 (300 utterances per class) | Bona fide 2.99. 12 of 15 generators fall within 2.68–3.12. Generator MOS does not correlate with EER (Spearman ρ = 0.14, p = .63). |
 | Duration, loudness, bandwidth | Per-generator statistics: [`docs/analyses.md`](docs/analyses.md#9-duration-loudness-bandwidth-and-perceptual-quality). Evaluating on loudness-normalized audio (−26 LUFS) keeps Clean EER within 2.1 pp (AASIST K/U 0.06/2.11 → 0.23/1.35), so detectors do not rely on level differences. |
@@ -267,6 +267,7 @@ python data_prep/build_eval_RIR_only.py     # RIR   (reuses the plan and seeds)
 ```bash
 python data_prep/build_silence_trim.py trim    # data/KDFC_silence_trim (same layout as data/KDFC; −45 dBFS, 10-ms blocks)
 python main.py --config config/AASIST.conf     # retrain with "database_path": "data/KDFC_silence_trim/"
+python main_ssl_kdfc.py --config config/ssl_after_silence_trim.conf
 python analysis/make_loudnorm_eval.py          # data/KDFC_loudnorm_eval: all evaluation audio at −26 LUFS
 ```
 
