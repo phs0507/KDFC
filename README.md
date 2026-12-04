@@ -54,6 +54,29 @@ Counts are before codec/RIR processing.
 
 \* Commercial APIs. Their outputs are **not** redistributed; see [Data](#data).
 
+<details>
+<summary>Code versions and checkpoints used for generation</summary>
+
+| Generator | Group | Type | Code (commit) | Checkpoint / model |
+|---|---|---|---|---|
+| GPT-SoVITS | known | TTS | [RVC-Boss/GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS/tree/c767f0b83b998e996a4d230d86da575a03f54a3f) `c767f0b` | v2Pro pretrained (`s1v3.ckpt`, `s2Gv2Pro.pth`) |
+| XTTS | known | TTS | [coqui-ai/TTS](https://github.com/coqui-ai/TTS) | `xtts_v2` |
+| Zonos | known | TTS | [Zyphra/Zonos](https://github.com/Zyphra/Zonos/tree/bc40d98e1e1ab54fc65c483be127a90e3c7c0645) `bc40d98` | `Zyphra/Zonos-v0.1-transformer` |
+| Fish-Speech | known | TTS | [fishaudio/fish-speech](https://github.com/fishaudio/fish-speech/tree/d3df50503b36314a964f66cac1af1e19e95bcfa3) `d3df505` | `openaudio-s1-mini` |
+| RVC | known | VC | [RVC-Project/Retrieval-based-Voice-Conversion-WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/tree/7ef19867780cf703841ebafb565a4e47d1ea86ff) `7ef1986` | v2, 48 kHz, RMVPE F0; one model per source speaker, fine-tuned from `pretrained_v2/f0G48k` for 120 epochs |
+| SeedVC | known | VC | [Plachtaa/seed-vc](https://github.com/Plachtaa/seed-vc/tree/51383efd921027683c89e5348211d93ff12ac2a8) `51383ef` | Seed-VC v2 (`v2/cfm_small.pth`, `v2/ar_base.pth`) |
+| OpenVoice | unseen | TTS | [myshell-ai/OpenVoice](https://github.com/myshell-ai/OpenVoice/tree/74a1d147b17a8c3092dd5430504bd83ef6c7eb23) `74a1d14` | OpenVoice V2 (`checkpoints_v2`, Korean base speaker `kr`) |
+| Chatterbox | unseen | TTS | [resemble-ai/chatterbox](https://github.com/resemble-ai/chatterbox/tree/ed27b95ee46b95be201147bafe5ca85ac57ac4f2) `ed27b95` | Chatterbox Multilingual |
+| CosyVoice | unseen | TTS | [FunAudioLLM/CosyVoice](https://github.com/FunAudioLLM/CosyVoice/tree/e15222b17cb0c48c810a0b014405c1a42f3a080c) `e15222b` | `Fun-CosyVoice3-0.5B` |
+| FreeVC | unseen | VC | [OlaWod/FreeVC](https://github.com/OlaWod/FreeVC/tree/60032a7b1b030831ae17a4b6959656d88df6cc9c) `60032a7` | `freevc.pth` (official) |
+| Diff-HierVC | unseen | VC | [hayeong0/Diff-HierVC](https://github.com/hayeong0/Diff-HierVC/tree/3ed2253cbe5bdd13f3934eae7e40ab5102ab2bde) `3ed2253` | `model_diffhier.pth` + BigVGAN vocoder (official) |
+| Tacotron2 | unseen | TTS | [NVIDIA/tacotron2](https://github.com/NVIDIA/tacotron2) | Tacotron2 + WaveGlow, fine-tuned on Korean speech |
+| SuperTonic | unseen | TTS | [supertone-inc/supertonic](https://github.com/supertone-inc/supertonic/tree/6fc89ea89eb29defb0ff2230b77c5a519acfe2a9) `6fc89ea` | Supertonic v2 (ONNX) |
+| ElevenLabs\* | unseen | TTS (API) | [elevenlabs-python v2.34.0](https://github.com/elevenlabs/elevenlabs-python/tree/v2.34.0) | `eleven_multilingual_v2` |
+| Typecast\* | unseen | TTS (API) | [typecast-python 0.1.5](https://pypi.org/project/typecast-python/0.1.5/) ([source](https://github.com/neosapience/typecast-sdk/tree/main/typecast-python)) | `ssfm-v21` (5 voices), `ssfm-v30` (5 voices) |
+
+</details>
+
 All synthesized speech was filtered by character error rate ([Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) large-v2, CER ≤ 15%). Neither class was silence-trimmed or loudness-normalized.
 
 **Labels.** Labels describe authenticity *before* processing: bona fide speech keeps its bona fide label after codec (including neural-codec) or RIR processing. This differs from CodecFake, which treats codec resynthesis itself as a spoof source.
@@ -348,7 +371,7 @@ Code and tools used, with the versions in this work:
 | [rir-generator](https://github.com/audiolabs/rir-generator/tree/v0.3.0) | simulated RIRs | v0.3.0 |
 | [BUT ReverbDB](https://speech.fit.vut.cz/software/but-speech-fit-reverb-database) | measured RIRs (CC BY 4.0) | – |
 | [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) | CER filtering (large-v2) | – |
-| [UTMOSv2](https://github.com/sarulab-speech/UTMOSv2) | predicted MOS | – |
+| [UTMOSv2](https://github.com/sarulab-speech/UTMOSv2/tree/cc2700db57bb83ee13dc31ebe1b868c254e15d09) | predicted MOS (default pretrained model) | commit `cc2700d` |
 
 ## License
 
