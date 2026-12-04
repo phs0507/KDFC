@@ -260,6 +260,14 @@ python data_prep/build_eval_codec_only.py   # Codec (reuses the plan and seeds)
 python data_prep/build_eval_RIR_only.py     # RIR   (reuses the plan and seeds)
 ```
 
+**Silence-trimmed and loudness-normalized variants**
+
+```bash
+python data_prep/build_silence_trim.py trim    # data/KDFC_silence_trim (same layout as data/KDFC; −45 dBFS, 10-ms blocks)
+python main.py --config config/AASIST.conf     # retrain with "database_path": "data/KDFC_silence_trim/"
+python analysis/make_loudnorm_eval.py          # data/KDFC_loudnorm_eval: all evaluation audio at −26 LUFS
+```
+
 ---
 
 ## Reproducing the analyses
