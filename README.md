@@ -125,8 +125,8 @@ Every number in this section can be recomputed from score files with the scripts
 <p align="center"><img src="assets/per_generator_eer.png" width="100%"></p>
 
 Degradation is concentrated in specific conditions rather than spread uniformly:
-- **Codec:** Speex, EnCodec and AMR-WB drive codec failures. AAC, MP3, Vorbis and DAC stay at roughly 2–8% pooled EER.
-- **RIR:** Simulated evaluation RIRs barely affect raw-waveform models (4.6–6.1% pooled EER). Measured BUT RIRs raise EER to 27–34% already in the mildest wet range (A).
+- **Codec:** Speex, EnCodec and AMR-WB drive codec failures. The other codecs (AAC, MP3, Opus, Vorbis, DAC) stay at roughly 2–9% pooled EER.
+- **RIR:** Measured BUT RIRs raise EER to 27–34% already in the mildest wet range (A), far above simulated evaluation RIRs for the raw-waveform models (4.6–6.1% pooled EER).
 - **Generators:** FreeVC and CosyVoice are the hardest generators under every condition.
 
 <p align="center"><img src="assets/attack_x_codec.png" width="100%"></p>
@@ -169,7 +169,7 @@ Details: [`docs/analyses.md`](docs/analyses.md#10-independent-korean-corpus-spee
 | Silence-trimmed retraining (train and eval trimmed) | Clean K stays at 0.3–1.7% for the raw-waveform models and 5.3% for SSL-AASIST (from 2.0%). Clean U rises (AASIST 2.11 → 4.47%, RawNet2 1.84 → 9.83%, SSL-AASIST 8.29 → 11.67%). Detectors use silence partly, not exclusively. |
 | Leading-silence-only detector (feature of Müller et al., as in the paper) | KDFC 26.9% vs. ASVspoof 2019 LA 16.2% pooled EER |
 | UTMOSv2 (300 utterances per class) | Bona fide 2.99. 12 of 15 generators fall within 2.68–3.12. Generator MOS does not correlate with EER (Spearman ρ = 0.14, p = .63). |
-| Duration, loudness, bandwidth | Per-generator statistics: [`docs/analyses.md`](docs/analyses.md#9-duration-loudness-bandwidth-and-perceptual-quality). Evaluating on loudness-normalized audio (−26 LUFS) keeps Clean EER within 2.1 pp (AASIST K/U 0.06/2.11 → 0.23/1.35), so detectors do not rely on level differences. |
+| Duration, loudness, bandwidth | Per-generator statistics: [`docs/analyses.md`](docs/analyses.md#9-duration-loudness-bandwidth-and-perceptual-quality). Evaluating on loudness-normalized audio (−26 LUFS) changes Clean EER by at most 2.1 points (SSL-AASIST K/U 2.00/8.29 → 4.08/8.49), so detectors do not rely on level differences. |
 | Class ratio (1:13) | Subsampling spoofs to 1:1 changes pooled EER by ≤ 0.3 pp. EER is ratio-invariant; pooled vs. macro differences come from attack composition. |
 
 ---

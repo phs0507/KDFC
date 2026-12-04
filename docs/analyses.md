@@ -271,7 +271,7 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 | pooled | 17.7 | 29.9 | 34.9 | 48.4 |
 
 **What it shows.**
-- Simulated evaluation RIRs barely affect the raw-waveform detectors (4.6–6.1% pooled; SSL-AASIST 17.7%).
+- Simulated evaluation RIRs affect the raw-waveform detectors far less than measured RIRs (4.6–6.1% pooled; SSL-AASIST 17.7%).
 - **Measured** RIRs raise EER to 27–34% already in the mildest wet range (A) and to 47–51% in C. Measured room responses are therefore the main source of RIR difficulty; this is why KDFC includes them in evaluation only.
 
 ## 4. Both condition (codec → RIR)
