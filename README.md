@@ -49,12 +49,12 @@ Counts are before codec/RIR processing.
 
 | Group | Generators |
 |---|---|
-| Known (train/dev/eval) | GPT-SoVITS, XTTS, Zonos, Fish-Speech, RVC, SeedVC |
-| Unseen (eval only) | OpenVoice, Chatterbox, CosyVoice, FreeVC, Diff-HierVC, Tacotron2, SuperTonic, ElevenLabs\*, Typecast\* |
+| Known (train/dev/eval) | [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS), [XTTS](https://github.com/coqui-ai/TTS), [Zonos](https://github.com/Zyphra/Zonos), [Fish-Speech](https://github.com/fishaudio/fish-speech), [RVC](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI), [SeedVC](https://github.com/Plachtaa/seed-vc) |
+| Unseen (eval only) | [OpenVoice](https://github.com/myshell-ai/OpenVoice), [Chatterbox](https://github.com/resemble-ai/chatterbox), [CosyVoice](https://github.com/FunAudioLLM/CosyVoice), [FreeVC](https://github.com/OlaWod/FreeVC), [Diff-HierVC](https://github.com/hayeong0/Diff-HierVC), [Tacotron2](https://github.com/NVIDIA/tacotron2), [SuperTonic](https://github.com/supertone-inc/supertonic), [ElevenLabs](https://elevenlabs.io)\*, [Typecast](https://typecast.ai)\* |
 
 \* Commercial APIs. Their outputs are **not** redistributed; see [Data](#data).
 
-All synthesized speech was filtered by character error rate (Faster-Whisper large-v2, CER ≤ 15%). Neither class was silence-trimmed or loudness-normalized.
+All synthesized speech was filtered by character error rate ([Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) large-v2, CER ≤ 15%). Neither class was silence-trimmed or loudness-normalized.
 
 **Labels.** Labels describe authenticity *before* processing: bona fide speech keeps its bona fide label after codec (including neural-codec) or RIR processing. This differs from CodecFake, which treats codec resynthesis itself as a spoof source.
 
@@ -334,7 +334,21 @@ This work was supported by a KOITA grant funded by MSIT (KOITA 20250002-38).
 
 The bona fide speech is derived from the AI-Hub dataset *다화자 음성합성 데이터*. 이 데이터는 한국지능정보사회진흥원의 사업결과입니다 (it is a product of a National Information Society Agency (NIA) project).
 
-Code builds on [AASIST](https://github.com/clovaai/aasist) (MIT, NAVER Corp.), [SSL_Anti-spoofing](https://github.com/TakHemlata/SSL_Anti-spoofing) (MIT) and [fairseq](https://github.com/facebookresearch/fairseq) (MIT). Measured RIRs come from [BUT ReverbDB](https://speech.fit.vut.cz/software/but-speech-fit-reverb-database) (CC BY 4.0).
+Code and tools used, with the versions in this work:
+
+| Component | Use | Version |
+|---|---|---|
+| [AASIST](https://github.com/clovaai/aasist/tree/a04c9863f63d44471dde8a6abcb3b082b07cd1d1) | AASIST baseline and training code (MIT, NAVER Corp.) | commit `a04c986` |
+| [RawNet2 baseline](https://github.com/asvspoof-challenge/2021/tree/main/LA/Baseline-RawNet2) | RawNet2 model | ASVspoof 2021 LA baseline |
+| [RawGAT-ST](https://github.com/eurecom-asp/RawGAT-ST-antispoofing) | RawGAT-ST model | – |
+| [SSL_Anti-spoofing](https://github.com/TakHemlata/SSL_Anti-spoofing/tree/4acaa61dcef5f7610f43aa4d0b29c4559b970cd2) | SSL-AASIST model (MIT) | commit `4acaa61` |
+| [fairseq](https://github.com/facebookresearch/fairseq/tree/a54021305d6b3c4c5959ac9395135f63202db8f1) | XLS-R 300M front-end (MIT) | commit `a540213` |
+| [EnCodec](https://github.com/facebookresearch/encodec/tree/v0.1.1) | neural codec (24 kHz model) | v0.1.1 |
+| [DAC](https://github.com/descriptinc/descript-audio-codec/tree/1.0.0) | neural codec (16 kHz model, 8 kbps) | 1.0.0 |
+| [rir-generator](https://github.com/audiolabs/rir-generator/tree/v0.3.0) | simulated RIRs | v0.3.0 |
+| [BUT ReverbDB](https://speech.fit.vut.cz/software/but-speech-fit-reverb-database) | measured RIRs (CC BY 4.0) | – |
+| [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) | CER filtering (large-v2) | – |
+| [UTMOSv2](https://github.com/sarulab-speech/UTMOSv2) | predicted MOS | – |
 
 ## License
 
