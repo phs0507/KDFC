@@ -147,7 +147,7 @@ Processing mainly makes detectors **reject bona fide speech**: AASIST under Both
 We resample the 28 evaluation speakers with replacement (B=2000). Every bona fide trial of a drawn speaker and every spoof that targets that speaker enters the replicate, so the CIs account for within-speaker dependence.
 - The KDFC adaptation benefit on Clean and Codec is significant in all eight comparisons (K/U × Clean/Codec × with and without augmentation).
 - Differences on RIR-U and Both-U are not significant.
-- Results over additional training seeds: *being added*.
+- Over three training seeds, the seed SD is ≤ 0.21 points, and M+K beats M+M in every seed on Clean and Codec ([`results/seed_sweep.md`](results/seed_sweep.md)).
 
 ### Single bona fide source: does KDFC training transfer to another Korean corpus?
 

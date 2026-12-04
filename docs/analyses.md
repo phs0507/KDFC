@@ -561,7 +561,16 @@ dependence among utterances from the same speaker. Paired differences use the sa
 - The KDFC adaptation benefit (M+K − M+M) is significant in all eight Clean/Codec × K/U comparisons, with and without augmentation: −5.18 [−6.1, −4.4] on Clean-K and −4.15 [−5.3, −3.1] on Clean-U.
 - **RIR-U and Both-U** differences are small, and their intervals include zero without augmentation. The paper does not claim an adaptation benefit there.
 - The SSL-AASIST runs reported in paper Tables 4 and 5 are separate training runs (Clean-K 2.00 [1.3, 2.8] vs. 2.71 [1.9, 3.4]); their intervals overlap.
-- Results over additional training seeds: *being added*.
+- **Training seeds.** We repeated the equal-budget adaptation (paper Table 6) with two more seeds (1235 and 1236, in addition to the paper's 1234). The seed SD is at most 0.21 points for every model and condition, and M+K is better than M+M in every seed on Clean and Codec (K and U), with and without augmentation. Per-seed values and paired differences: [`results/seed_sweep.md`](../results/seed_sweep.md).
+
+#### Table 6 over three training seeds (mean ± SD, attack-macro EER %)
+
+| Model | seeds | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| M+M | 3 | 14.86 ± 0.06 | 20.06 ± 0.05 | 21.45 ± 0.11 | 27.33 ± 0.06 | 39.17 ± 0.21 | 40.46 ± 0.10 | 41.85 ± 0.18 | 42.61 ± 0.08 |
+| M+K | 3 | 9.77 ± 0.04 | 15.99 ± 0.04 | 17.11 ± 0.09 | 23.96 ± 0.04 | 38.14 ± 0.08 | 40.71 ± 0.09 | 41.17 ± 0.13 | 42.60 ± 0.10 |
+| M+M aug | 3 | 14.96 ± 0.12 | 20.90 ± 0.15 | 19.96 ± 0.21 | 27.03 ± 0.21 | 35.66 ± 0.13 | 39.55 ± 0.09 | 37.54 ± 0.16 | 41.46 ± 0.07 |
+| M+K aug | 3 | 11.02 ± 0.06 | 17.64 ± 0.11 | 15.94 ± 0.10 | 24.01 ± 0.03 | 34.67 ± 0.07 | 39.72 ± 0.08 | 36.01 ± 0.10 | 40.85 ± 0.07 |
 
 ## 8. Silence
 
