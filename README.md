@@ -155,7 +155,7 @@ We resample the 28 evaluation speakers with replacement (B=2000). Every bona fid
 
 <p align="center"><img src="assets/speechfake_decomposition.png" width="90%"></p>
 
-We evaluate zero-shot on the Korean subset of SpeechFake (Common Voice bona fide speech + 5 generators). All detectors use the same frozen SSL-AASIST.
+We evaluate zero-shot on the Korean subset of [SpeechFake](https://github.com/YMLLG/SpeechFake) (Huang et al., ACL 2025; Common Voice bona fide speech + 5 generators). All detectors use the same frozen SSL-AASIST.
 - **KDFC-only training transfers best.** It gives the lowest SpeechFake-KO EER (25.6%) among single-source detectors: ASVspoof 5 31.2%, multilingual MLAAD 54.8%, ASVspoof 2019 LA 70.1%.
 - **Most remaining errors come from the bona fide side.** To locate them, we swap one class at a time. SpeechFake spoofs stay detectable against KDFC bona fide speech (1.7–12.6% for KDFC- and MLAAD-based models). Common Voice bona fide speech is largely rejected at the KDFC threshold, even by models that never saw KDFC (MLAAD M0: 94.9%).
 - **Equal-budget adaptation.** Without augmentation, M+K trails M+M (52.7 vs. 45.2%) because it rejects more Common Voice bona fide speech, while detecting SpeechFake spoofs better (9.8 vs. 12.6%). With matched channel augmentation, M+K is better (41.4 vs. 43.0%).
@@ -168,7 +168,7 @@ Details: [`docs/analyses.md`](docs/analyses.md#10-independent-korean-corpus-spee
 |---|---|
 | Silence-trimmed retraining (train and eval trimmed) | Clean K stays at 0.3–1.7% for the raw-waveform models and 5.3% for SSL-AASIST (from 2.0%). Clean U rises (AASIST 2.11 → 4.47%, RawNet2 1.84 → 9.83%, SSL-AASIST 8.29 → 11.67%). Detectors use silence partly, not exclusively. |
 | Leading-silence-only detector (feature of Müller et al., as in the paper) | KDFC 26.9% vs. ASVspoof 2019 LA 16.2% pooled EER |
-| UTMOSv2 (300 utterances per class) | Bona fide 2.99. 12 of 15 generators fall within 2.68–3.12. Generator MOS does not correlate with EER (Spearman ρ = 0.14, p = .63). |
+| [UTMOSv2](https://github.com/sarulab-speech/UTMOSv2) MOS predictor (300 utterances per class; trained on English/Japanese ratings, so a relative measure here) | Bona fide 2.99. 12 of 15 generators fall within 2.68–3.12. Generator MOS shows no clear correlation with EER (Spearman ρ = 0.14, p = .63). |
 | Duration, loudness, bandwidth | Per-generator statistics: [`docs/analyses.md`](docs/analyses.md#9-duration-loudness-bandwidth-and-perceptual-quality). Evaluating on loudness-normalized audio (−26 LUFS) changes Clean EER by at most 2.1 points (SSL-AASIST K/U 2.00/8.29 → 4.08/8.49), so detectors do not rely on level differences. |
 | Class ratio (1:13) | Subsampling spoofs to 1:1 changes pooled EER by ≤ 0.3 pp. EER is ratio-invariant; pooled vs. macro differences come from attack composition. |
 

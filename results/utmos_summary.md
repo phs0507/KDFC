@@ -1,6 +1,6 @@
 # UTMOSv2 on KDFC clean eval (stratified sample)
 
-UTMOSv2 (sarulab-speech, VMC2024 T05) is trained on English/Japanese ratings; values on Korean are a relative proxy only.
+UTMOSv2 (https://github.com/sarulab-speech/UTMOSv2; Baba et al., IEEE SLT 2024, arXiv:2409.09305) is an automatic MOS predictor trained on English/Japanese ratings; values on Korean are a relative proxy only.
 
 | Class | Group | n | Mean UTMOS | Median [IQR] |
 |---|---:|---:|---:|---:|

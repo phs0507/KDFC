@@ -639,7 +639,7 @@ spectral peak (Welch PSD). Leading silence is the duration before the first 10-m
 
 Per-class distributions for the train and evaluation sets: [`results/signal_stats_by_class.csv`](../results/signal_stats_by_class.csv).
 
-**UTMOSv2** (300 utterances per class, clean evaluation set). UTMOSv2 is trained on English/Japanese ratings, so values
+**[UTMOSv2](https://github.com/sarulab-speech/UTMOSv2)** (Baba et al., IEEE SLT 2024, [arXiv:2409.09305](https://arxiv.org/abs/2409.09305)), an automatic MOS predictor (300 utterances per class, clean evaluation set). UTMOSv2 is trained on English/Japanese ratings, so values
 on Korean speech are a relative proxy only.
 
 
@@ -663,7 +663,7 @@ on Korean speech are a relative proxy only.
 | Typecast | U | 300 | 2.93 | 2.94 [2.72, 3.15] |
 
 **What it shows.**
-- **Speech quality.** Most generators are close to bona fide speech in predicted quality: 12 of 15 fall within 2.68–3.12 vs. 2.99 for bona fide. Generator MOS is **not correlated** with generator EER (Spearman ρ = 0.14, p = .63 on Clean), so easier generators are not simply lower-quality ones.
+- **Speech quality.** Most generators are close to bona fide speech in predicted quality: 12 of 15 fall within 2.68–3.12 vs. 2.99 for bona fide. Generator MOS shows **no clear correlation** with generator EER (Spearman ρ = 0.14, p = .63 on Clean), so easier generators are not simply lower-quality ones.
 - **Signal statistics.**
   - Duration, level and bandwidth vary by generator, as expected from their native output formats; for example, XTTS outputs are longer and peak-normalized.
   - Neither class was level-normalized or trimmed, so that each generator's native output is preserved.
@@ -682,7 +682,7 @@ Removing level differences at test time changes EER by at most 2.1 points, and e
 
 ## 10. Independent Korean corpus (SpeechFake-KO)
 
-Zero-shot evaluation on the Korean subset of SpeechFake: Common Voice (CV) bona fide speech plus 5 generators
+Zero-shot evaluation on the Korean subset of [SpeechFake](https://github.com/YMLLG/SpeechFake) (Huang et al., ACL 2025): Common Voice (CV) bona fide speech plus 5 generators
 (CosyVoice, EdgeTTS, MeloTTS, OpenVoice, SeedVC; 15,000 trials). To locate where errors come from, we swap one class
 at a time between the two corpora.
 
