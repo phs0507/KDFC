@@ -610,7 +610,7 @@ Leading-silence-only detector, using the feature of Müller et al. (librosa trim
 **What it shows.**
 - After trimming, Clean-K EER stays at 0.3–1.7% for the raw-waveform models and 5.3% for SSL-AASIST (from 2.0%), so the detectors do **not** rely on silence alone.
 - Clean-U EER rises (AASIST 2.11 → 4.47%; RawNet2 1.84 → 9.83%; SSL-AASIST 8.29 → 11.67%). Silence is therefore one of the cues the detectors use, mainly for unseen generators.
-- Under processing the effect is model-dependent: RawNet2 changes little (Both-K 35.97 → 33.80), whereas RawGAT-ST degrades mainly on Codec (Codec-U 15.95 → 26.39) and SSL-AASIST by 2–5 points in every condition.
+- Under processing the effect is model-dependent: RawNet2 changes little (Both-K 35.97 → 33.80), whereas RawGAT-ST degrades mainly on Codec (Codec-U 15.95 → 26.39) and SSL-AASIST by 1.7–4.6 points in every condition.
 - We release the silence-trimmed variant so that future work can report both.
 
 ## 9. Duration, loudness, bandwidth and perceptual quality
