@@ -1,5 +1,5 @@
 {
- "KDFC (no aug, Table 5 run)": {
+ "KDFC (no augmentation, Table 5 run)": {
   "kdfc": {
    "Clean": {
     "K": 2.710086282374346,
@@ -19,7 +19,7 @@
    }
   }
  },
- "KDFC + codec/RIR aug": {
+ "KDFC + codec/RIR augmentation": {
   "kdfc": {
    "Clean": {
     "K": 2.3732146179383284,

@@ -1,0 +1,14 @@
+{
+ "n_generators": 15,
+ "spearman_rho": 0.1357142857142857,
+ "p_value": 0.6296204418728145,
+ "eer": "Clean EER per generator, mean over the four Table 4 detectors",
+ "per_model_rho": {
+  "RawNet2": 0.5035714285714286,
+  "RawGAT-ST": 0.35125673653900047,
+  "AASIST": 0.33333547447068407,
+  "SSL-AASIST": 0.2071428571428571
+ },
+ "bona_fide_mean": 2.993,
+ "generators_within_0_32_of_bona_fide": 12
+}

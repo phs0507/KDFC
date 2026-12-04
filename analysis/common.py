@@ -1,20 +1,49 @@
-"""Shared loaders and metrics for the KDFC rebuttal analyses (score re-aggregation only)."""
+"""Shared paths, loaders and metrics for the score-level analyses in analysis/.
+
+Every script here re-aggregates existing score files; none of them runs a model.
+"""
 
 import csv
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 
-import os
 REPO = Path(__file__).resolve().parents[1]
 KDFC_DATA = Path(os.environ.get("KDFC_DATA", REPO / "data/KDFC"))
 EXP_ROOT = Path(os.environ.get("KDFC_EXP_ROOT", REPO))
-ROOT = EXP_ROOT
-RES = ROOT / "exp_result"
+RES = EXP_ROOT / "exp_result"
 META = KDFC_DATA / "INFO/eval_processing_plan.jsonl"
 OUT = REPO / "results"
 CONDS = ("Clean", "Codec", "RIR", "Both")
+
+# Experiment layout (directories under exp_result/, as written by the commands in the README)
+TABLE4 = RES / "table4"                    # <model>/eval_<cond>/ and eval_dev/ (main.py / main_ssl_kdfc.py --eval)
+SILENCE_TRIM = RES / "silence_trim"        # same layout, models retrained on silence-trimmed audio
+TABLE5 = RES / "table5_frozen_ssl"         # KDFC/, 19LA/, ASV5/ (run_table5_frozen_ssl.py)
+MLAAD = RES / "mlaad_frozen_ssl"           # MLAAD/ = M0 (run_mlaad_frozen_ssl.py)
+EQUAL_BUDGET = RES / "equal_budget"        # MplusM/, MplusK/ (run_equal_budget_adaptation.py)
+EQUAL_BUDGET_AUG = RES / "equal_budget_aug"  # MplusM_aug/, MplusK_aug/
+KDFC_AUG = RES / "kdfc_channel_aug"        # KDFC/ = KDFC-trained SSL-AASIST with channel augmentation
+LOUDNORM = RES / "loudnorm_eval"           # <model>/eval_clean/ on loudness-normalized audio
+SPEECHFAKE = RES / "speechfake_ko"         # <name>/scores.csv (eval_speechfake_ko.py)
+SILENCE_ONLY = RES / "silence_only_fcnn"   # features/ (analysis/silence_only_fcnn.py)
+SCORE_FILE = "eval_scores_using_best_dev_model.txt"
+TABLE4_MODELS = ("RawNet2", "RawGAT-ST", "AASIST", "SSL-AASIST")
+
+# The paper's evaluation cohort. Set KDFC_EXPECT_COHORT=0 for other subsets (e.g. the public release).
+EXPECTED_COHORT = (101897, 7284)
+CHECK_COHORT = os.environ.get("KDFC_EXPECT_COHORT", "1") != "0"
+
+
+def seed_run(branch, seed):
+    """Run directory of an equal-budget branch; seed 1234 is the paper run."""
+    base = EQUAL_BUDGET_AUG if branch.endswith("_aug") else EQUAL_BUDGET
+    if seed != 1234:
+        base = base.with_name(f"{base.name}_seed{seed}")
+    return base / branch
+
 
 KNOWN = ("GPT-SoVITS", "XTTS", "Zonos", "fish-speech", "RVC", "seed-vc")
 UNSEEN = ("OpenVoice", "chatterbox", "CosyVoice", "FreeVC", "Diff-HierVC", "taco2",
@@ -27,18 +56,13 @@ CODEC_NAMES = {"aac": "AAC", "mp3": "MP3", "opus": "Opus", "vorbis": "Vorbis", "
                "speex": "Speex", "encodec": "EnCodec", "dac": "DAC"}
 RIRS = ("sim", "meas-A", "meas-B", "meas-C")  # measured buckets mild/mid/strong = wet ranges A/B/C
 
-T4 = {
-    "RawNet2": ("Dev_variants_train/LA_RawNet2_baseline_ep100_bs32", "LA_RawNet2_db_{}_only_ep100_bs32"),
-    "RawGAT-ST": ("Dev_variants_train/LA_RawGATST_baseline_ep100_bs24", "LA_RawGATST_db_{}_only_ep100_bs24"),
-    "AASIST": ("Dev_variants_train/LA_AASIST_ep100_bs24", "LA_AASIST_db_{}_only_ep100_bs24"),
-}
 CSV_RUNS = {
-    "SSL-AASIST (Table 5 run)": RES / "Table5_frozen_bs64_w16/KDFC",
-    "M0": RES / "Table5_MLAAD_frozen_bs64_w16/MLAAD",
-    "M+M": RES / "Equal_budget_MLAAD_KDFC_bs64/MplusM",
-    "M+K": RES / "Equal_budget_MLAAD_KDFC_bs64/MplusK",
-    "M+M aug": RES / "E3_channel_aug_bs64/MplusM_aug",
-    "M+K aug": RES / "E3_channel_aug_bs64/MplusK_aug",
+    "SSL-AASIST (Table 5 run)": TABLE5 / "KDFC",
+    "M0": MLAAD / "MLAAD",
+    "M+M": seed_run("MplusM", 1234),
+    "M+K": seed_run("MplusK", 1234),
+    "M+M aug": seed_run("MplusM_aug", 1234),
+    "M+K aug": seed_run("MplusK_aug", 1234),
 }
 
 
@@ -84,28 +108,31 @@ def read_csv(path):
     return out
 
 
-def t4_paths(model):
-    if model == "SSL-AASIST":
-        base = RES / "SSL_before_silence_trim"
-        return {c: base / f"eval_{c.lower()}/eval_scores_using_best_dev_model.txt" for c in CONDS}
-    run, tmpl = T4[model]
-    name = run.split("/")[-1]
-    return {
-        "Clean": RES / run / "eval_scores_using_best_dev_model.txt",
-        "Codec": RES / "Dev_variants_train/Codec_only" / tmpl.format("codec") / "eval_scores_using_best_dev_model.txt",
-        "RIR": RES / "Dev_variants_train/RIR_only" / tmpl.format("rir") / "eval_scores_using_best_dev_model.txt",
-        "Both": RES / run / "eval_variants" / name / "eval_scores_using_best_dev_model.txt",
-    }
+def score_paths(model, root=TABLE4, split="eval"):
+    """Score files of a main.py / main_ssl_kdfc.py model directory (one per condition)."""
+    if split == "dev":
+        return root / model / "eval_dev" / SCORE_FILE
+    return {c: root / model / f"eval_{c.lower()}" / SCORE_FILE for c in CONDS}
+
+
+def require(paths):
+    """Fail with the full list of missing inputs instead of silently skipping them."""
+    missing = [str(p) for p in paths if not Path(p).exists()]
+    if missing:
+        raise FileNotFoundError("missing inputs:\n  " + "\n  ".join(missing))
 
 
 def load_model(model):
     if model in CSV_RUNS:
-        run = CSV_RUNS[model]
-        return {c: read_csv(run / f"KDFC_{c.lower()}_scores.csv") for c in CONDS}
-    return {c: read_txt(p) for c, p in t4_paths(model).items()}
+        paths = {c: CSV_RUNS[model] / f"KDFC_{c.lower()}_scores.csv" for c in CONDS}
+        require(paths.values())
+        return {c: read_csv(p) for c, p in paths.items()}
+    paths = score_paths(model)
+    require(paths.values())
+    return {c: read_txt(p) for c, p in paths.items()}
 
 
-ALL_MODELS = ("RawNet2", "RawGAT-ST", "AASIST", "SSL-AASIST", *CSV_RUNS)
+ALL_MODELS = (*TABLE4_MODELS, *CSV_RUNS)
 
 
 class Cohort:
@@ -126,7 +153,12 @@ class Cohort:
 
 
 def eer(bona, spoof):
-    """EER (%) with higher score = bona fide; same rule as recompute_table4_common.py."""
+    """EER (%) with higher score = bona fide, by a threshold sweep over all observed scores.
+
+    A trial whose score equals the threshold counts as accepted. evaluation.compute_eer (ASVspoof
+    DET convention, used for the paper tables) counts it as rejected, so the two can differ by one
+    trial at the crossing point (at most 0.01 percentage points on the KDFC cohort).
+    """
     bona = np.sort(bona)
     spoof = np.sort(spoof)
     thr = np.concatenate((bona, spoof))
@@ -155,7 +187,17 @@ def common_cohort(meta, models):
         for c in CONDS:
             s = set(m[c])
             ids = s if ids is None else ids & s
-    return Cohort(meta, ids)
+    cohort = Cohort(meta, ids)
+    check_cohort(cohort)
+    return cohort
+
+
+def check_cohort(cohort, expected=EXPECTED_COHORT):
+    found = (len(cohort.ids), int(cohort.bona.sum()))
+    if CHECK_COHORT and found != expected:
+        raise ValueError(f"cohort has {found[0]} trials ({found[1]} bona fide); expected {expected[0]} "
+                         f"({expected[1]}). Some score files are incomplete; set KDFC_EXPECT_COHORT=0 "
+                         "to analyse a different subset on purpose.")
 
 
 def fmt(x, nd=2):

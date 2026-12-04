@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import shutil
 import sys
 import warnings
 from importlib import import_module
@@ -347,6 +348,8 @@ def main() -> None:
             if dev_eer <= best_dev:
                 best_dev = dev_eer
                 torch.save(model.state_dict(), weights_dir / "best.pth")
+                # dev_score.txt is overwritten every epoch; keep the scores of the selected checkpoint.
+                shutil.copyfile(dev_score, metrics_dir / "best_dev_score.txt")
             writer.add_scalar("loss", loss, epoch)
             writer.add_scalar("dev_eer", dev_eer, epoch)
             writer.add_scalar("best_dev_eer", best_dev, epoch)

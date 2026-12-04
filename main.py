@@ -9,6 +9,7 @@ MIT license
 import argparse
 import json
 import os
+import shutil
 import sys
 import warnings
 from importlib import import_module
@@ -45,6 +46,13 @@ def main(args: argparse.Namespace) -> None:
     with open(args.config, "r") as f_json:
         config = json.loads(f_json.read())
     config["eval_set"] = getattr(args, "eval_set", "clean")
+    # command-line overrides (used for the silence-trimmed and loudness-normalized variants)
+    if args.database_path:
+        config["database_path"] = args.database_path
+    if args.batch_size:
+        config["batch_size"] = args.batch_size
+    if args.eval_model_weights:
+        config["model_path"] = args.eval_model_weights
     model_config = config["model_config"]
     optim_config = config["optim_config"]
     optim_config["epochs"] = config["num_epochs"]
@@ -86,10 +94,12 @@ def main(args: argparse.Namespace) -> None:
             model_tag = model_tag + "_{}".format(args.comment)
         model_tag = output_dir / model_tag
     model_save_path = model_tag / "weights"
-    eval_score_path = model_tag / config["eval_output"]
-    if config.get("eval_set", "clean") != "clean":
+    if args.eval:
+        # --eval scores one condition with a fixed checkpoint: <model_tag>/eval_<condition>/
         eval_score_path = model_tag / f"eval_{config['eval_set']}" / config["eval_output"]
         eval_score_path.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        eval_score_path = model_tag / config["eval_output"]
     writer = SummaryWriter(model_tag)
     os.makedirs(model_save_path, exist_ok=True)
     copy(args.config, model_tag / "config.conf")
@@ -106,28 +116,25 @@ def main(args: argparse.Namespace) -> None:
     # define model architecture
     model = get_model(model_config, device)
 
-    # define dataloaders
-    trn_loader, dev_loader, eval_loader = get_loader(
-        database_path, args.seed, config)
-
     # evaluates pretrained model and exit script
     if args.eval:
+        eval_loader = get_eval_loader(database_path, config)
         model.load_state_dict(
             torch.load(config["model_path"], map_location=device))
         print("Model loaded : {}".format(config["model_path"]))
         print("Start evaluation...")
         produce_evaluation_file(eval_loader, model, device,
                                 eval_score_path, eval_trial_path, config)
-        # calculate_tDCF_EER(cm_scores_file=eval_score_path,
-        #                    asv_score_file=database_path /
-        #                    config["asv_score_path"],
-        #                    output_file=model_tag / "t-DCF_EER.txt")
         print("DONE.")
-        eval_eer, _ = calculate_tDCF_EER(
+        calculate_tDCF_EER(
             cm_scores_file=eval_score_path,
             asv_score_file=database_path / config["asv_score_path"],
-            output_file=model_tag/"loaded_model_t-DCF_EER.txt")
+            output_file=eval_score_path.parent / "loaded_model_t-DCF_EER.txt")
         sys.exit(0)
+
+    # define dataloaders
+    trn_loader, dev_loader, eval_loader = get_loader(
+        database_path, args.seed, config)
 
     # get optimizer and scheduler
     optim_config["steps_per_epoch"] = len(trn_loader)
@@ -170,6 +177,8 @@ def main(args: argparse.Namespace) -> None:
             torch.save(model.state_dict(), epoch_path)
             # The submission protocol selects checkpoints using development data only.
             torch.save(model.state_dict(), model_save_path / "best.pth")
+            # Keep the development scores of the selected checkpoint (dev_score.txt is overwritten every epoch).
+            shutil.copyfile(metric_path / "dev_score.txt", metric_path / "best_dev_score.txt")
 
             # do evaluation whenever best model is renewed
             if str_to_bool(config["eval_all_best"]):
@@ -195,17 +204,20 @@ def main(args: argparse.Namespace) -> None:
             n_swa_update += 1
         writer.add_scalar("best_dev_eer", best_dev_eer, epoch)
 
-    print("Start final evaluation")
+    # Final evaluation of the SWA-averaged weights (saved as swa.pth). Reported results use best.pth,
+    # scored separately with --eval (see README), so the SWA scores are written to their own file.
+    print("Start final evaluation (SWA weights)")
     epoch += 1
     if n_swa_update > 0:
         optimizer_swa.swap_swa_sgd()
         optimizer_swa.bn_update(trn_loader, model, device=device)
-    produce_evaluation_file(eval_loader, model, device, eval_score_path,
+    swa_score_path = model_tag / "eval_scores_swa.txt"
+    produce_evaluation_file(eval_loader, model, device, swa_score_path,
                             eval_trial_path, config)
-    eval_eer, _ = calculate_tDCF_EER(cm_scores_file=eval_score_path,
+    eval_eer, _ = calculate_tDCF_EER(cm_scores_file=swa_score_path,
                                              asv_score_file=database_path /
                                              config["asv_score_path"],
-                                             output_file=model_tag / "t-DCF_EER.txt")
+                                             output_file=model_tag / "t-DCF_EER_swa.txt")
     f_log = open(model_tag / "metric_log.txt", "a")
     f_log.write("=" * 5 + "\n")
     f_log.write("EER: {:.3f}".format(eval_eer))
@@ -234,7 +246,25 @@ EVAL_SETS = {
     "codec": ("eval_codec", "KDFC_eval_codec_info.txt"),
     "rir": ("eval_rir", "KDFC_eval_rir_info.txt"),
     "both": ("eval_both", "KDFC_eval_both_info.txt"),
+    # development set scored with the selected checkpoint (fixed-threshold analysis)
+    "dev": ("dev", "KDFC_dev_info.txt"),
 }
+
+
+def get_eval_loader(database_path: Path, config: dict) -> DataLoader:
+    """Evaluation loader only (used with --eval; train/dev lists are not needed)."""
+    eval_dir, eval_info = EVAL_SETS[config.get("eval_set", "clean")]
+    file_eval = genSpoof_list(dir_meta=database_path / 'INFO' / eval_info,
+                              is_train=False,
+                              is_eval=True)
+    eval_set = Dataset_ASVspoof2019_devNeval(list_IDs=file_eval,
+                                             base_dir=database_path / eval_dir)
+    return DataLoader(eval_set,
+                      batch_size=config["batch_size"],
+                      shuffle=False,
+                      drop_last=False,
+                      pin_memory=True,
+                      num_workers=int(config.get("num_workers", 0)))
 
 
 def get_loader(
@@ -417,9 +447,17 @@ if __name__ == "__main__":
     parser.add_argument("--eval_model_weights",
                         type=str,
                         default=None,
-                        help="directory to the model weight file (can be also given in the config file)")
+                        help="model weight file for --eval (overrides model_path in the config)")
+    parser.add_argument("--database_path",
+                        type=str,
+                        default=None,
+                        help="override database_path in the config (e.g. data/KDFC_silence_trim)")
+    parser.add_argument("--batch_size",
+                        type=int,
+                        default=None,
+                        help="override batch_size in the config")
     parser.add_argument("--eval_set",
-                        choices=("clean", "codec", "rir", "both"),
+                        choices=("clean", "codec", "rir", "both", "dev"),
                         default="clean",
-                        help="KDFC evaluation condition (default: clean)")
+                        help="KDFC evaluation condition, or dev (default: clean)")
     main(parser.parse_args())

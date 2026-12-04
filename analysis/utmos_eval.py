@@ -18,7 +18,7 @@ import utmosv2
 _DL = tud.DataLoader
 
 
-class _NoPinLoader(_DL):  # pinned host memory fails on this machine (CUDA invalid argument)
+class _NoPinLoader(_DL):  # pinned host memory raised 'CUDA invalid argument' in our environment
     def __init__(self, *a, **k):
         k["pin_memory"] = False
         super().__init__(*a, **k)
@@ -26,10 +26,8 @@ class _NoPinLoader(_DL):  # pinned host memory fails on this machine (CUDA inval
 
 tud.DataLoader = _NoPinLoader
 
-import os
 REPO = Path(__file__).resolve().parents[1]
 KDFC_DATA = Path(os.environ.get("KDFC_DATA", REPO / "data/KDFC"))
-EXP_ROOT = Path(os.environ.get("KDFC_EXP_ROOT", REPO))
 DATA = KDFC_DATA
 OUT = REPO / "results"
 N = int(os.environ.get("N_PER_CLASS", 300))
@@ -45,7 +43,7 @@ def main():
     for algo in sorted(by):
         idx = rng.choice(len(by[algo]), min(N, len(by[algo])), replace=False)
         sample += [by[algo][i] for i in sorted(idx)]
-    tmp = Path(tempfile.mkdtemp(prefix="utmos_", dir=os.environ.get("UTMOS_LINKDIR", "/tmp")))
+    tmp = Path(tempfile.mkdtemp(prefix="utmos_", dir=os.environ.get("UTMOS_LINKDIR")))
     for r in sample:  # UTMOSv2 globs *.wav; soundfile reads FLAC content regardless of extension
         (tmp / f"{r['key']}.wav").symlink_to(DATA / "eval" / "flac" / f"{r['key']}.flac")
     model = utmosv2.create_model(pretrained=True, device="cuda:0")

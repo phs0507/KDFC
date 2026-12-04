@@ -10,3 +10,8 @@ exp_result/
 .venv/
 venv/
 external/
+
+# utterance-level intermediate files (released with the data)
+results/cohort_scores.npz
+results/utmos_eval_sample.csv
+results/quality_features.csv

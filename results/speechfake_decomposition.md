@@ -1,7 +1,7 @@
-# SpeechFake-KO cross-dataset evaluation, decomposed (pooled EER %)
+# SpeechFake-KO cross-dataset evaluation with class substitution (pooled EER %)
 
-Swapping one class at a time shows which side shifts: a high 'CV bona fide vs. KDFC spoof' EER means that the
-detector rejects bona fide Korean speech from another corpus.
+CV = Common Voice bona fide speech, SF = SpeechFake-KO spoofs. Each EER column pairs a different bona fide
+and spoof set. The last column is a rejection rate (FRR) at each model's KDFC Clean EER threshold, not an EER.
 
 | Train | KDFC Clean (pooled) | SpeechFake-KO (CV bona fide vs. SF spoof) | KDFC bona fide vs. SF spoof | CV bona fide vs. KDFC spoof | CV bona fide rejected at KDFC EER threshold (%) |
 |---|---:|---:|---:|---:|---:|

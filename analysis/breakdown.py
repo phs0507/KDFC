@@ -2,6 +2,7 @@
 """Per-generator, attack x codec, attack x RIR, fixed-threshold and class-ratio analyses.
 
 All numbers are re-aggregations of existing score files on the 101,897-trial common cohort.
+Writes results/*.json, results/breakdown*.md and results/cohort_scores.npz (input of later scripts).
 """
 
 import json
@@ -11,8 +12,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import (CODEC_NAMES, CODECS, CONDS, KNOWN, OUT, RES, RIRS, UNSEEN, ALL_MODELS, common_cohort,
-                    eer, fmt, load_meta, load_model, macro, md_table, nice, read_txt)
+from common import (ALL_MODELS, CODEC_NAMES, CODECS, CONDS, KNOWN, OUT, RIRS, TABLE4_MODELS, UNSEEN,
+                    common_cohort, eer, fmt, load_meta, load_model, macro, md_table, nice, require, score_paths)
 
 ATTACKS = KNOWN + UNSEEN
 
@@ -57,12 +58,15 @@ def factor(models, cohort, cond, field, levels):
     return recs, "\n\n".join(blocks)
 
 
-DEV = {
-    "RawNet2": RES / "Dev_variants_train/LA_RawNet2_baseline_ep100_bs32/metrics/dev_score.txt",
-    "RawGAT-ST": RES / "Dev_variants_train/LA_RawGATST_baseline_ep100_bs24/metrics/dev_score.txt",
-    "AASIST": RES / "Dev_variants_train/LA_AASIST_ep100_bs24/metrics/dev_score.txt",
-    "SSL-AASIST": RES / "SSL_before_silence_trim/metrics/dev_score.txt",
-}
+# Development-set scores of the evaluated checkpoint (main.py / main_ssl_kdfc.py --eval on dev).
+# A condition whose evaluation scores come from other weights provides its own development scores in
+# eval_dev_<condition>/ (paper Table 4: AASIST Clean was scored with the SWA weights, swa.pth).
+DEV = {m: score_paths(m, split="dev") for m in TABLE4_MODELS}
+
+
+def dev_scores(m, c):
+    own = DEV[m].parent.parent / f"eval_dev_{c.lower()}" / DEV[m].name
+    return own if own.exists() else DEV[m]
 
 
 def dev_threshold(path):
@@ -81,12 +85,13 @@ def dev_threshold(path):
 
 
 def fixed_threshold(models, cohort):
+    require(DEV.values())
     recs, rows = [], []
     known = np.isin(cohort.algo, KNOWN)
     unseen = np.isin(cohort.algo, UNSEEN)
-    for m, path in DEV.items():
-        thr, dev_eer = dev_threshold(path)
+    for m in DEV:
         for c in CONDS:
+            thr, dev_eer = dev_threshold(dev_scores(m, c))
             s = models[m][c]
             frr = 100 * np.mean(s[cohort.bona] < thr)
             far_k = 100 * np.mean(s[known] >= thr)
@@ -106,7 +111,7 @@ def imbalance(models, cohort, draws=200, seed=0):
     spoof_idx = np.where(~cohort.bona)[0]
     nb = int(cohort.bona.sum())
     recs, rows = [], []
-    for m in ("RawNet2", "RawGAT-ST", "AASIST", "SSL-AASIST"):
+    for m in TABLE4_MODELS:
         for c in CONDS:
             s = models[m][c]
             pooled = eer(s[cohort.bona], s[spoof_idx])
@@ -142,7 +147,7 @@ def main():
     json.dump(recs, open(OUT / "per_generator.json", "w"), indent=1)
     report += ["## 1. Per-generator EER by condition\n", tab, ""]
 
-    t4 = {m: models[m] for m in ("RawNet2", "RawGAT-ST", "AASIST", "SSL-AASIST")}
+    t4 = {m: models[m] for m in TABLE4_MODELS}
     recs, tab = factor(t4, cohort, "Codec", "codec", CODECS)
     json.dump(recs, open(OUT / "attack_x_codec.json", "w"), indent=1)
     report += ["## 2. Attack x codec (Codec condition)\n", tab, ""]

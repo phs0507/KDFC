@@ -16,10 +16,8 @@ import numpy as np
 import pyloudnorm as pyln
 import soundfile as sf
 
-import os
 REPO = Path(__file__).resolve().parents[1]
 KDFC_DATA = Path(os.environ.get("KDFC_DATA", REPO / "data/KDFC"))
-EXP_ROOT = Path(os.environ.get("KDFC_EXP_ROOT", REPO))
 SRC = KDFC_DATA
 DST = Path(os.environ.get("KDFC_LOUDNORM_OUT", REPO / "data/KDFC_loudnorm_eval"))
 TARGET = -26.0

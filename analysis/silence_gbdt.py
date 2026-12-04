@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Leading-silence-only detectors on the cached Muller-style features (librosa trim, top_db=40).
-Same feature for KDFC and 19LA; FCNN numbers come from the paper's run, GBDT/kNN are added."""
+"""Leading-silence-only GBDT and kNN detectors on the features cached by analysis/silence_only_fcnn.py.
+
+Same feature (librosa trim, top_db=40) for KDFC and 19LA; the FCNN numbers are those of silence_only_fcnn.py.
+"""
 import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.neighbors import KNeighborsClassifier
 sys.path.insert(0, str(Path(__file__).parent))
-from common import OUT, eer
-F = Path(__file__).resolve().parents[1] / "exp_result/silence_only_fcnn/features"
+from common import OUT, SILENCE_ONLY, eer, require
+F = SILENCE_ONLY / "features"
+require([F / f"{ds}_{sp}_leading_silence.csv" for ds in ("KDFC", "19LA") for sp in ("train", "eval")])
 res = {}
 for ds in ("KDFC", "19LA"):
     tr = pd.read_csv(F / f"{ds}_train_leading_silence.csv"); ev = pd.read_csv(F / f"{ds}_eval_leading_silence.csv")

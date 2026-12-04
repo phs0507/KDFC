@@ -9,13 +9,14 @@ Incheon National University
 
 Official code, protocols and analysis results for **KDFC**, a Korean speech deepfake detection dataset.
 
-<p align="center"><img src="assets/kdfc_overview.png" width="520"></p>
+<p align="center"><img src="assets/kdfc_overview.png" width="520" alt="KDFC construction: bona fide speech, zero-shot or target-adapted spoofing, CER filtering, and Clean/Codec/RIR/Both variations; attack IDs A01–A21 for clean and A07–A30 for processed audio"></p>
+<p align="center"><sub>Attack IDs of the 15 generators for clean audio (A01–A21) and processed audio (Proc., A07–A30).</sub></p>
 
 - **15 generators:** 9 open-source TTS, 4 open-source VC and 2 commercial TTS APIs. Six generators are *known* (seen in training); nine are *unseen* (evaluation only).
 - **Disjoint splits:** 70 speakers (35 female, 35 male) from a Korean multi-speaker TTS corpus ([AI-Hub](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=542)) are split into train/dev/eval groups of 30/12/28, with no shared speakers or transcripts. All audio is 16-kHz mono FLAC.
-- **Utterance-paired evaluation:** every evaluation utterance exists as **Clean**, **Codec**, **RIR** and **Both** (codec→RIR) versions. Both bona fide and spoof utterances are processed.
+- **Utterance-paired evaluation:** the evaluation protocol defines **Clean**, **Codec**, **RIR** and **Both** (codec→RIR) versions of each utterance, so conditions are compared on the same source utterances. Both bona fide and spoof utterances are processed.
 
-> **Data availability.** The bona fide speech comes from the AI-Hub *다화자 음성합성 데이터* corpus. Redistribution requires approval from NIA (National Information Society Agency) and the data provider, which we have requested. Until then, this repository releases code, configuration files and aggregated results. Audio, utterance-level protocols and model checkpoints will be published on Hugging Face after approval; see [Data](#data).
+> **Data availability.** The bona fide speech comes from the AI-Hub *다화자 음성합성 데이터* corpus. Redistribution requires approval from NIA (National Information Society Agency) and the data provider, which we have requested. Until then, this repository releases code, configuration files and aggregated results. Audio, utterance-level protocols and model checkpoints will be published on Hugging Face after approval; see [Data](#data). The public release will exclude the two commercial-API generators, so its evaluation set has 7 unseen generators; all numbers in this repository use the full set (9 unseen).
 
 ---
 
@@ -28,7 +29,7 @@ Official code, protocols and analysis results for **KDFC**, a Korean speech deep
 5. [Data](#data)
 6. [Training and evaluation](#training-and-evaluation)
 7. [Reproducing the analyses](#reproducing-the-analyses)
-8. [Citation](#citation) · [Acknowledgements](#acknowledgements) · [License](#license)
+8. [Issues and corrections](#issues-and-corrections) · [Citation](#citation) · [Acknowledgements](#acknowledgements) · [License](#license)
 
 ---
 
@@ -60,7 +61,7 @@ Counts are before codec/RIR processing.
 | Generator | Group | Type | Code (commit) | Checkpoint / model |
 |---|---|---|---|---|
 | GPT-SoVITS | known | TTS | [RVC-Boss/GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS/tree/c767f0b83b998e996a4d230d86da575a03f54a3f) `c767f0b` | v2Pro pretrained (`s1v3.ckpt`, `s2Gv2Pro.pth`) |
-| XTTS | known | TTS | [coqui-ai/TTS](https://github.com/coqui-ai/TTS) | `xtts_v2` |
+| XTTS | known | TTS | [idiap/coqui-ai-TTS](https://github.com/idiap/coqui-ai-TTS/tree/fb71e2a585957de722615786876549c6233eaec2) `fb71e2a` (maintained fork of coqui-ai/TTS) | `xtts_v2` |
 | Zonos | known | TTS | [Zyphra/Zonos](https://github.com/Zyphra/Zonos/tree/bc40d98e1e1ab54fc65c483be127a90e3c7c0645) `bc40d98` | `Zyphra/Zonos-v0.1-transformer` |
 | Fish-Speech | known | TTS | [fishaudio/fish-speech](https://github.com/fishaudio/fish-speech/tree/d3df50503b36314a964f66cac1af1e19e95bcfa3) `d3df505` | `openaudio-s1-mini` |
 | RVC | known | VC | [RVC-Project/Retrieval-based-Voice-Conversion-WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI/tree/7ef19867780cf703841ebafb565a4e47d1ea86ff) `7ef1986` | v2, 48 kHz, RMVPE F0; one model per source speaker, fine-tuned from `pretrained_v2/f0G48k` for 120 epochs |
@@ -77,13 +78,15 @@ Counts are before codec/RIR processing.
 
 </details>
 
+TTS target texts are sampled within each split (texts can be reused across generators but never across splits), and reference-conditioned generators use speaker references from the same split. Zero-shot generators use their public pretrained checkpoints; target-adapted generators are adapted on split-local speaker data. Generator adaptation is part of corpus construction and separate from detector training.
+
 All synthesized speech was filtered by character error rate ([Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) large-v2, CER ≤ 15%). Neither class was silence-trimmed or loudness-normalized.
 
 **Labels.** Labels describe authenticity *before* processing: bona fide speech keeps its bona fide label after codec (including neural-codec) or RIR processing. This differs from CodecFake, which treats codec resynthesis itself as a spoof source.
 
 ### Processing conditions
 
-The development set assigns each utterance to one condition (Clean 60%, Codec 20%, RIR 15%, Both 5%). The evaluation set provides all four paired versions of every utterance. Each evaluation utterance is assigned one codec configuration and one RIR, and codec assignments are balanced within each attack group, including bona fide. Both applies the codec before RIR convolution; the Codec and RIR versions reuse the same plan and seeds. RIR outputs are cropped to the input length and peak-limited for storage.
+The development set assigns each utterance to one condition (Clean 60%, Codec 20%, RIR 15%, Both 5%). The evaluation protocol defines all four versions of each evaluation utterance; "paired" refers to these processed versions of the same utterance, not to a pairing of bona fide and spoof trials. Each evaluation utterance is assigned one codec configuration and one RIR, and codec assignments are balanced within each attack group, including bona fide. Both applies the codec before RIR convolution; the Codec and RIR versions reuse the same plan and seeds. RIR outputs are cropped to the input length and peak-limited for storage.
 
 | Codec | Dev. | Eval. |
 |---|---|---|
@@ -104,7 +107,7 @@ The development set assigns each utterance to one condition (Clean 60%, Codec 20
 
 Simulated RT60 is 0.30–0.60 s (dev) and 0.60–1.10 s (eval), with 0–20 ms pre-delay. A/B/C denote wet ranges, not room identities. α is a linear mixing weight; RIR convolution models reverberation and coloration, not complete physical replay.
 
-All KDFC tables use the **101,897 common trials** (7,284 bona fide) that exist in all four conditions. K/U is the equal-weight mean of attack-specific EERs over the 6 known / 9 unseen generators. Each attack is scored against all bona fide trials. K/U refer to exposure in KDFC training; for detectors trained on other sources (Table 5, SpeechFake-KO), they do not mean globally unseen generators.
+The evaluation sets contain 102,128 (Clean), 101,897 (Codec), 102,128 (RIR) and 102,002 (Both) trials. Tables 4–6 use the **101,897 source IDs available in all four conditions** (7,284 bona fide, 94,613 spoof). K/U (attack-macro EER) is the equal-weight mean of per-generator EERs over the 6 known / 9 unseen generators, each generator scored against all bona fide trials. K/U refer to exposure in KDFC training; for detectors trained on other sources (Table 5, SpeechFake-KO), they do not mean globally unseen generators.
 
 ### Scope and limitations
 
@@ -116,7 +119,7 @@ All KDFC tables use the **101,897 common trials** (7,284 bona fide) that exist i
 
 ## Main results
 
-The tables below report attack-macro EER (%) on the common trials. Brackets in the last row of the Table 6 block are speaker-cluster bootstrap 95% CIs ([details](docs/analyses.md#7-statistical-uncertainty)). Values recomputed from score files in [`docs/analyses.md`](docs/analyses.md) can differ from the paper tables by 0.01 because of rounding.
+The tables below are the paper tables: attack-macro EER (%) on the common trials. Values recomputed from score files in [`docs/analyses.md`](docs/analyses.md) can differ by 0.01 points because the analysis scripts and the paper tables count a trial at the EER threshold differently (see *Result provenance* under [Reproducing the analyses](#reproducing-the-analyses)).
 
 **In-domain robustness (paper Table 4).** All models are trained on KDFC Clean.
 
@@ -126,6 +129,8 @@ The tables below report attack-macro EER (%) on the common trials. Brackets in t
 | RawGAT-ST | 0.06 | 2.99 | 8.31 | 15.95 | 32.66 | 35.00 | 34.12 | 36.38 |
 | AASIST | 0.06 | 2.11 | 11.66 | 19.06 | 36.79 | 39.05 | 38.51 | 40.98 |
 | SSL-AASIST (frozen XLS-R 300M) | 2.00 | 8.29 | 7.26 | 14.80 | 25.34 | 31.03 | 30.33 | 34.80 |
+
+The KDFC-trained SSL-AASIST in Table 4 and the KDFC row of Table 5 come from separate training runs (Table 5 setup: batch 64, mixed precision).
 
 **Cross-domain generalization (paper Table 5).** Frozen SSL-AASIST. KDFC columns are attack-macro EER; external columns are pooled EER. C = Clean, B = Both. The MLAAD model (M0) uses a subset of generators in eight languages (de/en/es/fr/it/pl/ru/uk) with M-AILABS bona fide speech; it does not represent full MLAAD.
 
@@ -145,65 +150,69 @@ The tables below report attack-macro EER (%) on the common trials. Brackets in t
 | M+K | No | **9.73** | **15.96** | **17.01** | **23.92** | **38.11** | 40.67 | **41.11** | **42.59** |
 | M+M | Yes | 14.82 | 20.78 | 19.72 | 26.81 | 35.55 | **39.45** | 37.38 | 41.39 |
 | M+K | Yes | **10.96** | **17.71** | **15.83** | **24.00** | **34.63** | 39.72 | **35.90** | **40.77** |
-| M+K − M+M | No | −5.18 [−6.1, −4.4] | −4.15 [−5.3, −3.1] | −4.53 [−5.0, −3.9] | −3.48 [−4.3, −2.6] | −1.19 [−1.8, −0.6] | +0.12 [−0.5, +0.8] | −0.86 [−1.4, −0.4] | −0.08 [−0.6, +0.5] |
+
+Bold marks the better of M+M and M+K within each augmentation setting. M+K − M+M differences with speaker-cluster bootstrap 95% CIs (percentage points; * = CI excludes zero):
+
+| Condition | ΔK | ΔU | ΔK (Aug.) | ΔU (Aug.) |
+|---|---:|---:|---:|---:|
+| Clean | −5.18 [−6.05, −4.36]* | −4.15 [−5.29, −3.15]* | −3.87 [−4.48, −3.30]* | −3.06 [−4.00, −2.28]* |
+| Codec | −4.53 [−5.02, −3.89]* | −3.48 [−4.29, −2.61]* | −3.90 [−4.34, −3.41]* | −2.81 [−3.55, −2.03]* |
+| RIR | −1.19 [−1.79, −0.56]* | +0.12 [−0.46, +0.79] | −0.93 [−1.43, −0.38]* | +0.27 [−0.36, +0.87] |
+| Both | −0.86 [−1.38, −0.37]* | −0.08 [−0.56, +0.49] | −1.47 [−1.83, −1.07]* | −0.62 [−1.20, −0.06]* |
 
 ---
 
 ## Detailed analyses
 
-The scripts in [`analysis/`](analysis/) recompute every number in this section from model score files, which will be released with the checkpoints. Full tables, with an explanation of each, are in [`docs/analyses.md`](docs/analyses.md).
+The scripts in [`analysis/`](analysis/) recompute the numbers in this section from model score files and evaluation metadata; the score files will be released with the checkpoints. Full tables with short summaries are in [`docs/analyses.md`](docs/analyses.md).
 
 ### Per-generator, codec and RIR breakdown
 
-<p align="center"><img src="assets/per_generator_eer.png" width="100%"></p>
+<p align="center"><img src="assets/per_generator_eer.png" width="100%" alt="Heat maps of per-generator EER for the four Table 4 detectors under Clean, Codec, RIR and Both"></p>
 
-Degradation is concentrated in a few codecs, room responses and generators:
-- **Codec:** most codec errors come from Speex, EnCodec and AMR-WB. The other codecs (AAC, MP3, Opus, Vorbis, DAC) stay at about 2–9% pooled EER.
-- **RIR:** measured BUT RIRs raise pooled EER to 27–34% even in the mildest wet range (A), far above simulated evaluation RIRs for the raw-waveform models (4.6–6.1%).
-- **Generators:** the unseen FreeVC and CosyVoice are among the hardest generators in every condition (top four for every model).
-
-<p align="center"><img src="assets/attack_x_codec.png" width="100%"></p>
-<p align="center"><img src="assets/attack_x_rir.png" width="100%"></p>
+Degradation is concentrated in a few codecs, RIR groups and generators:
+- **Codec:** for the raw-waveform detectors, pooled EER is highest for Speex, EnCodec and AMR-WB; for SSL-AASIST, EnCodec is highest. AAC, MP3, Opus, Vorbis and DAC stay at 1.6–8.8% pooled EER ([attack × codec](assets/attack_x_codec.png)).
+- **RIR:** measured BUT ReverbDB RIRs give 26.7–33.9% pooled EER even in the lowest wet range (A, α = .15–.30), against 4.6–6.1% for the simulated evaluation RIRs (raw-waveform detectors). Measured RIRs are evaluation-only and also differ in α range and filters ([attack × RIR](assets/attack_x_rir.png)).
+- **Generators:** across the four Table 4 detectors, the unseen FreeVC and CosyVoice rank among the four highest-EER generators in every condition.
 
 ### Errors at a fixed threshold
 
-The threshold is fixed at each model's development-set EER, so it is set without access to evaluation data.
+For each detector, we use the threshold at which its development-set FAR and FRR are equal (or closest), computed from development-set scores of the evaluated checkpoint.
 
-<p align="center"><img src="assets/fixed_threshold_errors.png" width="100%"></p>
+<p align="center"><img src="assets/fixed_threshold_errors.png" width="100%" alt="Bar charts of FRR and known/unseen FAR per condition at the development-set EER threshold"></p>
 
-Processing raises the false rejection rate of bona fide speech (**FRR**) far more than the false acceptance rate of spoofs (FAR): AASIST under Both has an FRR of 60.6% versus a known-attack FAR of 3.8%. This suggests that the raw-waveform detectors treat codec/RIR artifacts as evidence of spoofing. SSL-AASIST also has a higher FAR under RIR and Both (21–34%).
+For the raw-waveform detectors, processing raises the false rejection rate of bona fide speech (FRR) far more than the false acceptance rate of spoofs (FAR): AASIST under Both has an FRR of 62.1% versus a known-attack FAR of 2.8% (FAR is attack-macro). This suggests that these detectors treat codec/RIR artifacts as evidence of spoofing. SSL-AASIST differs: its FAR also rises under RIR and Both (17.6–29.9%).
 
 Training SSL-AASIST on KDFC with channel (codec/RIR) augmentation lowers Both K/U EER from 34.27/38.38% to 22.70/33.25%. Known generators benefit most; unseen generators under RIR and Both stay near 33% ([`results/kdfc_aug_baseline.md`](results/kdfc_aug_baseline.md)).
 
 ### Statistical uncertainty
 
-<p align="center"><img src="assets/adaptation_bootstrap_ci.png" width="80%"></p>
+<p align="center"><img src="assets/adaptation_bootstrap_ci.png" width="80%" alt="M+K minus M+M EER differences with 95% CIs for each condition, with and without augmentation"></p>
 
-We resample the 28 evaluation speakers with replacement (B=2000). Every bona fide trial of a drawn speaker and every spoof that targets that speaker enters the replicate, so the CIs account for within-speaker dependence.
-- The KDFC adaptation benefit (M+K − M+M) on Clean and Codec is significant (95% CI excludes zero) in all eight comparisons (K/U × Clean/Codec × with and without augmentation).
-- Differences on RIR-U and Both-U are not significant, and the paper does not claim them.
+We resample the 28 evaluation speakers with replacement (B = 2,000). Every bona fide trial of a drawn speaker and every spoof that targets that speaker enters the replicate, so the CIs account for within-speaker dependence; they describe evaluation uncertainty for fixed trained models.
+- M+K − M+M is significant (95% CI excludes zero) in all eight Clean/Codec comparisons (K/U, with and without augmentation).
+- For unseen generators, both RIR intervals include zero. Under Both, only the augmented comparison excludes zero (−0.62 points, 95% CI [−1.20, −0.06]). The paper does not claim an adaptation benefit for RIR-U or Both-U.
 - Over three training seeds, the seed SD is ≤ 0.21 points, and M+K beats M+M in every seed on Clean and Codec ([`results/seed_sweep.md`](results/seed_sweep.md)).
 
 ### Cross-dataset evaluation on SpeechFake-KO
 
-<p align="center"><img src="assets/speechfake_decomposition.png" width="90%"></p>
+<p align="center"><img src="assets/speechfake_decomposition.png" width="90%" alt="Pooled EER on SpeechFake-KO and on the two class-substituted combinations for each detector"></p>
 
-We evaluate on the Korean subset of [SpeechFake](https://github.com/YMLLG/SpeechFake) (Huang et al., ACL 2025; Common Voice bona fide speech + 5 generators) without using any SpeechFake data in training (cross-dataset evaluation). All detectors use the same frozen SSL-AASIST.
-- **Single-source training.** The KDFC-only detector gives the lowest SpeechFake-KO EER (25.6%) among single-source detectors: ASVspoof 5 31.2%, multilingual MLAAD 54.8%, ASVspoof 2019 LA 70.1%. This is a single external corpus and does not establish general cross-corpus superiority.
-- **Bona fide side.** Swapping KDFC data in one class at a time identifies Common Voice bona fide speech as the main source of the remaining errors. SpeechFake spoofs stay detectable against KDFC bona fide speech (1.7–12.6% for KDFC- and MLAAD-based models), while Common Voice bona fide speech is largely rejected at the KDFC threshold, even by models that never saw KDFC (MLAAD M0: 94.9% rejected). The paper states this single-corpus limitation (Sec. 4).
-- **Equal-budget adaptation.** Without augmentation, M+K trails M+M (52.7 vs. 45.2%) because it rejects more Common Voice bona fide speech, while detecting SpeechFake spoofs better (9.8 vs. 12.6%). With matched channel augmentation, M+K is better (41.4 vs. 43.0%).
-
-Details: [`docs/analyses.md`](docs/analyses.md#10-independent-korean-corpus-speechfake-ko).
+We evaluate on the Korean subset of [SpeechFake](https://github.com/YMLLG/SpeechFake) (Huang et al., ACL 2025), called SpeechFake-KO here: Common Voice (CV) bona fide speech and 5 generators, without SpeechFake data in training. SeedVC (known), CosyVoice and OpenVoice (unseen) also appear in KDFC. All detectors use the same frozen SSL-AASIST.
+- **Single-source training.** The KDFC-only detector gives the lowest SpeechFake-KO EER among single-source detectors (25.6%; ASVspoof 5 31.2%, MLAAD subset 54.8%, ASVspoof 2019 LA 70.1%). This is one external corpus and does not establish general cross-corpus superiority.
+- **Class substitution.** Replacing CV bona fide speech with KDFC bona fide speech reduces the KDFC-only detector's EER from 25.6% to 1.7%. At each detector's KDFC Clean EER threshold, most CV bona fide speech is rejected, including by M0, which never saw KDFC (94.9% FRR). CV bona fide speech is the main source of the remaining errors; the paper states this single-corpus limitation (Sec. 4).
+- **Equal-budget adaptation.** Without augmentation, M+K had a higher SpeechFake-KO EER than M+M (52.7% vs. 45.2%) and rejected more CV bona fide speech at the respective KDFC thresholds (93.8% vs. 89.6%). With matched channel augmentation, M+K had the lower EER (41.4% vs. 43.0%).
 
 ### Silence, signal statistics and perceptual quality
 
-| Check | Result |
-|---|---|
-| Silence-trimmed retraining (train and eval trimmed) | Clean K stays at 0.3–1.7% for the raw-waveform models and 5.3% for SSL-AASIST (from 2.0%). Clean U rises (AASIST 2.11 → 4.47%, RawNet2 1.84 → 9.83%, SSL-AASIST 8.29 → 11.67%). Silence is a partial cue; substantial discriminative information remains after trimming. |
-| Leading-silence-only detector (feature of Müller et al., as in the paper) | KDFC 26.9% vs. ASVspoof 2019 LA 16.2% pooled EER |
-| [UTMOSv2](https://github.com/sarulab-speech/UTMOSv2) MOS predictor (300 utterances per class; trained on English/Japanese ratings, so a relative measure here) | Bona fide 2.99. 12 of 15 generators fall within 2.68–3.12. Generator MOS shows no clear correlation with EER (Spearman ρ = 0.14, p = .63). |
-| Duration, loudness, bandwidth | Per-generator statistics: [`docs/analyses.md`](docs/analyses.md#9-duration-loudness-bandwidth-and-perceptual-quality). Evaluating on loudness-normalized audio (−26 LUFS) changes Clean EER by at most 2.1 points (SSL-AASIST K/U 2.00/8.29 → 4.08/8.49), so level differences are not a major cue. |
-| Class ratio (1:13) | Subsampling spoofs to 1:1 changes pooled EER by ≤ 0.3 points. EER is ratio-invariant; pooled vs. macro differences come from attack composition. |
+| Check | Main result | Details |
+|---|---|---|
+| Silence-trimmed retraining (training and evaluation audio trimmed) | Clean-K 0.3–1.7% (raw-waveform), SSL-AASIST 2.00 → 5.29%; Clean-U rises by 0.8–8.0 points. Silence is a partial cue; substantial discriminative information remains after trimming. | [§8](docs/analyses.md#8-silence) |
+| Leading-silence-only detector (feature of Müller et al.) | KDFC 26.9% vs. ASVspoof 2019 LA 16.2% EER (FCNN, mean of 4 runs) | [§8](docs/analyses.md#8-silence) |
+| [UTMOSv2](https://github.com/sarulab-speech/UTMOSv2) predicted MOS (300 utterances per class; a relative measure for Korean) | Bona fide 2.99; 12 of 15 generators between 2.68 and 3.12. No clear association with Clean EER averaged over the four Table 4 detectors (Spearman ρ = 0.14, p = 0.63). | [§9](docs/analyses.md#9-signal-statistics-and-perceptual-quality) |
+| Loudness-normalized evaluation (target −26 LUFS) | Clean EER changes by at most 2.1 points (SSL-AASIST K/U 2.00/8.29 → 4.08/8.49%) | [§9](docs/analyses.md#9-signal-statistics-and-perceptual-quality) |
+| Duration, loudness, bandwidth | Per-generator descriptive statistics | [§9](docs/analyses.md#9-signal-statistics-and-perceptual-quality) |
+| Class ratio (1:13) | Subsampling spoofs to 1:1 changes the mean pooled EER by ≤ 0.03 points | [§6](docs/analyses.md#6-class-ratio) |
 
 ---
 
@@ -260,23 +269,32 @@ Protocol rows have the form `<speaker> <utterance_id> - <attack_id|-> <bonafide|
 
 ## Training and evaluation
 
+All commands run from the repository root and write to `exp_result/` with the layout that [`analysis/`](analysis/) reads (see [Reproducing the analyses](#reproducing-the-analyses)). Each detector is evaluated with its best development-set checkpoint (`weights/best.pth` or `best.pt`), except the equal-budget branches, which use the final checkpoint.
+
 **Raw-waveform baselines (Table 4)**
 
 ```bash
-python main.py --config config/AASIST.conf                       # train on KDFC Clean
-for s in clean codec rir both; do
-  python main.py --config config/AASIST.conf --eval --eval_set $s
+for m in RawNet2:RawNet2_baseline RawGAT-ST:RawGATST_baseline AASIST:AASIST; do
+  name=${m%%:*}; cfg=config/${m##*:}.conf
+  python main.py --config $cfg --output_dir exp_result/table4 --experiment_name $name        # train on KDFC Clean
+  for s in clean codec rir both dev; do                                                      # dev: for the fixed threshold
+    python main.py --config $cfg --eval --eval_set $s --eval_model_weights exp_result/table4/$name/weights/best.pth \
+        --output_dir exp_result/table4 --experiment_name $name                               # -> eval_<s>/
+  done
 done
 ```
 
-Use `config/RawNet2_baseline.conf` and `config/RawGATST_baseline.conf` for the other two models.
-
-**Frozen SSL-AASIST: in-domain and cross-domain (Table 5)**
+**Frozen SSL-AASIST (Table 4 reference and Table 5)**
 
 ```bash
-python main_ssl_kdfc.py --config config/ssl_before_silence_trim.conf
-python run_table5_frozen_ssl.py --datasets config/table5_datasets.json --epochs 100 --batch-size 64 \
-    --gpus 0,0,1   # GPU for each training source: KDFC, ASVspoof 2019 LA, ASVspoof 5
+python main_ssl_kdfc.py --config config/ssl_before_silence_trim.conf --output_dir exp_result/table4 --experiment_name SSL-AASIST
+for s in clean codec rir both dev; do
+  python main_ssl_kdfc.py --config config/ssl_before_silence_trim.conf --eval --eval_name $s \
+      --model_path exp_result/table4/SSL-AASIST/weights/best.pth --output_dir exp_result/table4 --experiment_name SSL-AASIST
+done
+
+# Table 5: KDFC, ASVspoof 2019 LA and ASVspoof 5 sources (GPU per source) -> exp_result/table5_frozen_ssl/{KDFC,19LA,ASV5}
+python run_table5_frozen_ssl.py --datasets config/table5_datasets.json --epochs 100 --batch-size 64 --workers 16 --gpus 0,0,1
 ```
 
 **Equal-budget adaptation (Table 6)**
@@ -286,29 +304,55 @@ python run_table5_frozen_ssl.py --datasets config/table5_datasets.json --epochs 
 python data_prep/prepare_mlaad_binary.py --mlaad-root <MLAAD> --mailabs-root <M-AILABS> \
     --out protocols/MLAAD_8lang_4arch_natural --architecture-profile v3
 
-# 2) M0: frozen SSL-AASIST trained on MLAAD; also writes KDFC/external target manifests
-python run_mlaad_frozen_ssl.py --datasets config/mlaad_frozen_datasets.json \
-    --out exp_result/Table5_MLAAD_frozen_bs64_w16 --epochs 100 --batch-size 64
+# 2) M0: frozen SSL-AASIST trained on MLAAD -> exp_result/mlaad_frozen_ssl/MLAAD (also writes the target manifests)
+python run_mlaad_frozen_ssl.py --datasets config/mlaad_frozen_datasets.json --epochs 100 --batch-size 64 --workers 16
 
-# 3) Equal-budget M+M / M+K training manifests (6,000 added samples each).
-#    KDFC_train.csv is written by run_table5_frozen_ssl.py (see above).
-#    The first call lists the held-out MLAAD files for the M+M branch in reserve_remote_paths.txt;
-#    download them from the MLAAD Hugging Face repository, then rerun with --require-reserve-audio.
+# 3) M+M / M+K training manifests (6,000 added samples each). The first call lists the held-out MLAAD files
+#    of the M+M branch in protocols/equal_budget/reserve_remote_paths.txt; download them from the MLAAD
+#    Hugging Face repository, then rerun with --require-reserve-audio.
 python data_prep/prepare_equal_budget_adaptation.py --mlaad-root <MLAAD> --mailabs-root <M-AILABS> \
     --m0-train protocols/MLAAD_8lang_4arch_natural/MLAAD_train.csv \
     --m0-dev protocols/MLAAD_8lang_4arch_natural/MLAAD_dev.csv \
-    --kdfc-train exp_result/Table5_frozen_SSL/manifests/KDFC_train.csv --out protocols/equal_budget
+    --kdfc-train exp_result/table5_frozen_ssl/manifests/KDFC_train.csv --out protocols/equal_budget
 
-# 4) Adapt both branches from M0 (20 epochs, final checkpoint)
-python run_equal_budget_adaptation.py --protocols protocols/equal_budget \
-    --target-manifests exp_result/Table5_MLAAD_frozen_bs64_w16/manifests \
-    --init exp_result/Table5_MLAAD_frozen_bs64_w16/MLAAD/best.pt --epochs 20 --batch-size 64
+# 4) Adapt both branches from M0 (20 epochs, final checkpoint) -> exp_result/equal_budget/{MplusM,MplusK}
+M0=exp_result/mlaad_frozen_ssl
+python run_equal_budget_adaptation.py --protocols protocols/equal_budget --target-manifests $M0/manifests \
+    --init $M0/MLAAD/best.pt --epochs 20 --batch-size 64 --workers 16 --seed 1234 --out exp_result/equal_budget
+
+# 5) Matched channel augmentation (Aug. rows): Clean/Codec/RIR/Both manifests, then the same adaptation
+python data_prep/prepare_channel_aug_adaptation.py --protocols protocols/equal_budget \
+    --audio-out data/equal_budget_channel_aug --out protocols/equal_budget_aug --seed 20270920
+python run_equal_budget_adaptation.py --protocols protocols/equal_budget_aug --target-manifests $M0/manifests \
+    --init $M0/MLAAD/best.pt --epochs 20 --batch-size 64 --workers 16 --seed 1234 --out exp_result/equal_budget_aug \
+    --branches MplusM_aug MplusK_aug --targets KDFC_clean KDFC_codec KDFC_rir KDFC_both
+
+# 6) Additional training seeds (seed sweep, run with 12 data-loader workers); seed 1234 is the run above
+for seed in 1235 1236; do
+  python run_equal_budget_adaptation.py --protocols protocols/equal_budget --target-manifests $M0/manifests \
+      --init $M0/MLAAD/best.pt --epochs 20 --batch-size 64 --workers 12 --seed $seed \
+      --out exp_result/equal_budget_seed$seed --targets KDFC_clean KDFC_codec KDFC_rir KDFC_both
+  python run_equal_budget_adaptation.py --protocols protocols/equal_budget_aug --target-manifests $M0/manifests \
+      --init $M0/MLAAD/best.pt --epochs 20 --batch-size 64 --workers 12 --seed $seed \
+      --out exp_result/equal_budget_aug_seed$seed --branches MplusM_aug MplusK_aug \
+      --targets KDFC_clean KDFC_codec KDFC_rir KDFC_both
+done
+```
+
+**KDFC-trained SSL-AASIST with channel augmentation**
+
+Uses the six conventional codecs and the training-only simulated RIR cache of step 5 above; no measured RIRs, EnCodec or DAC.
+
+```bash
+python data_prep/prepare_kdfc_channel_aug.py --base exp_result/table5_frozen_ssl \
+    --rir-cache protocols/equal_budget_aug/sim_rir_train_seed20270920.npz --out exp_result/kdfc_channel_aug
+python run_table5_frozen_ssl.py --worker --source KDFC --out exp_result/kdfc_channel_aug --epochs 100 --batch-size 64 --workers 16 --gpu 0
 ```
 
 **Regenerating processed audio**
 
 ```bash
-python data_prep/build_eval.py              # Both (codec → RIR); writes eval_processing_plan.jsonl
+python data_prep/build_eval.py              # Both (codec -> RIR); writes eval_processing_plan.jsonl
 python data_prep/build_eval_codec_only.py   # Codec (reuses the plan and seeds)
 python data_prep/build_eval_RIR_only.py     # RIR   (reuses the plan and seeds)
 ```
@@ -316,26 +360,98 @@ python data_prep/build_eval_RIR_only.py     # RIR   (reuses the plan and seeds)
 **Silence-trimmed and loudness-normalized variants**
 
 ```bash
-python data_prep/build_silence_trim.py trim    # data/KDFC_silence_trim (same layout as data/KDFC; −45 dBFS, 10-ms blocks)
-python main.py --config config/AASIST.conf     # retrain with "database_path": "data/KDFC_silence_trim/"
-python main_ssl_kdfc.py --config config/ssl_after_silence_trim.conf
-python analysis/make_loudnorm_eval.py          # data/KDFC_loudnorm_eval: all evaluation audio at −26 LUFS
+# Silence trimming (-45 dBFS, 10-ms blocks): data/KDFC_silence_trim, same layout as data/KDFC; retrain and evaluate
+python data_prep/build_silence_trim.py trim
+for m in RawNet2:RawNet2_baseline RawGAT-ST:RawGATST_baseline AASIST:AASIST; do
+  name=${m%%:*}; cfg=config/${m##*:}.conf; opt="--database_path data/KDFC_silence_trim --output_dir exp_result/silence_trim"
+  [ $name = AASIST ] && opt="$opt --batch_size 32"   # batch size of the silence-trimmed AASIST run
+  python main.py --config $cfg $opt --experiment_name $name
+  for s in clean codec rir both; do
+    python main.py --config $cfg $opt --experiment_name $name --eval --eval_set $s \
+        --eval_model_weights exp_result/silence_trim/$name/weights/best.pth
+  done
+done
+python main_ssl_kdfc.py --config config/ssl_after_silence_trim.conf --output_dir exp_result/silence_trim --experiment_name SSL-AASIST
+for s in clean codec rir both; do
+  python main_ssl_kdfc.py --config config/ssl_after_silence_trim.conf --eval --eval_name $s \
+      --model_path exp_result/silence_trim/SSL-AASIST/weights/best.pth --output_dir exp_result/silence_trim --experiment_name SSL-AASIST
+done
+
+# Loudness normalization of all evaluation audio to -26 LUFS (inference only, Table 4 checkpoints)
+python analysis/make_loudnorm_eval.py      # data/KDFC_loudnorm_eval
+for m in RawNet2:RawNet2_baseline RawGAT-ST:RawGATST_baseline AASIST:AASIST; do
+  name=${m%%:*}
+  python main.py --config config/${m##*:}.conf --eval --eval_set clean --database_path data/KDFC_loudnorm_eval \
+      --eval_model_weights exp_result/table4/$name/weights/best.pth --output_dir exp_result/loudnorm_eval --experiment_name $name
+done
+python main_ssl_kdfc.py --config config/ssl_before_silence_trim.conf --eval --eval_name clean \
+    --eval_audio_dir data/KDFC_loudnorm_eval/eval/flac --eval_trial_path data/KDFC_loudnorm_eval/INFO/KDFC_eval_info.txt \
+    --model_path exp_result/table4/SSL-AASIST/weights/best.pth --output_dir exp_result/loudnorm_eval --experiment_name SSL-AASIST
+
+# Leading-silence-only detector (feature of Müller et al.); needs data/ASVspoof2019_LA or LA19_DATA
+python analysis/silence_only_fcnn.py       # -> exp_result/silence_only_fcnn
+```
+
+**SpeechFake-KO cross-dataset evaluation**
+
+```bash
+python data_prep/prepare_speechfake_ko.py --repo <SpeechFake repo> --audio-root <SpeechFake audio> --out protocols/speechfake_ko
+for run in T5_KDFC:table5_frozen_ssl/KDFC/best.pt T5_19LA:table5_frozen_ssl/19LA/best.pt T5_ASV5:table5_frozen_ssl/ASV5/best.pt \
+           M0:mlaad_frozen_ssl/MLAAD/best.pt MplusM:equal_budget/MplusM/final.pt MplusK:equal_budget/MplusK/final.pt \
+           MplusM_aug:equal_budget_aug/MplusM_aug/final.pt MplusK_aug:equal_budget_aug/MplusK_aug/final.pt; do
+  python eval_speechfake_ko.py --manifest protocols/speechfake_ko/SpeechFake_KO_eval.csv --name ${run%%:*} \
+      --checkpoint exp_result/${run##*:} --ssl pretrained/xlsr2_300m.pt --gpu 0 --out exp_result/speechfake_ko
+done
 ```
 
 ---
 
 ## Reproducing the analyses
 
+The analyses run in three stages; each stage needs the outputs of the previous one.
+
+| Stage | Needs | Commands |
+|---|---|---|
+| (a) Figures | `results/*.json` (in this repository) | `python analysis/make_figures.py` |
+| (b) Statistics from scores | score files under `exp_result/`, `data/KDFC/INFO/eval_processing_plan.jsonl` | see below |
+| (c) Training and inference | audio and external corpora | [Training and evaluation](#training-and-evaluation) |
+
 ```bash
-python analysis/breakdown.py          # per-generator, attack×codec, attack×RIR, fixed threshold, class ratio
-python analysis/speaker_bootstrap.py  # speaker-cluster bootstrap CIs
-python analysis/quality_features.py   # duration, loudness, bandwidth, silence statistics
-python analysis/silence_trim_compare.py
+python analysis/breakdown.py            # per-generator, attack×codec/RIR, fixed threshold, class ratio; writes results/cohort_scores.npz
+python analysis/speaker_bootstrap.py    # speaker-cluster bootstrap CIs (needs cohort_scores.npz)
+python analysis/silence_trim_compare.py # silence-trimmed retraining (needs cohort_scores.npz)
+python analysis/silence_gbdt.py         # leading-silence-only GBDT/kNN (needs exp_result/silence_only_fcnn)
+python analysis/quality_features.py     # duration, loudness, bandwidth and silence statistics (reads audio)
+python analysis/utmos_eval.py           # UTMOSv2 on 300 utterances per class (separate environment, below)
 python analysis/post_experiments.py speechfake seeds loudnorm utmos aug
-python analysis/make_figures.py       # figures in assets/
+python analysis/make_figures.py
+python tests/test_eer.py                # EER/FAR/FRR conventions on synthetic scores
 ```
 
-Set `KDFC_DATA` (default `data/KDFC`) and `KDFC_EXP_ROOT` (directory containing `exp_result/`) when your layout differs.
+Every script stops with the list of missing inputs; `post_experiments.py --allow-partial` aggregates only what is present. The scripts also check that the common cohort has 101,897 trials (7,284 bona fide); set `KDFC_EXPECT_COHORT=0` to analyse another subset, such as the public release without the commercial-API generators. Set `KDFC_DATA` (default `data/KDFC`) and `KDFC_EXP_ROOT` (directory that contains `exp_result/`) if your layout differs.
+
+UTMOSv2 needs its own environment (Python 3.10; the UTMOSv2 code at commit `cc2700d`, installed with `pip install git+https://github.com/sarulab-speech/UTMOSv2.git@cc2700db57bb83ee13dc31ebe1b868c254e15d09`).
+
+<details>
+<summary>Result provenance</summary>
+
+| Item | Value |
+|---|---|
+| Trials | 101,897 source IDs present in all four conditions (7,284 bona fide, 94,613 spoof); silence-trim comparison: 101,876 |
+| EER | Threshold sweep over observed scores, higher score = bona fide ([`analysis/common.py`](analysis/common.py)). The paper tables use the ASVspoof DET scorer ([`evaluation.py`](evaluation.py)); the two count a trial at the threshold differently, so recomputed values can differ from the paper by 0.01 points. |
+| Attack-macro K/U | Mean of per-generator EERs over the 6 known / 9 unseen generators, each against all bona fide trials |
+| Checkpoints | Best development-set EER (Tables 4 and 5, M0); final checkpoint after 20 epochs (equal-budget branches). Exception: the AASIST Clean column of Table 4 was scored with the SWA-averaged weights that `main.py` saves at the end of training (`swa.pth`; K/U 0.06/2.11). Scoring `best.pth`, as in the commands above, gives 0.01/1.37. The analyses use the same score files as the paper. |
+| Seeds | 1234 for all runs; 1235 and 1236 for the equal-budget seed sweep |
+| Bootstrap | 28 evaluation speakers resampled with replacement, B = 2,000; the same draws are used for both systems of a paired difference |
+| Fixed threshold | Development-set EER threshold of the evaluated checkpoint: `eval_dev` scores of `best.pth`. During training, `metrics/dev_score.txt` is overwritten every epoch; `metrics/best_dev_score.txt` keeps the scores of the selected checkpoint. |
+
+</details>
+
+---
+
+## Issues and corrections
+
+If you find errors in the protocols, labels, code or reported numbers, please open a [GitHub issue](https://github.com/phs0507/KDFC/issues). Confirmed corrections will be listed in this README.
 
 ---
 

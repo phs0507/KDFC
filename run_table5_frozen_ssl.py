@@ -31,7 +31,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-DEFAULT_OUT = HERE / 'exp_result/Table5_frozen_SSL'
+DEFAULT_OUT = HERE / 'exp_result/table5_frozen_ssl'
 SOURCES = ('KDFC', '19LA', 'ASV5')
 TARGETS = ('KDFC_clean', 'KDFC_codec', 'KDFC_rir', 'KDFC_both',
            '19LA_eval', '21DF_eval', 'ASV5_eval', 'ITW_eval')

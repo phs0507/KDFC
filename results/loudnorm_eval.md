@@ -1,6 +1,6 @@
-# Loudness-normalization intervention (inference only)
+# Loudness-normalized evaluation (same checkpoints, inference only)
 
-| Model | Clean K/U (original) | Clean K/U (all eval audio at −26 LUFS) |
+| Model | Clean K/U (original) | Clean K/U (evaluation audio normalized to −26 LUFS) |
 |---|---:|---:|
 | RawNet2 | 0.27 / 1.84 | 0.83 / 3.55 |
 | RawGAT-ST | 0.06 / 2.99 | 0.53 / 2.96 |

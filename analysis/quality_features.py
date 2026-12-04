@@ -17,10 +17,8 @@ import pyloudnorm as pyln
 import soundfile as sf
 from scipy.signal import welch
 
-import os
 REPO = Path(__file__).resolve().parents[1]
 KDFC_DATA = Path(os.environ.get("KDFC_DATA", REPO / "data/KDFC"))
-EXP_ROOT = Path(os.environ.get("KDFC_EXP_ROOT", REPO))
 DATA = KDFC_DATA
 OUT = REPO / "results"
 ATTACK_NAME = {"A01": "GPT-SoVITS", "A02": "XTTS", "A03": "Zonos", "A04": "fish-speech", "A05": "RVC",

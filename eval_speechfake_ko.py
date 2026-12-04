@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate frozen-SSL E1/E2/E3 checkpoints on SpeechFake Korean."""
+"""Score SpeechFake-KO with frozen SSL-AASIST checkpoints (Table 5 sources, M0 and equal-budget branches)."""
 
 import argparse
 import csv

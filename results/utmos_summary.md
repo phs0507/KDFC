@@ -1,10 +1,10 @@
-# UTMOSv2 on KDFC clean eval (stratified sample)
+# UTMOSv2 on the KDFC Clean evaluation set (stratified sample)
 
-UTMOSv2 (https://github.com/sarulab-speech/UTMOSv2; Baba et al., IEEE SLT 2024, arXiv:2409.09305) is an automatic MOS predictor trained on English/Japanese ratings; values on Korean are a relative proxy only.
+UTMOSv2 is trained on English/Japanese ratings; values on Korean speech are a relative measure only.
 
 | Class | Group | n | Mean UTMOS | Median [IQR] |
 |---|---:|---:|---:|---:|
-| Bona fide | - | 300 | 2.99 | 3.04 [2.77, 3.23] |
+| Bona fide | – | 300 | 2.99 | 3.04 [2.77, 3.23] |
 | GPT-SoVITS | K | 300 | 2.59 | 2.57 [2.34, 2.88] |
 | XTTS | K | 300 | 2.51 | 2.50 [2.27, 2.78] |
 | Zonos | K | 300 | 2.82 | 2.85 [2.57, 3.08] |
@@ -20,3 +20,5 @@ UTMOSv2 (https://github.com/sarulab-speech/UTMOSv2; Baba et al., IEEE SLT 2024, 
 | SuperTonic | U | 300 | 3.12 | 3.13 [2.93, 3.33] |
 | ElevenLabs | U | 300 | 2.79 | 2.83 [2.60, 3.02] |
 | Typecast | U | 300 | 2.93 | 2.94 [2.72, 3.15] |
+
+Spearman ρ between generator mean MOS and Clean EER averaged over the four Table 4 detectors: 0.14 (p = 0.63, 15 generators).

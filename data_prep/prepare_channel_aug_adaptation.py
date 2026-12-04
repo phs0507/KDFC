@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create fixed-budget Clean/Codec/RIR/Both adaptation manifests for E3."""
+"""Create fixed-budget Clean/Codec/RIR/Both manifests for the channel-augmented equal-budget adaptation."""
 
 import argparse
 import csv
@@ -79,7 +79,7 @@ def build_rir_cache(path, seed, workers):
             index, impulse, params = result
             entries[index] = (impulse, params)
             if done % 24 == 0 or done == total:
-                print(f"E3 RIR cache: {done}/{total}", flush=True)
+                print(f"Simulated RIR cache: {done}/{total}", flush=True)
     temporary = path.with_suffix(".tmp.npz")
     np.savez_compressed(temporary,
                         h_list=np.array([entry[0] for entry in entries], dtype=object),
@@ -176,7 +176,7 @@ def main():
 
     jobs = list(unique_jobs.values())
     pending_jobs = [job for job in jobs if not Path(job["output"]).is_file()]
-    print(f"E3 audio: {len(jobs)} unique augmented, {len(pending_jobs)} pending", flush=True)
+    print(f"Channel augmentation: {len(jobs)} unique augmented, {len(pending_jobs)} pending", flush=True)
     records = []
     failures = []
     if pending_jobs:
@@ -198,7 +198,7 @@ def main():
                         if len(failures) <= 10:
                             print(f"[failure] {error}", flush=True)
                     if done % 250 == 0 or done == len(pending_jobs):
-                        print(f"E3 audio progress: {done}/{len(pending_jobs)}, failures={len(failures)}",
+                        print(f"Channel augmentation progress: {done}/{len(pending_jobs)}, failures={len(failures)}",
                               flush=True)
     if failures:
         (args.out / "failures.json").write_text(json.dumps(failures, indent=2) + "\n")
@@ -215,7 +215,7 @@ def main():
                 item["path"] = str(args.audio_out / condition / f"{identity}.flac")
                 if not Path(item["path"]).is_file():
                     raise FileNotFoundError(item["path"])
-            item["key"] = f"e3-{condition}:{row['key']}"
+            item["key"] = f"e3-{condition}:{row['key']}"  # key prefix kept as in the paper runs
             output_rows.append(item)
             counts[f"{origin}:{row['label']}:{condition}"] += 1
         write_manifest(args.out / f"{branch}_aug_train.csv", output_rows)

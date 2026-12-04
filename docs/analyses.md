@@ -1,86 +1,320 @@
 # KDFC detailed analyses
 
-This page collects the supplementary analyses prepared during the ICASSP 2027 review, each followed by a short summary.
-Unless stated otherwise, every table is recomputed from score files on the **101,897-trial common cohort**
-(7,284 bona fide) that exists in all four processing conditions. EERs are in %. *K* and *U* are equal-weight means of
-attack-specific EERs over the 6 known and 9 unseen generators; each attack is scored against all bona fide trials.
-K/U refer to exposure in KDFC training, not to generators that are unseen by every training source.
-Differences are in percentage points ("points"). Values recomputed here can differ from the paper tables by 0.01 because of
-rounding. Scripts are in [`analysis/`](../analysis/) and machine-readable results in [`results/`](../results/).
+Supplementary analyses of the KDFC evaluation set, each followed by a short summary. Unless stated otherwise, every table
+is recomputed from score files on the **101,897 common trials** (7,284 bona fide, 94,613 spoof): the source IDs present
+in all four processing conditions. EERs are in %. *K* and *U* are attack-macro EERs: the equal-weight mean of
+per-generator EERs over the 6 known and 9 unseen generators, each generator scored against all bona fide trials.
+K/U refer to exposure in KDFC training. Differences are in percentage points ("points"). Recomputed values can differ
+from the paper tables by 0.01 points because the paper tables use the ASVspoof DET scorer; see *Result provenance* in the
+[README](../README.md#reproducing-the-analyses). Scripts are in [`analysis/`](../analysis/) and machine-readable results in
+[`results/`](../results/).
 
-| Section | Question addressed |
+| Section | Content |
 |---|---|
-| [1. Per-generator breakdown](#1-per-generator-breakdown) | Is degradation widespread or concentrated in particular generators? |
-| [2. Codec breakdown](#2-codec-breakdown) | ... in particular codecs? |
-| [3. RIR breakdown](#3-rir-breakdown) | ... in particular room responses? |
-| [4. Both condition](#4-both-condition-codec--rir) | Do the same factors dominate when codec and RIR are combined? |
-| [5. Errors at a fixed threshold](#5-errors-at-a-fixed-operating-point) | Which error type causes the degradation, and does standard augmentation remove it? |
-| [6. Class ratio](#6-class-ratio) | Does the 1:13 bona fide:spoof ratio bias the EERs? |
-| [7. Statistical uncertainty](#7-statistical-uncertainty) | Are the reported differences reliable once speaker dependence is accounted for? |
-| [8. Silence](#8-silence) | Do detectors depend on leading/trailing silence? |
-| [9. Duration, loudness, bandwidth and perceptual quality](#9-duration-loudness-bandwidth-and-perceptual-quality) | How do generators differ from bona fide speech in signal statistics and quality? |
-| [10. Independent Korean corpus (SpeechFake-KO)](#10-independent-korean-corpus-speechfake-ko) | Does KDFC training transfer beyond its single bona fide corpus? |
+| [1. Per-generator EER](#1-per-generator-eer) | Per-generator EER for each detector and processing condition |
+| [2. Codec breakdown](#2-codec-breakdown) | Per-generator EER by codec under the Codec condition |
+| [3. RIR breakdown](#3-rir-breakdown) | Measured and simulated RIRs under the RIR condition |
+| [4. Both condition](#4-both-condition-codec--rir) | Codec and RIR breakdowns when both are applied |
+| [5. Errors at a fixed threshold](#5-errors-at-a-fixed-threshold) | FRR and FAR at the development-set EER threshold; channel augmentation |
+| [6. Class ratio](#6-class-ratio) | Pooled EER with spoofs subsampled to 1:1 |
+| [7. Statistical uncertainty](#7-statistical-uncertainty) | Speaker-cluster bootstrap CIs and training seeds |
+| [8. Silence](#8-silence) | Silence-trimmed retraining; leading-silence-only detector |
+| [9. Signal statistics and perceptual quality](#9-signal-statistics-and-perceptual-quality) | Duration, loudness, bandwidth, UTMOSv2, loudness-normalized evaluation |
+| [10. SpeechFake-KO](#10-cross-dataset-evaluation-on-speechfake-ko) | Cross-dataset evaluation with class substitution |
 
 ---
 
-## 1. Per-generator breakdown
+## 1. Per-generator EER
 
-| Model | Cond. | GPT-SoVITS | XTTS | Zonos | Fish-Speech | RVC | SeedVC | OpenVoice | Chatterbox | CosyVoice | FreeVC | Diff-HierVC | Tacotron2 | SuperTonic | ElevenLabs | Typecast | K | U |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| RawNet2 | Clean | 0.15 | 0.03 | 0.51 | 0.62 | 0.03 | 0.30 | 0.00 | 2.56 | 5.89 | 4.44 | 2.18 | 0.03 | 0.51 | 0.40 | 0.52 | 0.27 | 1.84 |
-| RawNet2 | Codec | 14.55 | 12.55 | 15.80 | 18.00 | 13.98 | 14.17 | 11.21 | 23.32 | 26.57 | 26.29 | 20.72 | 15.95 | 16.38 | 15.81 | 16.30 | 14.84 | 19.17 |
-| RawNet2 | RIR | 27.94 | 30.55 | 28.72 | 30.39 | 27.01 | 29.23 | 24.06 | 32.74 | 34.42 | 34.35 | 36.63 | 29.20 | 29.19 | 29.01 | 28.61 | 28.97 | 30.91 |
-| RawNet2 | Both | 34.32 | 37.27 | 35.34 | 37.91 | 34.36 | 36.60 | 29.56 | 40.65 | 42.52 | 42.60 | 43.24 | 37.22 | 35.28 | 36.05 | 35.86 | 35.97 | 38.11 |
-| RawGAT-ST | Clean | 0.03 | 0.00 | 0.16 | 0.04 | 0.07 | 0.04 | 0.00 | 0.11 | 1.17 | 22.39 | 0.07 | 0.00 | 0.70 | 1.45 | 1.06 | 0.06 | 2.99 |
-| RawGAT-ST | Codec | 4.57 | 3.24 | 9.20 | 13.04 | 7.39 | 12.43 | 4.49 | 8.95 | 27.35 | 41.46 | 9.79 | 5.58 | 15.32 | 17.00 | 13.62 | 8.31 | 15.95 |
-| RawGAT-ST | RIR | 26.70 | 31.26 | 32.62 | 33.38 | 34.83 | 37.19 | 30.53 | 31.66 | 37.59 | 45.47 | 36.12 | 31.01 | 33.18 | 37.00 | 32.45 | 32.66 | 35.00 |
-| RawGAT-ST | Both | 26.85 | 30.45 | 34.39 | 35.62 | 37.25 | 40.14 | 29.67 | 31.62 | 40.52 | 48.28 | 38.81 | 32.73 | 34.78 | 37.38 | 33.62 | 34.12 | 36.38 |
-| AASIST | Clean | 0.03 | 0.00 | 0.19 | 0.07 | 0.00 | 0.04 | 0.01 | 0.27 | 3.83 | 12.73 | 0.30 | 0.00 | 0.16 | 0.45 | 1.28 | 0.06 | 2.11 |
-| AASIST | Codec | 10.12 | 4.51 | 14.36 | 20.22 | 5.73 | 15.00 | 5.89 | 19.91 | 29.71 | 37.54 | 11.71 | 6.30 | 18.05 | 24.02 | 18.41 | 11.66 | 19.06 |
-| AASIST | RIR | 36.37 | 33.92 | 36.92 | 39.32 | 34.28 | 39.92 | 33.10 | 39.13 | 41.79 | 46.40 | 37.37 | 34.73 | 38.87 | 41.96 | 38.10 | 36.79 | 39.05 |
-| AASIST | Both | 38.96 | 32.87 | 38.85 | 44.22 | 34.91 | 41.27 | 32.99 | 41.82 | 43.31 | 50.03 | 38.80 | 34.91 | 41.27 | 45.65 | 40.01 | 38.51 | 40.98 |
-| SSL-AASIST | Clean | 0.55 | 0.70 | 2.72 | 2.00 | 2.98 | 3.06 | 0.07 | 6.11 | 20.10 | 12.98 | 1.08 | 9.80 | 7.69 | 6.99 | 9.78 | 2.00 | 8.29 |
-| SSL-AASIST | Codec | 3.83 | 4.76 | 7.66 | 8.28 | 10.35 | 8.68 | 2.87 | 13.96 | 27.41 | 21.06 | 7.29 | 16.48 | 14.20 | 14.53 | 15.38 | 7.26 | 14.80 |
-| SSL-AASIST | RIR | 17.74 | 28.31 | 27.68 | 19.43 | 30.12 | 28.75 | 13.36 | 26.86 | 43.02 | 39.62 | 28.73 | 45.32 | 23.85 | 28.83 | 29.67 | 25.34 | 31.03 |
-| SSL-AASIST | Both | 21.16 | 33.12 | 31.59 | 24.65 | 36.49 | 34.98 | 19.86 | 30.37 | 45.94 | 42.12 | 35.27 | 46.99 | 25.73 | 33.33 | 33.61 | 30.33 | 34.80 |
-| SSL-AASIST (Table 5 run) | Clean | 0.81 | 0.71 | 3.68 | 2.75 | 4.21 | 4.10 | 0.13 | 9.05 | 23.22 | 14.19 | 1.21 | 11.72 | 11.40 | 9.13 | 11.15 | 2.71 | 10.13 |
-| SSL-AASIST (Table 5 run) | Codec | 3.31 | 3.60 | 7.59 | 7.11 | 9.61 | 8.18 | 1.99 | 16.27 | 30.30 | 21.07 | 5.55 | 19.42 | 17.33 | 15.21 | 16.10 | 6.57 | 15.91 |
-| SSL-AASIST (Table 5 run) | RIR | 22.12 | 30.44 | 32.12 | 28.69 | 34.95 | 33.74 | 22.13 | 34.61 | 43.48 | 41.70 | 33.20 | 42.08 | 31.23 | 36.15 | 35.83 | 30.35 | 35.60 |
-| SSL-AASIST (Table 5 run) | Both | 24.16 | 35.04 | 36.14 | 32.15 | 39.79 | 38.33 | 25.42 | 37.79 | 46.48 | 43.36 | 37.82 | 44.74 | 31.73 | 39.58 | 38.54 | 34.27 | 38.38 |
-| M0 | Clean | 15.31 | 1.64 | 28.69 | 25.58 | 17.01 | 9.06 | 2.03 | 25.26 | 25.68 | 18.17 | 7.22 | 16.05 | 24.11 | 32.46 | 29.00 | 16.22 | 20.00 |
-| M0 | Codec | 26.35 | 6.70 | 34.07 | 34.20 | 24.07 | 15.30 | 6.67 | 33.11 | 33.82 | 27.41 | 13.11 | 27.03 | 31.77 | 40.75 | 34.82 | 23.45 | 27.61 |
-| M0 | RIR | 38.75 | 30.80 | 46.97 | 46.21 | 42.25 | 35.60 | 25.51 | 43.70 | 46.56 | 40.23 | 39.64 | 39.85 | 39.12 | 48.44 | 45.83 | 40.10 | 40.99 |
-| M0 | Both | 43.27 | 34.37 | 49.59 | 50.17 | 44.53 | 37.63 | 27.01 | 47.04 | 48.93 | 42.93 | 41.66 | 42.44 | 40.54 | 51.61 | 47.05 | 43.26 | 43.25 |
-| M+M | Clean | 14.62 | 3.01 | 29.60 | 20.45 | 14.23 | 7.52 | 1.35 | 23.77 | 26.51 | 17.44 | 10.06 | 25.31 | 21.97 | 27.57 | 26.98 | 14.90 | 20.11 |
-| M+M | Codec | 24.97 | 8.58 | 33.68 | 28.46 | 20.39 | 13.13 | 5.24 | 31.51 | 34.17 | 26.97 | 14.45 | 35.20 | 30.69 | 35.54 | 32.77 | 21.54 | 27.39 |
-| M+M | RIR | 38.20 | 34.28 | 48.68 | 42.15 | 39.61 | 32.85 | 23.48 | 42.17 | 47.34 | 38.83 | 38.85 | 47.08 | 37.20 | 45.44 | 44.46 | 39.29 | 40.54 |
-| M+M | Both | 41.93 | 37.25 | 50.01 | 45.44 | 41.78 | 35.39 | 25.28 | 45.14 | 49.90 | 41.67 | 39.75 | 49.31 | 39.41 | 48.25 | 45.38 | 41.97 | 42.68 |
-| M+K | Clean | 5.17 | 1.11 | 18.61 | 13.58 | 12.54 | 7.33 | 0.99 | 17.58 | 24.31 | 13.65 | 5.90 | 15.82 | 20.88 | 21.35 | 23.16 | 9.72 | 15.96 |
-| M+K | Codec | 14.87 | 5.93 | 24.63 | 23.01 | 19.89 | 13.72 | 5.17 | 26.00 | 32.40 | 24.17 | 11.67 | 26.34 | 28.93 | 30.70 | 29.88 | 17.01 | 23.92 |
-| M+K | RIR | 34.41 | 31.89 | 44.95 | 41.02 | 40.46 | 35.90 | 25.45 | 41.24 | 47.15 | 41.01 | 40.07 | 43.09 | 39.01 | 45.25 | 43.68 | 38.11 | 40.66 |
-| M+K | Both | 38.33 | 35.58 | 47.42 | 44.64 | 42.89 | 37.80 | 27.13 | 44.08 | 49.17 | 43.47 | 41.79 | 44.75 | 39.59 | 48.50 | 44.85 | 41.11 | 42.59 |
-| M+M aug | Clean | 12.66 | 1.80 | 28.83 | 22.59 | 14.86 | 8.15 | 1.22 | 28.09 | 24.56 | 21.52 | 8.77 | 21.04 | 24.52 | 28.96 | 28.26 | 14.82 | 20.77 |
-| M+M aug | Codec | 22.56 | 5.58 | 30.80 | 27.34 | 19.56 | 12.48 | 4.31 | 32.89 | 31.96 | 27.84 | 12.60 | 33.20 | 31.98 | 34.28 | 32.16 | 19.72 | 26.80 |
-| M+M aug | RIR | 38.41 | 26.73 | 43.11 | 39.29 | 36.43 | 29.31 | 19.46 | 41.69 | 44.83 | 40.37 | 35.45 | 50.96 | 38.58 | 42.12 | 41.52 | 35.55 | 39.44 |
-| M+M aug | Both | 42.60 | 28.24 | 43.44 | 41.65 | 37.60 | 30.72 | 20.31 | 44.24 | 48.03 | 42.54 | 35.57 | 54.60 | 40.91 | 44.06 | 42.20 | 37.38 | 41.38 |
-| M+K aug | Clean | 5.36 | 1.05 | 22.23 | 15.88 | 13.40 | 7.77 | 1.04 | 21.63 | 23.56 | 17.24 | 6.91 | 17.02 | 23.35 | 23.20 | 25.41 | 10.95 | 17.71 |
-| M+K aug | Codec | 13.73 | 4.51 | 24.37 | 21.94 | 18.36 | 12.03 | 4.45 | 27.35 | 31.54 | 24.49 | 10.54 | 28.04 | 30.63 | 29.53 | 29.36 | 15.82 | 23.99 |
-| M+K aug | RIR | 35.10 | 25.31 | 40.44 | 38.42 | 36.99 | 31.46 | 20.59 | 40.46 | 45.92 | 41.96 | 35.35 | 51.12 | 39.66 | 41.64 | 40.74 | 34.62 | 39.71 |
-| M+K aug | Both | 37.97 | 25.85 | 40.44 | 40.19 | 38.37 | 32.58 | 20.66 | 41.90 | 47.61 | 43.51 | 35.34 | 53.28 | 40.91 | 42.79 | 40.92 | 35.90 | 40.77 |
+Attack-macro K / U EER for every detector (rows below the Table 4 detectors are the Table 5 KDFC run and the Table 6 models).
 
-**Observations.**
-- *Clean* is the reference condition. Raw-waveform detectors trained on KDFC are near ceiling on the known generators (< 1%).
-- Processing raises per-generator EERs to 3–41% under Codec, 13–46% under RIR and 20–50% under Both (four KDFC-trained models), so the benchmark is not saturated under channel effects.
-- Degradation is not uniform. The unseen **FreeVC** and **CosyVoice** are among the hardest generators in every condition (top four for every model; RawGAT-ST FreeVC: 22.4% even in Clean). Other generators lead in some cells: Diff-HierVC for RawNet2 and Tacotron2 for SSL-AASIST under RIR and Both. **OpenVoice** is among the easiest.
-- U > K for every model in every condition except M0 under Both (43.26 vs. 43.25), so the unseen split is harder than the known split.
+| Model | Clean K / U | Codec K / U | RIR K / U | Both K / U |
+|---|---:|---:|---:|---:|
+| RawNet2 | 0.27 / 1.84 | 14.84 / 19.17 | 28.97 / 30.91 | 35.97 / 38.11 |
+| RawGAT-ST | 0.06 / 2.99 | 8.31 / 15.95 | 32.66 / 35.00 | 34.12 / 36.38 |
+| AASIST | 0.06 / 2.11 | 11.66 / 19.06 | 36.79 / 39.05 | 38.51 / 40.98 |
+| SSL-AASIST | 2.00 / 8.29 | 7.26 / 14.80 | 25.34 / 31.03 | 30.33 / 34.80 |
+| SSL-AASIST (Table 5 run) | 2.71 / 10.13 | 6.57 / 15.91 | 30.35 / 35.60 | 34.27 / 38.38 |
+| M0 | 16.22 / 20.00 | 23.45 / 27.61 | 40.10 / 40.99 | 43.26 / 43.25 |
+| M+M | 14.90 / 20.11 | 21.54 / 27.39 | 39.29 / 40.54 | 41.97 / 42.68 |
+| M+K | 9.72 / 15.96 | 17.01 / 23.92 | 38.11 / 40.66 | 41.11 / 42.59 |
+| M+M aug | 14.82 / 20.77 | 19.72 / 26.80 | 35.55 / 39.44 | 37.38 / 41.38 |
+| M+K aug | 10.95 / 17.71 | 15.82 / 23.99 | 34.62 / 39.71 | 35.90 / 40.77 |
 
-## 2. Codec breakdown
+<p align="center"><img src="../assets/per_generator_eer.png" width="100%" alt="Heat maps of per-generator EER for the four Table 4 detectors under Clean, Codec, RIR and Both"></p>
 
-Attack × codec EER under the *Codec* condition (each cell: one attack vs. all bona fide trials processed with the same codec).
+<details>
+<summary>Per-generator tables for every detector</summary>
 
 #### RawNet2
 
-| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
+Known: first six rows; unseen: next nine.
+
+| Generator | Clean | Codec | RIR | Both |
+|---|---:|---:|---:|---:|
+| GPT-SoVITS | 0.15 | 14.55 | 27.94 | 34.32 |
+| XTTS | 0.03 | 12.55 | 30.55 | 37.27 |
+| Zonos | 0.51 | 15.80 | 28.72 | 35.34 |
+| Fish-Speech | 0.62 | 18.00 | 30.39 | 37.91 |
+| RVC | 0.03 | 13.98 | 27.01 | 34.36 |
+| SeedVC | 0.30 | 14.17 | 29.23 | 36.60 |
+| OpenVoice | 0.00 | 11.21 | 24.06 | 29.56 |
+| Chatterbox | 2.56 | 23.32 | 32.74 | 40.65 |
+| CosyVoice | 5.89 | 26.57 | 34.42 | 42.52 |
+| FreeVC | 4.44 | 26.29 | 34.35 | 42.60 |
+| Diff-HierVC | 2.18 | 20.72 | 36.63 | 43.24 |
+| Tacotron2 | 0.03 | 15.95 | 29.20 | 37.22 |
+| SuperTonic | 0.51 | 16.38 | 29.19 | 35.28 |
+| ElevenLabs | 0.40 | 15.81 | 29.01 | 36.05 |
+| Typecast | 0.52 | 16.30 | 28.61 | 35.86 |
+| **K (macro)** | 0.27 | 14.84 | 28.97 | 35.97 |
+| **U (macro)** | 1.84 | 19.17 | 30.91 | 38.11 |
+
+#### RawGAT-ST
+
+Known: first six rows; unseen: next nine.
+
+| Generator | Clean | Codec | RIR | Both |
+|---|---:|---:|---:|---:|
+| GPT-SoVITS | 0.03 | 4.57 | 26.70 | 26.85 |
+| XTTS | 0.00 | 3.24 | 31.26 | 30.45 |
+| Zonos | 0.16 | 9.20 | 32.62 | 34.39 |
+| Fish-Speech | 0.04 | 13.04 | 33.38 | 35.62 |
+| RVC | 0.07 | 7.39 | 34.83 | 37.25 |
+| SeedVC | 0.04 | 12.43 | 37.19 | 40.14 |
+| OpenVoice | 0.00 | 4.49 | 30.53 | 29.67 |
+| Chatterbox | 0.11 | 8.95 | 31.66 | 31.62 |
+| CosyVoice | 1.17 | 27.35 | 37.59 | 40.52 |
+| FreeVC | 22.39 | 41.46 | 45.47 | 48.28 |
+| Diff-HierVC | 0.07 | 9.79 | 36.12 | 38.81 |
+| Tacotron2 | 0.00 | 5.58 | 31.01 | 32.73 |
+| SuperTonic | 0.70 | 15.32 | 33.18 | 34.78 |
+| ElevenLabs | 1.45 | 17.00 | 37.00 | 37.38 |
+| Typecast | 1.06 | 13.62 | 32.45 | 33.62 |
+| **K (macro)** | 0.06 | 8.31 | 32.66 | 34.12 |
+| **U (macro)** | 2.99 | 15.95 | 35.00 | 36.38 |
+
+#### AASIST
+
+Known: first six rows; unseen: next nine.
+
+| Generator | Clean | Codec | RIR | Both |
+|---|---:|---:|---:|---:|
+| GPT-SoVITS | 0.03 | 10.12 | 36.37 | 38.96 |
+| XTTS | 0.00 | 4.51 | 33.92 | 32.87 |
+| Zonos | 0.19 | 14.36 | 36.92 | 38.85 |
+| Fish-Speech | 0.07 | 20.22 | 39.32 | 44.22 |
+| RVC | 0.00 | 5.73 | 34.28 | 34.91 |
+| SeedVC | 0.04 | 15.00 | 39.92 | 41.27 |
+| OpenVoice | 0.01 | 5.89 | 33.10 | 32.99 |
+| Chatterbox | 0.27 | 19.91 | 39.13 | 41.82 |
+| CosyVoice | 3.83 | 29.71 | 41.79 | 43.31 |
+| FreeVC | 12.73 | 37.54 | 46.40 | 50.03 |
+| Diff-HierVC | 0.30 | 11.71 | 37.37 | 38.80 |
+| Tacotron2 | 0.00 | 6.30 | 34.73 | 34.91 |
+| SuperTonic | 0.16 | 18.05 | 38.87 | 41.27 |
+| ElevenLabs | 0.45 | 24.02 | 41.96 | 45.65 |
+| Typecast | 1.28 | 18.41 | 38.10 | 40.01 |
+| **K (macro)** | 0.06 | 11.66 | 36.79 | 38.51 |
+| **U (macro)** | 2.11 | 19.06 | 39.05 | 40.98 |
+
+#### SSL-AASIST
+
+Known: first six rows; unseen: next nine.
+
+| Generator | Clean | Codec | RIR | Both |
+|---|---:|---:|---:|---:|
+| GPT-SoVITS | 0.55 | 3.83 | 17.74 | 21.16 |
+| XTTS | 0.70 | 4.76 | 28.31 | 33.12 |
+| Zonos | 2.72 | 7.66 | 27.68 | 31.59 |
+| Fish-Speech | 2.00 | 8.28 | 19.43 | 24.65 |
+| RVC | 2.98 | 10.35 | 30.12 | 36.49 |
+| SeedVC | 3.06 | 8.68 | 28.75 | 34.98 |
+| OpenVoice | 0.07 | 2.87 | 13.36 | 19.86 |
+| Chatterbox | 6.11 | 13.96 | 26.86 | 30.37 |
+| CosyVoice | 20.10 | 27.41 | 43.02 | 45.94 |
+| FreeVC | 12.98 | 21.06 | 39.62 | 42.12 |
+| Diff-HierVC | 1.08 | 7.29 | 28.73 | 35.27 |
+| Tacotron2 | 9.80 | 16.48 | 45.32 | 46.99 |
+| SuperTonic | 7.69 | 14.20 | 23.85 | 25.73 |
+| ElevenLabs | 6.99 | 14.53 | 28.83 | 33.33 |
+| Typecast | 9.78 | 15.38 | 29.67 | 33.61 |
+| **K (macro)** | 2.00 | 7.26 | 25.34 | 30.33 |
+| **U (macro)** | 8.29 | 14.80 | 31.03 | 34.80 |
+
+#### SSL-AASIST (Table 5 run)
+
+Known: first six rows; unseen: next nine.
+
+| Generator | Clean | Codec | RIR | Both |
+|---|---:|---:|---:|---:|
+| GPT-SoVITS | 0.81 | 3.31 | 22.12 | 24.16 |
+| XTTS | 0.71 | 3.60 | 30.44 | 35.04 |
+| Zonos | 3.68 | 7.59 | 32.12 | 36.14 |
+| Fish-Speech | 2.75 | 7.11 | 28.69 | 32.15 |
+| RVC | 4.21 | 9.61 | 34.95 | 39.79 |
+| SeedVC | 4.10 | 8.18 | 33.74 | 38.33 |
+| OpenVoice | 0.13 | 1.99 | 22.13 | 25.42 |
+| Chatterbox | 9.05 | 16.27 | 34.61 | 37.79 |
+| CosyVoice | 23.22 | 30.30 | 43.48 | 46.48 |
+| FreeVC | 14.19 | 21.07 | 41.70 | 43.36 |
+| Diff-HierVC | 1.21 | 5.55 | 33.20 | 37.82 |
+| Tacotron2 | 11.72 | 19.42 | 42.08 | 44.74 |
+| SuperTonic | 11.40 | 17.33 | 31.23 | 31.73 |
+| ElevenLabs | 9.13 | 15.21 | 36.15 | 39.58 |
+| Typecast | 11.15 | 16.10 | 35.83 | 38.54 |
+| **K (macro)** | 2.71 | 6.57 | 30.35 | 34.27 |
+| **U (macro)** | 10.13 | 15.91 | 35.60 | 38.38 |
+
+#### M0
+
+Known: first six rows; unseen: next nine.
+
+| Generator | Clean | Codec | RIR | Both |
+|---|---:|---:|---:|---:|
+| GPT-SoVITS | 15.31 | 26.35 | 38.75 | 43.27 |
+| XTTS | 1.64 | 6.70 | 30.80 | 34.37 |
+| Zonos | 28.69 | 34.07 | 46.97 | 49.59 |
+| Fish-Speech | 25.58 | 34.20 | 46.21 | 50.17 |
+| RVC | 17.01 | 24.07 | 42.25 | 44.53 |
+| SeedVC | 9.06 | 15.30 | 35.60 | 37.63 |
+| OpenVoice | 2.03 | 6.67 | 25.51 | 27.01 |
+| Chatterbox | 25.26 | 33.11 | 43.70 | 47.04 |
+| CosyVoice | 25.68 | 33.82 | 46.56 | 48.93 |
+| FreeVC | 18.17 | 27.41 | 40.23 | 42.93 |
+| Diff-HierVC | 7.22 | 13.11 | 39.64 | 41.66 |
+| Tacotron2 | 16.05 | 27.03 | 39.85 | 42.44 |
+| SuperTonic | 24.11 | 31.77 | 39.12 | 40.54 |
+| ElevenLabs | 32.46 | 40.75 | 48.44 | 51.61 |
+| Typecast | 29.00 | 34.82 | 45.83 | 47.05 |
+| **K (macro)** | 16.22 | 23.45 | 40.10 | 43.26 |
+| **U (macro)** | 20.00 | 27.61 | 40.99 | 43.25 |
+
+#### M+M
+
+Known: first six rows; unseen: next nine.
+
+| Generator | Clean | Codec | RIR | Both |
+|---|---:|---:|---:|---:|
+| GPT-SoVITS | 14.62 | 24.97 | 38.20 | 41.93 |
+| XTTS | 3.01 | 8.58 | 34.28 | 37.25 |
+| Zonos | 29.60 | 33.68 | 48.68 | 50.01 |
+| Fish-Speech | 20.45 | 28.46 | 42.15 | 45.44 |
+| RVC | 14.23 | 20.39 | 39.61 | 41.78 |
+| SeedVC | 7.52 | 13.13 | 32.85 | 35.39 |
+| OpenVoice | 1.35 | 5.24 | 23.48 | 25.28 |
+| Chatterbox | 23.77 | 31.51 | 42.17 | 45.14 |
+| CosyVoice | 26.51 | 34.17 | 47.34 | 49.90 |
+| FreeVC | 17.44 | 26.97 | 38.83 | 41.67 |
+| Diff-HierVC | 10.06 | 14.45 | 38.85 | 39.75 |
+| Tacotron2 | 25.31 | 35.20 | 47.08 | 49.31 |
+| SuperTonic | 21.97 | 30.69 | 37.20 | 39.41 |
+| ElevenLabs | 27.57 | 35.54 | 45.44 | 48.25 |
+| Typecast | 26.98 | 32.77 | 44.46 | 45.38 |
+| **K (macro)** | 14.90 | 21.54 | 39.29 | 41.97 |
+| **U (macro)** | 20.11 | 27.39 | 40.54 | 42.68 |
+
+#### M+K
+
+Known: first six rows; unseen: next nine.
+
+| Generator | Clean | Codec | RIR | Both |
+|---|---:|---:|---:|---:|
+| GPT-SoVITS | 5.17 | 14.87 | 34.41 | 38.33 |
+| XTTS | 1.11 | 5.93 | 31.89 | 35.58 |
+| Zonos | 18.61 | 24.63 | 44.95 | 47.42 |
+| Fish-Speech | 13.58 | 23.01 | 41.02 | 44.64 |
+| RVC | 12.54 | 19.89 | 40.46 | 42.89 |
+| SeedVC | 7.33 | 13.72 | 35.90 | 37.80 |
+| OpenVoice | 0.99 | 5.17 | 25.45 | 27.13 |
+| Chatterbox | 17.58 | 26.00 | 41.24 | 44.08 |
+| CosyVoice | 24.31 | 32.40 | 47.15 | 49.17 |
+| FreeVC | 13.65 | 24.17 | 41.01 | 43.47 |
+| Diff-HierVC | 5.90 | 11.67 | 40.07 | 41.79 |
+| Tacotron2 | 15.82 | 26.34 | 43.09 | 44.75 |
+| SuperTonic | 20.88 | 28.93 | 39.01 | 39.59 |
+| ElevenLabs | 21.35 | 30.70 | 45.25 | 48.50 |
+| Typecast | 23.16 | 29.88 | 43.68 | 44.85 |
+| **K (macro)** | 9.72 | 17.01 | 38.11 | 41.11 |
+| **U (macro)** | 15.96 | 23.92 | 40.66 | 42.59 |
+
+#### M+M aug
+
+Known: first six rows; unseen: next nine.
+
+| Generator | Clean | Codec | RIR | Both |
+|---|---:|---:|---:|---:|
+| GPT-SoVITS | 12.66 | 22.56 | 38.41 | 42.60 |
+| XTTS | 1.80 | 5.58 | 26.73 | 28.24 |
+| Zonos | 28.83 | 30.80 | 43.11 | 43.44 |
+| Fish-Speech | 22.59 | 27.34 | 39.29 | 41.65 |
+| RVC | 14.86 | 19.56 | 36.43 | 37.60 |
+| SeedVC | 8.15 | 12.48 | 29.31 | 30.72 |
+| OpenVoice | 1.22 | 4.31 | 19.46 | 20.31 |
+| Chatterbox | 28.09 | 32.89 | 41.69 | 44.24 |
+| CosyVoice | 24.56 | 31.96 | 44.83 | 48.03 |
+| FreeVC | 21.52 | 27.84 | 40.37 | 42.54 |
+| Diff-HierVC | 8.77 | 12.60 | 35.45 | 35.57 |
+| Tacotron2 | 21.04 | 33.20 | 50.96 | 54.60 |
+| SuperTonic | 24.52 | 31.98 | 38.58 | 40.91 |
+| ElevenLabs | 28.96 | 34.28 | 42.12 | 44.06 |
+| Typecast | 28.26 | 32.16 | 41.52 | 42.20 |
+| **K (macro)** | 14.82 | 19.72 | 35.55 | 37.38 |
+| **U (macro)** | 20.77 | 26.80 | 39.44 | 41.38 |
+
+#### M+K aug
+
+Known: first six rows; unseen: next nine.
+
+| Generator | Clean | Codec | RIR | Both |
+|---|---:|---:|---:|---:|
+| GPT-SoVITS | 5.36 | 13.73 | 35.10 | 37.97 |
+| XTTS | 1.05 | 4.51 | 25.31 | 25.85 |
+| Zonos | 22.23 | 24.37 | 40.44 | 40.44 |
+| Fish-Speech | 15.88 | 21.94 | 38.42 | 40.19 |
+| RVC | 13.40 | 18.36 | 36.99 | 38.37 |
+| SeedVC | 7.77 | 12.03 | 31.46 | 32.58 |
+| OpenVoice | 1.04 | 4.45 | 20.59 | 20.66 |
+| Chatterbox | 21.63 | 27.35 | 40.46 | 41.90 |
+| CosyVoice | 23.56 | 31.54 | 45.92 | 47.61 |
+| FreeVC | 17.24 | 24.49 | 41.96 | 43.51 |
+| Diff-HierVC | 6.91 | 10.54 | 35.35 | 35.34 |
+| Tacotron2 | 17.02 | 28.04 | 51.12 | 53.28 |
+| SuperTonic | 23.35 | 30.63 | 39.66 | 40.91 |
+| ElevenLabs | 23.20 | 29.53 | 41.64 | 42.79 |
+| Typecast | 25.41 | 29.36 | 40.74 | 40.92 |
+| **K (macro)** | 10.95 | 15.82 | 34.62 | 35.90 |
+| **U (macro)** | 17.71 | 23.99 | 39.71 | 40.77 |
+
+</details>
+
+**Observations.**
+- On Clean, the three raw-waveform detectors have EERs below 1% for every known generator.
+- Across the four Table 4 detectors, per-generator EERs range from 3 to 41% under Codec, 13 to 46% under RIR and 20 to 50% under Both.
+- Across the four Table 4 detectors, the unseen FreeVC and CosyVoice rank among the four highest-EER generators in every condition (RawGAT-ST, FreeVC: 22.4% even on Clean). Other generators lead in some cells: Diff-HierVC for RawNet2 and Tacotron2 for SSL-AASIST under RIR and Both. OpenVoice is among the lowest-EER generators.
+- U exceeds K for every detector and condition except M0 under Both (43.25 vs. 43.26).
+
+## 2. Codec breakdown
+
+Per-generator EER by codec under the *Codec* condition. Each cell scores one generator against the bona fide trials processed with the same codec; `pooled` scores all spoof trials of that codec.
+
+Pooled EER by codec:
+
+| Model | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| RawNet2 | 1.6 | 1.6 | 3.0 | 2.5 | 15.9 | 37.0 | 20.7 | 2.4 |
+| RawGAT-ST | 5.1 | 4.7 | 7.1 | 4.4 | 9.0 | 21.0 | 16.0 | 6.4 |
+| AASIST | 4.2 | 3.1 | 6.6 | 3.2 | 13.7 | 35.5 | 18.4 | 4.5 |
+| SSL-AASIST | 8.0 | 6.8 | 8.8 | 7.0 | 10.0 | 12.2 | 30.1 | 8.2 |
+
+<p align="center"><img src="../assets/attack_x_codec.png" width="100%" alt="Heat maps of per-generator EER by codec for the four Table 4 detectors"></p>
+
+<details>
+<summary>Per-generator tables (Codec condition)</summary>
+
+#### RawNet2
+
+| Generator | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 0.1 | 0.1 | 0.3 | 0.1 | 9.2 | 39.5 | 19.4 | 0.2 |
 | XTTS | 0.1 | 0.0 | 0.1 | 0.0 | 8.2 | 27.7 | 2.7 | 0.1 |
@@ -103,7 +337,7 @@ Attack × codec EER under the *Codec* condition (each cell: one attack vs. all b
 
 #### RawGAT-ST
 
-| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
+| Generator | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 0.2 | 0.1 | 0.2 | 0.1 | 2.1 | 9.4 | 10.2 | 0.2 |
 | XTTS | 0.0 | 0.0 | 0.1 | 0.0 | 1.9 | 2.1 | 2.7 | 1.2 |
@@ -126,7 +360,7 @@ Attack × codec EER under the *Codec* condition (each cell: one attack vs. all b
 
 #### AASIST
 
-| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
+| Generator | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 0.0 | 0.1 | 0.2 | 0.1 | 6.8 | 38.6 | 13.8 | 0.3 |
 | XTTS | 0.0 | 0.0 | 0.0 | 0.0 | 2.2 | 4.5 | 3.0 | 0.1 |
@@ -149,7 +383,7 @@ Attack × codec EER under the *Codec* condition (each cell: one attack vs. all b
 
 #### SSL-AASIST
 
-| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
+| Generator | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 1.1 | 0.6 | 0.7 | 0.9 | 1.8 | 2.3 | 19.1 | 0.7 |
 | XTTS | 1.1 | 0.9 | 1.0 | 0.7 | 2.7 | 5.0 | 23.1 | 1.1 |
@@ -170,19 +404,42 @@ Attack × codec EER under the *Codec* condition (each cell: one attack vs. all b
 | U-macro | 10.5 | 9.0 | 10.9 | 9.3 | 12.4 | 15.2 | 31.8 | 10.0 |
 | pooled | 8.0 | 6.8 | 8.8 | 7.0 | 10.0 | 12.2 | 30.1 | 8.2 |
 
+</details>
+
+Trials per codec (identical for every detector):
+
+| Trials | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Bona fide | 911 | 911 | 911 | 911 | 910 | 910 | 910 | 910 |
+| Spoof per generator (min–max) | 378–889 | 378–888 | 378–889 | 378–888 | 378–888 | 378–888 | 361–888 | 377–888 |
+
 **Observations.**
-- Codec errors are concentrated in two speech codecs and one neural codec: **Speex** (pooled EER up to 37%), **EnCodec** (16–30%) and **AMR-WB** (9–16%).
-- AAC, MP3, Opus, Vorbis and DAC stay at about 2–9% pooled EER (`pooled` rows).
-- SSL-AASIST differs: EnCodec is its main codec failure (30.1%), while Speex hurts it much less (12.2%) than the raw-waveform models (21–37%).
-- A single codec-averaged EER would hide these differences; per-codec results show which codecs channel augmentation should cover.
+- For the raw-waveform detectors, pooled EER is highest for Speex (21.0–37.0%), EnCodec and AMR-WB.
+- AAC, MP3, Opus, Vorbis and DAC stay at 1.6–8.8% pooled EER for all four detectors.
+- SSL-AASIST differs: its highest codec EER is EnCodec (30.1%), while Speex gives 12.2%.
+- A single codec-averaged EER would hide these differences.
 
 ## 3. RIR breakdown
 
-Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs; *Meas. A/B/C* = measured BUT ReverbDB RIRs with wet coefficient α in .15–.30 / .30–.45 / .45–.60.
+Per-generator EER by RIR group under the *RIR* condition. *Sim.* = simulated evaluation RIRs; *Meas. A/B/C* = measured BUT ReverbDB RIRs in the wet ranges α = .15–.30 / .30–.45 / .45–.60 (A/B/C are wet ranges, not room identities or physical reverberation grades).
+
+Pooled EER by RIR group:
+
+| Model | Sim. | Meas. A | Meas. B | Meas. C |
+|---|---:|---:|---:|---:|
+| RawNet2 | 4.6 | 26.7 | 42.8 | 50.7 |
+| RawGAT-ST | 6.1 | 31.2 | 43.6 | 50.6 |
+| AASIST | 5.5 | 33.9 | 37.4 | 47.4 |
+| SSL-AASIST | 17.7 | 29.9 | 34.9 | 48.4 |
+
+<p align="center"><img src="../assets/attack_x_rir.png" width="80%" alt="Heat maps of per-generator EER by RIR group for the four Table 4 detectors"></p>
+
+<details>
+<summary>Per-generator tables (RIR condition)</summary>
 
 #### RawNet2
 
-| Attack | sim | meas-A | meas-B | meas-C |
+| Generator | Sim. | Meas. A | Meas. B | Meas. C |
 |---|---:|---:|---:|---:|
 | GPT-SoVITS | 0.4 | 25.3 | 45.3 | 53.8 |
 | XTTS | 2.4 | 21.1 | 39.8 | 57.3 |
@@ -205,7 +462,7 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 
 #### RawGAT-ST
 
-| Attack | sim | meas-A | meas-B | meas-C |
+| Generator | Sim. | Meas. A | Meas. B | Meas. C |
 |---|---:|---:|---:|---:|
 | GPT-SoVITS | 0.4 | 24.0 | 40.7 | 50.9 |
 | XTTS | 0.9 | 18.3 | 28.6 | 39.3 |
@@ -228,7 +485,7 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 
 #### AASIST
 
-| Attack | sim | meas-A | meas-B | meas-C |
+| Generator | Sim. | Meas. A | Meas. B | Meas. C |
 |---|---:|---:|---:|---:|
 | GPT-SoVITS | 0.2 | 40.4 | 46.7 | 57.4 |
 | XTTS | 0.2 | 20.1 | 27.1 | 45.3 |
@@ -251,7 +508,7 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 
 #### SSL-AASIST
 
-| Attack | sim | meas-A | meas-B | meas-C |
+| Generator | Sim. | Meas. A | Meas. B | Meas. C |
 |---|---:|---:|---:|---:|
 | GPT-SoVITS | 3.8 | 21.7 | 25.3 | 43.2 |
 | XTTS | 9.8 | 26.3 | 38.4 | 67.7 |
@@ -272,17 +529,36 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 | U-macro | 20.3 | 33.0 | 36.7 | 48.1 |
 | pooled | 17.7 | 29.9 | 34.9 | 48.4 |
 
+</details>
+
+Trials per RIR group:
+
+| Trials | Sim. | Meas. A | Meas. B | Meas. C |
+|---|---:|---:|---:|---:|
+| Bona fide | 3,642 | 1,093 | 1,092 | 1,457 |
+| Spoof per generator (min–max) | 1,500–3,553 | 451–1,066 | 453–1,066 | 602–1,421 |
+
 **Observations.**
-- Simulated evaluation RIRs affect the raw-waveform detectors far less than measured RIRs (4.6–6.1% pooled; SSL-AASIST 17.7%).
-- **Measured** RIRs raise pooled EER to 27–34% even in the mildest wet range (A) and to 47–51% in C, so they are the main source of RIR difficulty. Measured RIRs appear only in evaluation, so this gap reflects generalization to rooms not seen in training or development.
+- Simulated evaluation RIRs give 4.6–6.1% pooled EER for the raw-waveform detectors and 17.7% for SSL-AASIST.
+- Measured RIRs give 26.7–33.9% pooled EER even in the lowest wet range (A) and 47.4–50.7% in C. Measured RIRs appear only in evaluation, and they also differ from the simulated RIRs in α range and filter characteristics, so the gap is not an effect of measurement alone.
 
 ## 4. Both condition (codec → RIR)
 
-### By codec
+Pooled EER by codec:
+
+| Model | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| RawNet2 | 29.3 | 30.0 | 29.2 | 30.7 | 34.3 | 42.5 | 37.4 | 28.7 |
+| RawGAT-ST | 33.7 | 33.5 | 32.2 | 33.8 | 33.8 | 37.3 | 37.6 | 33.1 |
+| AASIST | 38.0 | 37.4 | 37.4 | 38.2 | 41.9 | 44.5 | 38.7 | 37.1 |
+| SSL-AASIST | 29.4 | 32.2 | 31.5 | 30.1 | 33.4 | 32.1 | 46.0 | 29.5 |
+
+<details>
+<summary>Per-generator tables (Both condition, by codec)</summary>
 
 #### RawNet2
 
-| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
+| Generator | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 27.9 | 26.9 | 27.7 | 28.0 | 30.4 | 41.5 | 36.8 | 26.5 |
 | XTTS | 29.6 | 30.7 | 29.6 | 30.9 | 33.1 | 47.2 | 33.2 | 29.2 |
@@ -305,7 +581,7 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 
 #### RawGAT-ST
 
-| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
+| Generator | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 25.5 | 24.5 | 24.7 | 24.3 | 23.8 | 28.7 | 34.7 | 23.5 |
 | XTTS | 30.9 | 29.6 | 30.7 | 31.0 | 24.4 | 25.9 | 33.6 | 30.5 |
@@ -328,7 +604,7 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 
 #### AASIST
 
-| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
+| Generator | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 37.7 | 36.8 | 36.8 | 37.3 | 42.4 | 48.4 | 40.5 | 35.3 |
 | XTTS | 33.1 | 33.0 | 33.9 | 33.5 | 30.3 | 33.4 | 31.4 | 31.9 |
@@ -351,7 +627,7 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 
 #### SSL-AASIST
 
-| Attack | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
+| Generator | AAC | MP3 | Opus | Vorbis | AMR-WB | Speex | EnCodec | DAC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-SoVITS | 19.2 | 19.8 | 18.9 | 17.8 | 20.4 | 21.0 | 32.1 | 18.9 |
 | XTTS | 29.4 | 32.8 | 30.5 | 30.6 | 33.3 | 33.3 | 42.6 | 29.3 |
@@ -372,12 +648,23 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 | U-macro | 30.9 | 33.6 | 33.0 | 31.8 | 35.0 | 34.4 | 46.3 | 31.2 |
 | pooled | 29.4 | 32.2 | 31.5 | 30.1 | 33.4 | 32.1 | 46.0 | 29.5 |
 
+</details>
 
-### By RIR
+Pooled EER by RIR group:
+
+| Model | Sim. | Meas. A | Meas. B | Meas. C |
+|---|---:|---:|---:|---:|
+| RawNet2 | 19.4 | 34.2 | 44.4 | 49.9 |
+| RawGAT-ST | 17.9 | 33.8 | 44.7 | 51.4 |
+| AASIST | 21.2 | 37.0 | 41.1 | 48.0 |
+| SSL-AASIST | 24.8 | 33.5 | 38.6 | 47.8 |
+
+<details>
+<summary>Per-generator tables (Both condition, by RIR group)</summary>
 
 #### RawNet2
 
-| Attack | sim | meas-A | meas-B | meas-C |
+| Generator | Sim. | Meas. A | Meas. B | Meas. C |
 |---|---:|---:|---:|---:|
 | GPT-SoVITS | 13.6 | 34.3 | 47.7 | 53.9 |
 | XTTS | 19.4 | 27.1 | 42.2 | 56.2 |
@@ -400,7 +687,7 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 
 #### RawGAT-ST
 
-| Attack | sim | meas-A | meas-B | meas-C |
+| Generator | Sim. | Meas. A | Meas. B | Meas. C |
 |---|---:|---:|---:|---:|
 | GPT-SoVITS | 3.9 | 27.2 | 41.6 | 51.9 |
 | XTTS | 6.4 | 20.9 | 29.8 | 40.1 |
@@ -423,7 +710,7 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 
 #### AASIST
 
-| Attack | sim | meas-A | meas-B | meas-C |
+| Generator | Sim. | Meas. A | Meas. B | Meas. C |
 |---|---:|---:|---:|---:|
 | GPT-SoVITS | 10.9 | 46.1 | 50.7 | 58.7 |
 | XTTS | 8.2 | 24.6 | 31.1 | 46.7 |
@@ -446,7 +733,7 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 
 #### SSL-AASIST
 
-| Attack | sim | meas-A | meas-B | meas-C |
+| Generator | Sim. | Meas. A | Meas. B | Meas. C |
 |---|---:|---:|---:|---:|
 | GPT-SoVITS | 8.9 | 24.6 | 27.7 | 43.0 |
 | XTTS | 19.3 | 31.5 | 41.2 | 64.4 |
@@ -467,55 +754,55 @@ Attack × RIR EER under the *RIR* condition. *Sim.* = simulated evaluation RIRs;
 | U-macro | 27.0 | 35.5 | 40.0 | 47.6 |
 | pooled | 24.8 | 33.5 | 38.6 | 47.8 |
 
-**Observations.** The same factors dominate when codec and RIR are combined: Speex and EnCodec among codecs, and
-measured RIRs among room responses.
+</details>
 
-## 5. Errors at a fixed operating point
+**Observations.** When codec and RIR are combined, Speex and EnCodec remain the codecs with the highest pooled EER for the raw-waveform detectors, and measured RIRs remain the RIR groups with the highest pooled EER.
 
-FRR and FAR at each model's **development-set EER threshold**, which is fixed without access to evaluation data.
+## 5. Errors at a fixed threshold
 
-| Model | Cond. | FRR (bona fide) | FAR K (macro) | FAR U (macro) |
+For each detector, the threshold is the one at which its development-set FAR and FRR are equal (or closest), computed from development-set scores of the evaluated checkpoint (AASIST Clean: the SWA weights used for its Table 4 scores); no evaluation data is used. FRR is the bona fide rejection rate; FAR K/U are attack-macro false acceptance rates over the known/unseen generators.
+
+| Model | Cond. | FRR | FAR K (macro) | FAR U (macro) |
 |---|---:|---:|---:|---:|
-| RawNet2 | Clean | 0.03 | 1.24 | 14.90 |
-| RawNet2 | Codec | 22.58 | 2.77 | 14.53 |
-| RawNet2 | RIR | 33.95 | 4.95 | 17.73 |
-| RawNet2 | Both | 47.23 | 7.19 | 16.12 |
-| RawGAT-ST | Clean | 0.16 | 0.03 | 13.17 |
-| RawGAT-ST | Codec | 33.88 | 0.96 | 9.68 |
-| RawGAT-ST | RIR | 40.51 | 3.96 | 13.09 |
-| RawGAT-ST | Both | 57.67 | 3.64 | 9.02 |
-| AASIST | Clean | 0.00 | 0.55 | 21.38 |
-| AASIST | Codec | 36.08 | 1.09 | 8.67 |
-| AASIST | RIR | 43.36 | 3.95 | 14.72 |
-| AASIST | Both | 60.58 | 3.84 | 9.58 |
-| SSL-AASIST | Clean | 1.98 | 2.60 | 22.61 |
-| SSL-AASIST | Codec | 14.54 | 3.21 | 17.35 |
-| SSL-AASIST | RIR | 30.75 | 20.78 | 33.73 |
-| SSL-AASIST | Both | 40.17 | 22.48 | 31.16 |
+| RawNet2 | Clean | 0.69 | 0.19 | 5.95 |
+| RawNet2 | Codec | 30.37 | 0.66 | 6.01 |
+| RawNet2 | RIR | 36.93 | 1.36 | 10.15 |
+| RawNet2 | Both | 53.84 | 2.38 | 8.88 |
+| RawGAT-ST | Clean | 0.19 | 0.02 | 12.89 |
+| RawGAT-ST | Codec | 34.87 | 0.87 | 9.32 |
+| RawGAT-ST | RIR | 40.76 | 3.65 | 12.65 |
+| RawGAT-ST | Both | 58.39 | 3.36 | 8.65 |
+| AASIST | Clean | 0.11 | 0.07 | 12.18 |
+| AASIST | Codec | 39.20 | 0.72 | 6.88 |
+| AASIST | RIR | 43.96 | 2.73 | 12.80 |
+| AASIST | Both | 62.10 | 2.77 | 8.02 |
+| SSL-AASIST | Clean | 2.65 | 1.82 | 19.69 |
+| SSL-AASIST | Codec | 17.20 | 2.47 | 14.87 |
+| SSL-AASIST | RIR | 34.02 | 17.56 | 29.94 |
+| SSL-AASIST | Both | 43.89 | 19.63 | 27.41 |
 
-<p align="center"><img src="../assets/fixed_threshold_errors.png" width="100%"></p>
+<p align="center"><img src="../assets/fixed_threshold_errors.png" width="100%" alt="Bar charts of FRR and known/unseen FAR per condition at the development-set EER threshold"></p>
 
 **Observations.**
-- For the raw-waveform detectors, processing raises the **bona fide rejection rate** far more than the false acceptance rate (AASIST under Both: FRR 60.6% vs. known-attack FAR 3.8%). This suggests that the detectors treat codec/RIR artifacts themselves as evidence of spoofing. Because spoofed trials outnumber bona fide trials, this is a statement about rates, not error counts.
-- SSL-AASIST shows a different failure mode: under RIR and Both its FAR also rises (21–34%).
-- Because the same utterances appear in every condition, these FRR/FAR changes can be attributed to processing rather than to differences in content.
+- For the raw-waveform detectors, processing raises FRR far more than FAR (AASIST under Both: FRR 62.1% vs. known-attack FAR 2.8%). This suggests that these detectors treat codec/RIR artifacts as evidence of spoofing. These are rates; spoof trials outnumber bona fide trials 13 to 1.
+- SSL-AASIST behaves differently: under RIR and Both its FAR also rises (K 17.6–19.6%, U 27.4–29.9%).
+- The four conditions contain the same source utterances, so these changes are not due to differences in content.
 
 #### Channel augmentation
 
-Frozen SSL-AASIST trained on KDFC with codec/RIR augmentation applied to both classes during training, compared with the
-same setup without augmentation (paper Table 5 run). One seed; [`results/kdfc_aug_baseline.md`](../results/kdfc_aug_baseline.md).
+Frozen SSL-AASIST trained on KDFC with codec/RIR augmentation of both classes, compared with the same setup without augmentation (paper Table 5 KDFC run). One seed; six conventional codecs and simulated training RIRs only.
 
 | Train | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| KDFC (no aug, Table 5 run) | 2.71 | 10.13 | 6.57 | 15.91 | 30.35 | 35.60 | 34.27 | 38.38 |
-| KDFC + codec/RIR aug | 2.37 | 11.51 | 4.24 | 15.43 | 22.25 | 33.05 | 22.70 | 33.25 |
+| KDFC (no augmentation, Table 5 run) | 2.71 | 10.13 | 6.57 | 15.91 | 30.35 | 35.60 | 34.27 | 38.38 |
+| KDFC + codec/RIR augmentation | 2.37 | 11.51 | 4.24 | 15.43 | 22.25 | 33.05 | 22.70 | 33.25 |
 
-- Augmentation mainly helps **known** generators under reverberation: RIR-K 30.35 → 22.25 and Both-K 34.27 → 22.70.
-- **Unseen** generators under RIR and Both remain at about 33%, so standard augmentation does not close the gap that the processed conditions expose.
+- Augmentation lowers the known-generator EER under reverberation most: RIR-K 30.35 → 22.25 and Both-K 34.27 → 22.70.
+- Unseen generators under RIR and Both stay at 33.05 and 33.25%.
 
 ## 6. Class ratio
 
-| Model | Cond. | Pooled (1:13) | Pooled, spoof subsampled 1:1 (mean ± sd) | Pooled, attack-balanced | Attack-macro (15) |
+| Model | Cond. | Pooled (1:13) | Pooled, spoofs subsampled to 1:1 (mean ± SD) | Pooled, attack-balanced | Attack-macro (15) |
 |---|---:|---:|---:|---:|---:|
 | RawNet2 | Clean | 1.55 | 1.55 ± 0.07 | 1.87 | 1.21 |
 | RawNet2 | Codec | 17.16 | 17.15 ± 0.12 | 17.76 | 17.44 |
@@ -534,16 +821,11 @@ same setup without augmentation (paper Table 5 run). One seed; [`results/kdfc_au
 | SSL-AASIST | RIR | 29.06 | 29.08 ± 0.21 | 29.62 | 28.75 |
 | SSL-AASIST | Both | 33.33 | 33.33 ± 0.27 | 33.86 | 33.01 |
 
-**Observations.** EER is invariant to the class ratio. Subsampling spoofs to 1:1 changes pooled EER by ≤ 0.3 points.
-Differences between pooled and attack-macro EER come from **attack composition** (some generators are harder than
-others), not from imbalance. This is why the paper reports attack-macro K/U.
+**Observations.** Subsampling spoofs to 1:1 (200 random draws) changes the mean pooled EER by at most 0.03 points (SD across draws ≤ 0.27). Pooled and attack-macro EER differ mainly because generators differ in difficulty and in score distribution, which pooling weights by trial count.
 
 ## 7. Statistical uncertainty
 
-**Speaker-cluster bootstrap** (B = 2,000). We resample the 28 evaluation speakers with replacement. Every bona fide trial
-of a drawn speaker and every spoof that targets that speaker enter the replicate, so intervals account for the
-dependence among utterances from the same speaker. Paired differences use the same resampled speakers for both systems.
-
+**Speaker-cluster bootstrap** (B = 2,000). The 28 evaluation speakers are resampled with replacement; every bona fide trial of a drawn speaker and every spoof that targets that speaker enter the replicate. The intervals describe evaluation uncertainty for fixed trained models; they do not include training-seed variance. Paired differences use the same resampled speakers for both models. * = 95% CI excludes zero. p<sub>boot</sub> = 0 means that no replicate crossed zero in the 2,000 draws.
 
 | Model | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -558,38 +840,50 @@ dependence among utterances from the same speaker. Paired differences use the sa
 | M+M aug | 14.82 [13.3, 16.0] | 20.77 [18.8, 22.6] | 19.72 [18.5, 20.9] | 26.80 [25.0, 28.5] | 35.55 [34.6, 36.5] | 39.44 [38.1, 40.7] | 37.38 [36.5, 38.2] | 41.38 [40.1, 42.6] |
 | M+K aug | 10.95 [9.8, 12.0] | 17.71 [16.0, 19.1] | 15.82 [14.7, 17.0] | 23.99 [22.4, 25.5] | 34.62 [33.7, 35.5] | 39.71 [38.5, 40.8] | 35.90 [35.0, 36.8] | 40.77 [39.6, 42.0] |
 
-#### Paired differences (same resampled speakers; * = 95% CI excludes 0)
+#### Equal-budget adaptation: M+K − M+M (paper Table 6)
+
+Negative values favour M+K. Each difference compares M+K with M+M trained with the same augmentation setting.
+
+| Condition | ΔK | ΔU | ΔK (aug.) | ΔU (aug.) |
+|---|---:|---:|---:|---:|
+| Clean | −5.18 [−6.05, −4.36]* | −4.15 [−5.29, −3.15]* | −3.87 [−4.48, −3.30]* | −3.06 [−4.00, −2.28]* |
+| Codec | −4.53 [−5.02, −3.89]* | −3.48 [−4.29, −2.61]* | −3.90 [−4.34, −3.41]* | −2.81 [−3.55, −2.03]* |
+| RIR | −1.19 [−1.79, −0.56]* | +0.12 [−0.46, +0.79] | −0.93 [−1.43, −0.38]* | +0.27 [−0.36, +0.87] |
+| Both | −0.86 [−1.38, −0.37]* | −0.08 [−0.56, +0.49] | −1.47 [−1.83, −1.07]* | −0.62 [−1.20, −0.06]* |
+
+<details>
+<summary>Other paired differences</summary>
 
 | Difference (points) | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| M+K − M+M | -5.18 [-6.1, -4.4]* | -4.15 [-5.3, -3.1]* | -4.53 [-5.0, -3.9]* | -3.48 [-4.3, -2.6]* | -1.19 [-1.8, -0.6]* | +0.12 [-0.5, +0.8] | -0.86 [-1.4, -0.4]* | -0.08 [-0.6, +0.5] |
-| M+K aug − M+M aug | -3.87 [-4.5, -3.3]* | -3.06 [-4.0, -2.3]* | -3.90 [-4.3, -3.4]* | -2.81 [-3.5, -2.0]* | -0.93 [-1.4, -0.4]* | +0.27 [-0.4, +0.9] | -1.47 [-1.8, -1.1]* | -0.62 [-1.2, -0.1]* |
-| M+K aug − M+K | +1.23 [+0.5, +2.0]* | +1.75 [+0.7, +2.8]* | -1.18 [-2.0, -0.4]* | +0.07 [-0.9, +1.1] | -3.48 [-4.4, -2.5]* | -0.95 [-1.8, -0.0]* | -5.21 [-6.1, -4.3]* | -1.82 [-2.6, -1.0]* |
-| M+M aug − M+M | -0.09 [-1.0, +0.8] | +0.67 [-0.4, +1.7] | -1.81 [-2.5, -1.1]* | -0.59 [-1.4, +0.2] | -3.75 [-4.9, -2.6]* | -1.10 [-2.2, +0.0] | -4.59 [-5.5, -3.8]* | -1.29 [-2.1, -0.4]* |
-| SSL-AASIST − AASIST | +1.95 [+1.2, +2.7]* | +6.17 [+4.7, +7.6]* | -4.40 [-5.7, -3.1]* | -4.26 [-5.7, -2.9]* | -11.45 [-13.3, -9.6]* | -8.02 [-9.7, -6.3]* | -8.18 [-10.4, -5.8]* | -6.17 [-8.3, -3.8]* |
-| SSL-AASIST − RawGAT-ST | +1.94 [+1.2, +2.7]* | +5.30 [+4.0, +6.5]* | -1.05 [-2.3, +0.2] | -1.15 [-2.6, +0.2] | -7.33 [-9.7, -4.8]* | -3.97 [-5.9, -2.0]* | -3.79 [-6.2, -1.3]* | -1.58 [-3.6, +0.5] |
-| SSL-AASIST − RawNet2 | +1.73 [+1.0, +2.5]* | +6.45 [+5.0, +7.9]* | -7.58 [-8.6, -6.5]* | -4.37 [-5.9, -2.9]* | -3.64 [-5.9, -1.2]* | +0.12 [-1.8, +2.1] | -5.64 [-8.1, -3.2]* | -3.31 [-5.5, -1.1]* |
+| M+K aug − M+K | +1.23 [+0.54, +1.96]* | +1.75 [+0.68, +2.83]* | −1.18 [−2.01, −0.40]* | +0.07 [−0.90, +1.05] | −3.48 [−4.42, −2.49]* | −0.95 [−1.83, −0.01]* | −5.21 [−6.11, −4.35]* | −1.82 [−2.61, −1.01]* |
+| M+M aug − M+M | −0.09 [−1.00, +0.79] | +0.67 [−0.35, +1.74] | −1.81 [−2.50, −1.13]* | −0.59 [−1.36, +0.25] | −3.75 [−4.90, −2.63]* | −1.10 [−2.16, +0.02] | −4.59 [−5.45, −3.84]* | −1.29 [−2.10, −0.43]* |
+| SSL-AASIST − AASIST | +1.95 [+1.21, +2.70]* | +6.17 [+4.70, +7.59]* | −4.40 [−5.70, −3.07]* | −4.26 [−5.71, −2.89]* | −11.45 [−13.30, −9.58]* | −8.02 [−9.67, −6.28]* | −8.18 [−10.40, −5.83]* | −6.17 [−8.35, −3.80]* |
+| SSL-AASIST − RawGAT-ST | +1.94 [+1.21, +2.71]* | +5.30 [+3.96, +6.51]* | −1.05 [−2.33, +0.20] | −1.15 [−2.61, +0.21] | −7.33 [−9.67, −4.81]* | −3.97 [−5.87, −1.99]* | −3.79 [−6.16, −1.28]* | −1.58 [−3.64, +0.51] |
+| SSL-AASIST − RawNet2 | +1.73 [+0.99, +2.51]* | +6.45 [+4.96, +7.93]* | −7.58 [−8.60, −6.48]* | −4.37 [−5.88, −2.91]* | −3.64 [−5.91, −1.18]* | +0.12 [−1.77, +2.09] | −5.64 [−8.06, −3.23]* | −3.31 [−5.51, −1.10]* |
 
-<p align="center"><img src="../assets/adaptation_bootstrap_ci.png" width="80%"></p>
+</details>
+
+<p align="center"><img src="../assets/adaptation_bootstrap_ci.png" width="80%" alt="M+K minus M+M EER differences with 95% CIs for each condition, with and without augmentation"></p>
+
+#### Equal-budget adaptation over three training seeds (mean ± SD, attack-macro EER %)
+
+| Model | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| M+M | 14.86 ± 0.06 | 20.06 ± 0.05 | 21.45 ± 0.11 | 27.33 ± 0.06 | 39.17 ± 0.21 | 40.46 ± 0.10 | 41.85 ± 0.18 | 42.61 ± 0.08 |
+| M+K | 9.77 ± 0.04 | 15.99 ± 0.04 | 17.11 ± 0.09 | 23.96 ± 0.04 | 38.14 ± 0.08 | 40.71 ± 0.09 | 41.17 ± 0.13 | 42.60 ± 0.10 |
+| M+M aug | 14.96 ± 0.12 | 20.90 ± 0.15 | 19.96 ± 0.21 | 27.03 ± 0.21 | 35.66 ± 0.13 | 39.55 ± 0.09 | 37.54 ± 0.16 | 41.46 ± 0.07 |
+| M+K aug | 11.02 ± 0.06 | 17.64 ± 0.11 | 15.94 ± 0.10 | 24.01 ± 0.03 | 34.67 ± 0.07 | 39.72 ± 0.08 | 36.01 ± 0.10 | 40.85 ± 0.07 |
 
 **Observations.**
-- The KDFC adaptation benefit (M+K − M+M) is significant (95% CI excludes zero) in all eight Clean/Codec × K/U comparisons, with and without augmentation: −5.18 [−6.1, −4.4] on Clean-K and −4.15 [−5.3, −3.1] on Clean-U.
-- **RIR-U and Both-U** differences are small, and their intervals include zero without augmentation. The paper does not claim an adaptation benefit there.
-- The SSL-AASIST models in paper Tables 4 and 5 come from separate training runs (Clean-K 2.00 [1.3, 2.8] and 2.71 [1.9, 3.4]).
-- **Training seeds.** We repeated the equal-budget adaptation (paper Table 6) with two more seeds (1235 and 1236, in addition to the paper's 1234). The seed SD is at most 0.21 points for every model and condition, and M+K is better than M+M in every seed on Clean and Codec (K and U), with and without augmentation. Per-seed values and paired differences: [`results/seed_sweep.md`](../results/seed_sweep.md).
-
-#### Table 6 over three training seeds (mean ± SD, attack-macro EER %)
-
-| Model | seeds | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| M+M | 3 | 14.86 ± 0.06 | 20.06 ± 0.05 | 21.45 ± 0.11 | 27.33 ± 0.06 | 39.17 ± 0.21 | 40.46 ± 0.10 | 41.85 ± 0.18 | 42.61 ± 0.08 |
-| M+K | 3 | 9.77 ± 0.04 | 15.99 ± 0.04 | 17.11 ± 0.09 | 23.96 ± 0.04 | 38.14 ± 0.08 | 40.71 ± 0.09 | 41.17 ± 0.13 | 42.60 ± 0.10 |
-| M+M aug | 3 | 14.96 ± 0.12 | 20.90 ± 0.15 | 19.96 ± 0.21 | 27.03 ± 0.21 | 35.66 ± 0.13 | 39.55 ± 0.09 | 37.54 ± 0.16 | 41.46 ± 0.07 |
-| M+K aug | 3 | 11.02 ± 0.06 | 17.64 ± 0.11 | 15.94 ± 0.10 | 24.01 ± 0.03 | 34.67 ± 0.07 | 39.72 ± 0.08 | 36.01 ± 0.10 | 40.85 ± 0.07 |
+- M+K − M+M excludes zero in all eight Clean/Codec × K/U comparisons, with and without augmentation (Clean-K without augmentation: −5.18 [−6.05, −4.36]).
+- For unseen generators, both RIR intervals include zero. Under Both, only the augmented comparison excludes zero (−0.62 points, 95% CI [−1.20, −0.06]). The paper does not claim an adaptation benefit for RIR-U or Both-U.
+- The SSL-AASIST rows of paper Tables 4 and 5 come from separate training runs (Clean-K 2.00 and 2.71).
+- **Training seeds.** The equal-budget adaptation was repeated with seeds 1235 and 1236 (the paper uses 1234), starting from the same M0. The seed SD is at most 0.21 points, and M+K is better than M+M in every seed on Clean and Codec (K and U), with and without augmentation. Per-seed values: [`results/seed_sweep.md`](../results/seed_sweep.md).
 
 ## 8. Silence
 
-Detectors retrained **and** evaluated on silence-trimmed audio, compared with the original models (paper Table 4). Both versions are scored on the 101,876 trials common to the trimmed sets, so the *original* rows can differ from Table 4 by 0.01.
+Detectors retrained **and** evaluated on silence-trimmed audio (−45 dBFS, 10-ms blocks), compared with the original Table 4 models. Both versions are scored on the 101,876 trials common to the trimmed and untrimmed score files, so the *original* rows can differ from Table 4 by 0.01.
 
 | Model | Train/eval audio | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -602,23 +896,26 @@ Detectors retrained **and** evaluated on silence-trimmed audio, compared with th
 | SSL-AASIST | original | 2.00 | 8.29 | 7.26 | 14.80 | 25.34 | 31.03 | 30.33 | 34.80 |
 | SSL-AASIST | silence-trimmed | 5.29 | 11.67 | 9.65 | 17.16 | 29.98 | 33.54 | 33.20 | 36.51 |
 
-Leading-silence-only detector, using the feature of Müller et al. (librosa trim, `top_db=40`) as in the paper:
+Leading-silence-only detector, using the leading-silence feature of Müller et al. (librosa trim, `top_db=40`):
 
 | Training/eval data | Classifier | Pooled EER |
-|---|---|---:|
-| KDFC | FCNN (paper) | 26.92 |
-| ASVspoof 2019 LA | FCNN (paper) | 16.23 |
+|---|---:|---:|
+| KDFC | FCNN (paper; mean of 4 runs) | 26.92 |
+| KDFC | GBDT | 26.84 |
+| KDFC | kNN (k = 50) | 45.68 |
+| ASVspoof 2019 LA | FCNN (paper; mean of 4 runs) | 16.23 |
+| ASVspoof 2019 LA | GBDT | 16.23 |
+| ASVspoof 2019 LA | kNN (k = 50) | 54.16 |
 
 **Observations.**
-- After trimming, Clean-K EER stays at 0.3–1.7% for the raw-waveform models and 5.3% for SSL-AASIST (from 2.0%), so the detectors do **not** rely on silence alone.
-- Clean-U EER rises (AASIST 2.11 → 4.47%; RawNet2 1.84 → 9.83%; SSL-AASIST 8.29 → 11.67%). Silence is therefore one of the cues the detectors use, mainly for unseen generators.
-- Under processing the effect is model-dependent: RawNet2 changes little (Both-K 35.97 → 33.80), whereas RawGAT-ST degrades mainly on Codec (Codec-U 15.95 → 26.39) and SSL-AASIST by 1.7–4.6 points in every condition.
-- [`data_prep/build_silence_trim.py`](../data_prep/build_silence_trim.py) builds the silence-trimmed variant, so future work can report results on both versions.
+- After trimming, Clean-K EER is 0.3–1.7% for the raw-waveform detectors and 5.29% for SSL-AASIST (from 2.00%).
+- Clean-U rises by 0.8–8.0 points (e.g., SSL-AASIST 8.29 → 11.67%). Silence is a partial cue, mainly for unseen generators; substantial discriminative information remains after trimming.
+- Under processing the effect depends on the detector: RawNet2 changes little (Both-K 35.97 → 33.80), RawGAT-ST degrades mainly under Codec (Codec-U 15.95 → 26.39), and SSL-AASIST rises in every condition.
+- [`data_prep/build_silence_trim.py`](../data_prep/build_silence_trim.py) builds the silence-trimmed variant of the dataset.
 
-## 9. Duration, loudness, bandwidth and perceptual quality
+## 9. Signal statistics and perceptual quality
 
-Signal statistics of the clean evaluation set (median [IQR]). Bandwidth is the highest frequency within 50 dB of the
-spectral peak (Welch PSD). Leading silence is the duration before the first 10-ms block above −45 dBFS.
+Signal statistics of the Clean evaluation set (median [IQR]). Bandwidth is the highest frequency within 50 dB of the spectral peak (Welch PSD). Leading silence is the duration before the first 10-ms block above −45 dBFS. These are descriptive statistics.
 
 | Class | Duration (s) | LUFS | RMS (dBFS) | Peak (dBFS) | Bandwidth (kHz) | Lead. sil. (s) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -639,15 +936,13 @@ spectral peak (Welch PSD). Leading silence is the duration before the first 10-m
 | ElevenLabs | 2.79 [2.41, 3.11] | -23.70 [-25.55, -21.84] | -23.32 [-25.20, -21.38] | -7.33 [-9.24, -5.51] | 7.89 [7.64, 7.98] | 0.12 [0.05, 0.16] |
 | Typecast | 3.15 [2.75, 3.65] | -22.88 [-24.44, -21.09] | -23.10 [-24.66, -21.29] | -6.78 [-8.44, -5.14] | 8.00 [7.98, 8.00] | 0.18 [0.11, 0.22] |
 
-Per-class distributions for the train and evaluation sets: [`results/signal_stats_by_class.csv`](../results/signal_stats_by_class.csv).
+Per-class distributions for the training and evaluation sets: [`results/signal_stats_by_class.csv`](../results/signal_stats_by_class.csv).
 
-**[UTMOSv2](https://github.com/sarulab-speech/UTMOSv2)** (Baba et al., IEEE SLT 2024, [arXiv:2409.09305](https://arxiv.org/abs/2409.09305)), an automatic MOS predictor (300 utterances per class, clean evaluation set). UTMOSv2 is trained on English/Japanese ratings, so values
-on Korean speech are a relative proxy only.
+**[UTMOSv2](https://github.com/sarulab-speech/UTMOSv2)** (Baba et al., IEEE SLT 2024, [arXiv:2409.09305](https://arxiv.org/abs/2409.09305)), an automatic MOS predictor, on 300 utterances per class from the Clean evaluation set. UTMOSv2 is trained on English/Japanese ratings, so values on Korean speech are a relative measure only.
 
-
-| Class | Group | n | Mean UTMOS | Median [IQR] |
+| Class | Group | n | Mean MOS | Median [IQR] |
 |---|---:|---:|---:|---:|
-| Bona fide | - | 300 | 2.99 | 3.04 [2.77, 3.23] |
+| Bona fide | – | 300 | 2.99 | 3.04 [2.77, 3.23] |
 | GPT-SoVITS | K | 300 | 2.59 | 2.57 [2.34, 2.88] |
 | XTTS | K | 300 | 2.51 | 2.50 [2.27, 2.78] |
 | Zonos | K | 300 | 2.82 | 2.85 [2.57, 3.08] |
@@ -662,48 +957,43 @@ on Korean speech are a relative proxy only.
 | Tacotron2 | U | 300 | 2.45 | 2.45 [2.12, 2.75] |
 | SuperTonic | U | 300 | 3.12 | 3.13 [2.93, 3.33] |
 | ElevenLabs | U | 300 | 2.79 | 2.83 [2.60, 3.02] |
-| Typecast | U | 300 | 2.93 | 2.94 [2.72, 3.15] |
+| Typecast | U | 300 | 2.93 | 2.94 [2.73, 3.15] |
 
 **Observations.**
-- **Speech quality.** Most generators are close to bona fide speech in predicted quality: 12 of 15 fall within 2.68–3.12 vs. 2.99 for bona fide. Generator MOS shows **no clear correlation** with generator EER (Spearman ρ = 0.14, p = .63 on Clean), so easier generators are not simply lower-quality ones.
-- **Signal statistics.**
-  - Duration, level and bandwidth vary by generator, as expected from their native output formats; for example, XTTS outputs are longer and peak-normalized.
-  - Neither class was level-normalized or trimmed, so that each generator's native output is preserved.
-  - Bandwidth is close to the 8 kHz Nyquist limit for all classes.
+- Mean predicted MOS ranged from 2.68 to 3.12 for 12 of 15 generators (bona fide: 2.99); the others are GPT-SoVITS (2.59), XTTS (2.51), Tacotron2 (2.45).
+- Across the 15 generators, mean MOS shows no clear association with Clean EER averaged over the four Table 4 detectors (Spearman ρ = 0.14, p = 0.63); for the individual detectors ρ ranges from 0.21 to 0.50 ([`results/utmos_correlation.json`](../results/utmos_correlation.json)).
+- Duration, level and bandwidth vary by generator, as expected from their native output formats; for example, XTTS outputs are longer and peak-normalized. Neither class was level-normalized or trimmed, so each generator's native output is preserved. Bandwidth is close to the 8 kHz Nyquist limit for all classes.
 
-**Loudness-normalized evaluation.** All evaluation audio (both classes) was normalized to −26 LUFS (ITU-R BS.1770; 7 files peak-limited) and scored with the unchanged Table 4 models:
+**Loudness-normalized evaluation.** All evaluation audio (both classes) was normalized to a target of −26 LUFS (ITU-R BS.1770; 7 files were peak-limited to −1 dBFS and did not reach the target) and scored with the unchanged Table 4 checkpoints:
 
-| Model | Clean K/U (original) | Clean K/U (all eval audio at −26 LUFS) |
+| Model | Clean K / U (original) | Clean K / U (−26 LUFS) |
 |---|---:|---:|
 | RawNet2 | 0.27 / 1.84 | 0.83 / 3.55 |
 | RawGAT-ST | 0.06 / 2.99 | 0.53 / 2.96 |
 | AASIST | 0.06 / 2.11 | 0.23 / 1.35 |
 | SSL-AASIST | 2.00 / 8.29 | 4.08 / 8.49 |
 
-Removing level differences at test time changes Clean EER by at most 2.1 points, and every detector stays at or below 4.1% K / 8.5% U. Level differences between classes or generators are therefore not a major cue for these detectors.
+Normalizing the level at test time changes Clean EER by at most 2.1 points; the largest change is SSL-AASIST Clean-K (2.00 → 4.08%).
 
-## 10. Independent Korean corpus (SpeechFake-KO)
+## 10. Cross-dataset evaluation on SpeechFake-KO
 
-Cross-dataset evaluation (no SpeechFake data in training) on the Korean subset of [SpeechFake](https://github.com/YMLLG/SpeechFake) (Huang et al., ACL 2025): Common Voice (CV) bona fide speech plus 5 generators
-(CosyVoice, EdgeTTS, MeloTTS, OpenVoice, SeedVC; 15,000 trials). To find which side the errors come from, we swap one class
-at a time between the two corpora.
+Cross-dataset evaluation (no SpeechFake data in training) on the Korean subset of [SpeechFake](https://github.com/YMLLG/SpeechFake) (Huang et al., ACL 2025), called SpeechFake-KO here: Common Voice (CV) bona fide speech and 5 generators (CosyVoice, EdgeTTS, MeloTTS, OpenVoice, SeedVC; 15,000 trials). SeedVC is a known KDFC generator, and CosyVoice and OpenVoice are unseen KDFC generators, so SpeechFake-KO is an independent corpus but not entirely new in generator family. To see which class drives the errors, one class at a time is replaced by the corresponding KDFC Clean evaluation class. All detectors use the same frozen SSL-AASIST.
 
-<p align="center"><img src="../assets/speechfake_decomposition.png" width="90%"></p>
+<p align="center"><img src="../assets/speechfake_decomposition.png" width="90%" alt="Pooled EER on SpeechFake-KO and on the two class-substituted combinations for each detector"></p>
 
-
-| Train | KDFC Clean (pooled) | SpeechFake-KO (CV bona fide vs. SF spoof) | KDFC bona fide vs. SF spoof | CV bona fide vs. KDFC spoof | CV bona fide rejected at KDFC EER threshold (%) |
-|---|---:|---:|---:|---:|---:|
-| KDFC only | 7.99 | 25.57 | 1.69 | 40.47 | 89.1 |
-| 19LA only | 31.26 | 70.09 | 31.49 | 68.87 | 89.3 |
-| ASV5 only | 30.81 | 31.24 | 20.02 | 41.53 | 61.7 |
-| MLAAD (M0) | 20.36 | 54.77 | 12.56 | 67.56 | 94.9 |
-| M+M | 19.41 | 45.20 | 12.64 | 58.40 | 89.6 |
-| M+K | 14.69 | 52.69 | 9.78 | 62.42 | 93.8 |
-| M+M aug | 20.10 | 42.99 | 12.46 | 55.68 | 86.8 |
-| M+K aug | 16.34 | 41.43 | 11.03 | 51.84 | 85.5 |
+| Train | SpeechFake-KO EER (CV bona fide vs. SF spoof) | EER, KDFC bona fide vs. SF spoof | EER, CV bona fide vs. KDFC spoof | CV bona fide rejected at the KDFC Clean EER threshold (FRR, %) |
+|---|---:|---:|---:|---:|
+| KDFC only | 25.57 | 1.69 | 40.47 | 89.1 |
+| ASVspoof 2019 LA only | 70.09 | 31.49 | 68.87 | 89.3 |
+| ASVspoof 5 only | 31.24 | 20.02 | 41.53 | 61.7 |
+| MLAAD subset (M0) | 54.77 | 12.56 | 67.56 | 94.9 |
+| M+M | 45.20 | 12.64 | 58.40 | 89.6 |
+| M+K | 52.69 | 9.78 | 62.42 | 93.8 |
+| M+M aug | 42.99 | 12.46 | 55.68 | 86.8 |
+| M+K aug | 41.43 | 11.03 | 51.84 | 85.5 |
 
 **Observations.**
-- **Single-source training.** All detectors use the same frozen SSL-AASIST and differ only in training data. The **KDFC-only detector has the lowest SpeechFake-KO EER: 25.6%**, vs. ASVspoof 5 31.2%, multilingual MLAAD 54.8% and ASVspoof 2019 LA 70.1%. In this evaluation, KDFC training transfers to the independent Korean corpus better than the English or multilingual sources. This is a single external corpus and does not establish general cross-corpus superiority (paper Sec. 4).
-- **Spoof side.** For the KDFC- and MLAAD-based models, SpeechFake spoofs remain detectable against KDFC bona fide speech (1.7–12.6%). Every model that saw KDFC is better on this side than the corresponding model that did not.
-- **Bona fide side.** CV bona fide speech (crowd-sourced, compressed recordings) is the main source of the remaining errors. At each model's KDFC threshold, 62–95% of CV bona fide speech is rejected, including models that never saw KDFC (MLAAD M0: 94.9%). This bona fide domain shift is common to all training sources.
-- **Equal-budget adaptation.** Without augmentation, M+K is worse than M+M on SpeechFake-KO (52.7 vs. 45.2%) because it rejects more CV bona fide speech, although it detects SpeechFake spoofs better (9.8 vs. 12.6%). With matched channel augmentation, M+K is better (41.4 vs. 43.0%). The paper states the single bona fide corpus as a limitation (Sec. 4).
+- **Single-source training.** The KDFC-only detector has the lowest SpeechFake-KO EER among the single-source detectors (25.6%; ASVspoof 5 31.2%, MLAAD subset 54.8%, ASVspoof 2019 LA 70.1%). This is one external corpus and does not establish general cross-corpus superiority (paper Sec. 4).
+- **Spoof class.** Against KDFC bona fide speech, SpeechFake-KO spoofs give 1.7–12.6% EER for the KDFC- and MLAAD-based detectors.
+- **Bona fide class.** Replacing CV bona fide speech with KDFC bona fide speech reduces the KDFC-only detector's EER from 25.6% to 1.7%. At each detector's KDFC Clean EER threshold, 62–95% of CV bona fide speech is rejected, including by M0, which never saw KDFC (94.9%). CV bona fide speech is therefore the main source of the remaining errors for all training sources. The EER columns and the FRR column are different metrics and do not add up.
+- **Equal-budget adaptation.** Without augmentation, M+K had a higher SpeechFake-KO EER than M+M (52.7% vs. 45.2%) and rejected more CV bona fide speech at the respective KDFC thresholds (93.8% vs. 89.6%), while its EER against KDFC bona fide speech was lower (9.8% vs. 12.6%). With matched channel augmentation, M+K had the lower SpeechFake-KO EER (41.4% vs. 43.0%). The paper states the single bona fide corpus as a limitation (Sec. 4).

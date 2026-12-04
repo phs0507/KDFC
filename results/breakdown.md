@@ -239,22 +239,22 @@ Common cohort: 101,897 trials (7,284 bona fide).
 
 | Model | Cond. | FRR (bona fide) | FAR K (macro) | FAR U (macro) |
 |---|---:|---:|---:|---:|
-| RawNet2 | Clean | 0.03 | 1.24 | 14.90 |
-| RawNet2 | Codec | 22.58 | 2.77 | 14.53 |
-| RawNet2 | RIR | 33.95 | 4.95 | 17.73 |
-| RawNet2 | Both | 47.23 | 7.19 | 16.12 |
-| RawGAT-ST | Clean | 0.16 | 0.03 | 13.17 |
-| RawGAT-ST | Codec | 33.88 | 0.96 | 9.68 |
-| RawGAT-ST | RIR | 40.51 | 3.96 | 13.09 |
-| RawGAT-ST | Both | 57.67 | 3.64 | 9.02 |
-| AASIST | Clean | 0.00 | 0.55 | 21.38 |
-| AASIST | Codec | 36.08 | 1.09 | 8.67 |
-| AASIST | RIR | 43.36 | 3.95 | 14.72 |
-| AASIST | Both | 60.58 | 3.84 | 9.58 |
-| SSL-AASIST | Clean | 1.98 | 2.60 | 22.61 |
-| SSL-AASIST | Codec | 14.54 | 3.21 | 17.35 |
-| SSL-AASIST | RIR | 30.75 | 20.78 | 33.73 |
-| SSL-AASIST | Both | 40.17 | 22.48 | 31.16 |
+| RawNet2 | Clean | 0.69 | 0.19 | 5.95 |
+| RawNet2 | Codec | 30.37 | 0.66 | 6.01 |
+| RawNet2 | RIR | 36.93 | 1.36 | 10.15 |
+| RawNet2 | Both | 53.84 | 2.38 | 8.88 |
+| RawGAT-ST | Clean | 0.19 | 0.02 | 12.89 |
+| RawGAT-ST | Codec | 34.87 | 0.87 | 9.32 |
+| RawGAT-ST | RIR | 40.76 | 3.65 | 12.65 |
+| RawGAT-ST | Both | 58.39 | 3.36 | 8.65 |
+| AASIST | Clean | 0.11 | 0.07 | 12.18 |
+| AASIST | Codec | 39.20 | 0.72 | 6.88 |
+| AASIST | RIR | 43.96 | 2.73 | 12.80 |
+| AASIST | Both | 62.10 | 2.77 | 8.02 |
+| SSL-AASIST | Clean | 2.65 | 1.82 | 19.69 |
+| SSL-AASIST | Codec | 17.20 | 2.47 | 14.87 |
+| SSL-AASIST | RIR | 34.02 | 17.56 | 29.94 |
+| SSL-AASIST | Both | 43.89 | 19.63 | 27.41 |
 
 ## 5. Class ratio vs pooled EER
 

@@ -14,7 +14,7 @@ import run_table5_frozen_ssl as core
 
 HERE = Path(__file__).resolve().parent
 SOURCE = "MLAAD"
-DEFAULT_OUT = HERE / "exp_result/Table5_MLAAD_frozen"
+DEFAULT_OUT = HERE / "exp_result/mlaad_frozen_ssl"
 
 
 def combined_digest(*paths):
