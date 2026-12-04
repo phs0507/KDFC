@@ -94,7 +94,7 @@ def fig_fixed_threshold():
             ax.spines[s].set_visible(False)
     axes[0].set_ylabel("Error rate (%)")
     axes[0].legend(frameon=False, loc="upper left", fontsize=8)
-    fig.suptitle("Errors at the development-set EER threshold: processing mainly causes bona fide rejection",
+    fig.suptitle("Errors at the development-set EER threshold: processing mainly raises the bona fide rejection rate",
                  x=0.02, y=1.06, ha="left", fontweight="bold")
     fig.savefig(OUT / "fixed_threshold_errors.png")
 

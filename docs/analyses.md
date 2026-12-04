@@ -494,7 +494,7 @@ FRR and FAR at each model's **development-set EER threshold**, i.e. the operatin
 <p align="center"><img src="../assets/fixed_threshold_errors.png" width="100%"></p>
 
 **What it shows.**
-- For the raw-waveform detectors, processing mainly causes **bona fide rejection**, not spoof acceptance (AASIST under Both: FRR 60.6% vs. known-attack FAR 3.8%). The detectors treat codec/RIR artifacts themselves as evidence of spoofing.
+- For the raw-waveform detectors, processing raises the **bona fide rejection rate** far more than the false acceptance rate (AASIST under Both: FRR 60.6% vs. known-attack FAR 3.8%). This suggests that the detectors treat codec/RIR artifacts themselves as evidence of spoofing. Because spoofed trials outnumber bona fide trials, this is a statement about rates, not error counts.
 - SSL-AASIST shows a different failure mode: under RIR it also **accepts more spoofs** (FAR 20–34%).
 - Utterance-paired conditions make these two failure modes separable.
 
