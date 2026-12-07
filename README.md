@@ -249,7 +249,7 @@ Data preparation also needs `ffmpeg` built with `libopus`, `libvorbis`, `libmp3l
 
 The source corpus is available from [AI-Hub](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=542) on individual application. AI-Hub limits access to Korean nationals residing in Korea, and the data may not be shared with others or taken abroad, which includes uploading it to overseas cloud or AI services.
 
-With the source corpus and the utterance lists, the bona fide set and its codec/RIR versions can be rebuilt with the scripts in [`data_prep/`](data_prep/). Spoofed speech has to be generated again with the [listed generators](#generators); the result will not be identical to the audio used in the paper, so EERs can differ.
+With the source corpus and the utterance lists, the bona fide set and its codec/RIR evaluation versions can be rebuilt with the scripts in [`data_prep/`](data_prep/). The script that produced the codec/RIR part of the development set is not included. Spoofed speech has to be generated again with the [listed generators](#generators); the result will not be identical to the audio used in the paper, so EERs can differ.
 
 ### Expected layout
 
