@@ -108,7 +108,7 @@ RIR_CACHE_DIR = ROOT / 'data' / 'RIR' / 'cache'
 SIM_CACHE_FILE = RIR_CACHE_DIR / 'sim_rir_cache.npz'
 SIM_CACHE_FS = 16000
 
-WORKER_DIR = ROOT / 'scripts' / 'codec_workers'
+WORKER_DIR = ROOT / 'data_prep' / 'codec_workers'
 ENCODEC_WORKER = WORKER_DIR / 'encodec_worker.py'
 DAC_WORKER = WORKER_DIR / 'dac_worker.py'
 

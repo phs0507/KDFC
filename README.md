@@ -78,7 +78,7 @@ Counts are before codec/RIR processing.
 
 </details>
 
-TTS target texts are sampled within each split (texts can be reused across generators but never across splits). Zero-shot generators use their public pretrained checkpoints. Four evaluation-only generators do not imitate corpus speakers: SuperTonic, ElevenLabs and Typecast use built-in voices, and Tacotron2 is fine-tuned on the single-speaker KSS corpus. Their utterances still carry an evaluation-speaker label in the protocol. Generator adaptation is part of corpus construction and separate from detector training.
+TTS target texts are sampled within each split (texts can be reused across generators but never across splits). Zero-shot generators use their public pretrained checkpoints. Four evaluation-only generators do not imitate corpus speakers: SuperTonic, ElevenLabs and Typecast use built-in voices, and Tacotron2 is fine-tuned on the single-speaker KSS corpus. Their utterances still carry an evaluation-speaker label in the protocol. Tacotron2 (an older RNN + attention model) and the commercial ElevenLabs and Typecast services are included only to test detector robustness in the paper's experiments; their generation scripts are not provided. Generator adaptation is part of corpus construction and separate from detector training.
 
 All synthesized speech was filtered by character error rate ([Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) large-v2, CER ≤ 15%). Neither class was silence-trimmed or loudness-normalized.
 
@@ -249,7 +249,7 @@ Data preparation also needs `ffmpeg` built with `libopus`, `libvorbis`, `libmp3l
 
 The source corpus is available from [AI-Hub](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=542) on individual application. AI-Hub limits access to Korean nationals residing in Korea, and the data may not be shared with others or taken abroad, which includes uploading it to overseas cloud or AI services.
 
-With the source corpus and the utterance lists, the bona fide set and its codec/RIR evaluation versions can be rebuilt with the scripts in [`data_prep/`](data_prep/). The script that produced the codec/RIR part of the development set is not included. Spoofed speech has to be generated again with the [listed generators](#generators); the result will not be identical to the audio used in the paper, so EERs can differ.
+With the source corpus and the utterance lists, the bona fide set and its codec/RIR evaluation versions can be rebuilt with the scripts in [`data_prep/`](data_prep/). The development set is rebuilt from its recorded settings with [`data_prep/build_dev.py`](data_prep/build_dev.py), which reads the clean files from `data/KDFC/dev_clean/flac`. Spoofed speech has to be generated again with the [listed generators](#generators); the result will not be identical to the audio used in the paper, so EERs can differ.
 
 ### Expected layout
 
