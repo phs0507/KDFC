@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render README figures from the aggregated JSON results in results/.
+"""Render the figures in docs/analyses.md from the aggregated JSON results in results/.
 
 Static PNGs (light surface). Palette: validated reference categorical slots (blue, orange,
 aqua; max 3 series per chart) and a single-hue blue ramp for magnitudes.

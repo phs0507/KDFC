@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the silence-trimmed KDFC variant (README: Silence).
+"""Build the silence-trimmed KDFC variant (docs/analyses.md, Silence).
 
 A 10-ms block is active when its RMS exceeds --threshold-dbfs (default -45 dBFS); leading and trailing
 silence outside the first/last active region (min. 30 ms) is removed, keeping a 20-ms margin.

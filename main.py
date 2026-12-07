@@ -205,7 +205,7 @@ def main(args: argparse.Namespace) -> None:
         writer.add_scalar("best_dev_eer", best_dev_eer, epoch)
 
     # Final evaluation of the SWA-averaged weights (saved as swa.pth). Reported results use best.pth,
-    # scored separately with --eval (see README), so the SWA scores are written to their own file.
+    # scored separately with --eval (see docs/reproduce.md), so the SWA scores are written to their own file.
     print("Start final evaluation (SWA weights)")
     epoch += 1
     if n_swa_update > 0:

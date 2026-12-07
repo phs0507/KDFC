@@ -18,7 +18,7 @@ META = KDFC_DATA / "INFO/eval_processing_plan.jsonl"
 OUT = REPO / "results"
 CONDS = ("Clean", "Codec", "RIR", "Both")
 
-# Experiment layout (directories under exp_result/, as written by the commands in the README)
+# Experiment layout (directories under exp_result/, as written by the commands in docs/reproduce.md)
 TABLE4 = RES / "table4"                    # <model>/eval_<cond>/ and eval_dev/ (main.py / main_ssl_kdfc.py --eval)
 SILENCE_TRIM = RES / "silence_trim"        # same layout, models retrained on silence-trimmed audio
 TABLE5 = RES / "table5_frozen_ssl"         # KDFC/, 19LA/, ASV5/ (run_table5_frozen_ssl.py)

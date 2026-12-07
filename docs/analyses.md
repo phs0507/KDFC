@@ -5,8 +5,8 @@ is recomputed from score files on the **101,897 common trials** (7,284 bona fide
 in all four processing conditions. EERs are in %. *K* and *U* are attack-macro EERs: the equal-weight mean of
 per-generator EERs over the 6 known and 9 unseen generators, each generator scored against all bona fide trials.
 K/U refer to exposure in KDFC training. Differences are in percentage points ("points"). Recomputed values can differ
-from the paper tables by 0.01 points because the paper tables use the ASVspoof DET scorer; see *Result provenance* in the
-[README](../README.md#reproducing-the-analyses). Scripts are in [`analysis/`](../analysis/) and machine-readable results in
+from the paper tables by 0.01 points because the paper tables use the ASVspoof DET scorer; see
+[result provenance](reproduce.md#result-provenance). Scripts are in [`analysis/`](../analysis/) and machine-readable results in
 [`results/`](../results/).
 
 | Section | Content |
