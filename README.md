@@ -78,7 +78,7 @@ Counts are before codec/RIR processing.
 
 </details>
 
-TTS target texts are sampled within each split (texts can be reused across generators but never across splits), and reference-conditioned generators use speaker references from the same split. Zero-shot generators use their public pretrained checkpoints; target-adapted generators are adapted on split-local speaker data. Four evaluation-only generators do not imitate corpus speakers: SuperTonic, ElevenLabs and Typecast use built-in voices, and Tacotron2 is fine-tuned on the single-speaker KSS corpus. Their utterances still carry an evaluation-speaker label in the protocol. Generator adaptation is part of corpus construction and separate from detector training.
+TTS target texts are sampled within each split (texts can be reused across generators but never across splits). Zero-shot generators use their public pretrained checkpoints. Four evaluation-only generators do not imitate corpus speakers: SuperTonic, ElevenLabs and Typecast use built-in voices, and Tacotron2 is fine-tuned on the single-speaker KSS corpus. Their utterances still carry an evaluation-speaker label in the protocol. Generator adaptation is part of corpus construction and separate from detector training.
 
 All synthesized speech was filtered by character error rate ([Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) large-v2, CER ≤ 15%). Neither class was silence-trimmed or loudness-normalized.
 
@@ -289,7 +289,9 @@ All commands run from the repository root and write to `exp_result/` with the la
 | `RawNet2_best.pth`, `RawGAT-ST_best.pth` | all conditions |
 | `AASIST_best.pth` | Codec, RIR, Both |
 | `AASIST_swa.pth` | Clean |
-| `SSL-AASIST_backend.pth` | all conditions; back-end only, the frozen front-end is loaded from `pretrained/xlsr2_300m.pt` |
+| `SSL-AASIST_backend.pth` | all conditions; back-end only (see below) |
+
+**SSL-AASIST needs the XLS-R front-end separately.** `SSL-AASIST_backend.pth` does not include the front-end, which stayed frozen during training and is identical to the public XLS-R 300M checkpoint. Before running it, install fairseq and download `xlsr2_300m.pt` into `pretrained/` as described in [Installation](#installation). The model then takes the front-end from that file and the back-end from `--model_path`. Do not pass `--strict_load`, which expects a full checkpoint.
 
 ```bash
 python main.py --config config/AASIST.conf --eval --eval_set codec --eval_model_weights weights/AASIST_best.pth \
