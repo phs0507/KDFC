@@ -11,7 +11,7 @@ exp_result/
 venv/
 external/
 
-# utterance-level intermediate files (released with the data)
+# utterance-level intermediate files (not released)
 results/cohort_scores.npz
 results/utmos_eval_sample.csv
 results/quality_features.csv

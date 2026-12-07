@@ -5,7 +5,7 @@ Incheon National University
 
 ![ICASSP 2027](https://img.shields.io/badge/ICASSP-2027%20(under%20review)-blue)
 ![Code license](https://img.shields.io/badge/code-MIT-green)
-![Data](https://img.shields.io/badge/data-release%20pending%20approval-lightgrey)
+![Audio](https://img.shields.io/badge/audio-not%20redistributable-lightgrey)
 
 Official code, protocols and analysis results for **KDFC**, a Korean speech deepfake detection dataset.
 
@@ -16,7 +16,7 @@ Official code, protocols and analysis results for **KDFC**, a Korean speech deep
 - **Disjoint splits:** 70 speakers (35 female, 35 male) from a Korean multi-speaker TTS corpus ([AI-Hub](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=542)) are split into train/dev/eval groups of 30/12/28, with no shared speakers or transcripts. All audio is 16-kHz mono FLAC.
 - **Utterance-paired evaluation:** the evaluation protocol defines **Clean**, **Codec**, **RIR** and **Both** (codec→RIR) versions of each utterance, so conditions are compared on the same source utterances. Both bona fide and spoof utterances are processed.
 
-> **Data availability.** The bona fide speech comes from the AI-Hub *다화자 음성합성 데이터* corpus. Redistribution requires approval from NIA (National Information Society Agency) and the data provider, which we have requested. Until then, this repository releases code, configuration files and aggregated results. Audio, utterance-level protocols and model checkpoints will be published on Hugging Face after approval; see [Data](#data). The public release will exclude the two commercial-API generators, so its evaluation set has 7 unseen generators; all numbers in this repository use the full set (9 unseen).
+> **Data availability.** The bona fide speech comes from the AI-Hub *다화자 음성합성 데이터* corpus. AI-Hub does not allow redistribution of its data in original or processed form, including for non-commercial use or with restricted access, and speech synthesized from it may fall under the same rule. **KDFC audio is therefore not released.** This repository provides code, configuration files and aggregated results; utterance lists (without transcripts or audio) and detector weights are planned. See [Data](#data).
 
 ---
 
@@ -53,7 +53,7 @@ Counts are before codec/RIR processing.
 | Known (train/dev/eval) | [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS), [XTTS](https://github.com/coqui-ai/TTS), [Zonos](https://github.com/Zyphra/Zonos), [Fish-Speech](https://github.com/fishaudio/fish-speech), [RVC](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI), [SeedVC](https://github.com/Plachtaa/seed-vc) |
 | Unseen (eval only) | [OpenVoice](https://github.com/myshell-ai/OpenVoice), [Chatterbox](https://github.com/resemble-ai/chatterbox), [CosyVoice](https://github.com/FunAudioLLM/CosyVoice), [FreeVC](https://github.com/OlaWod/FreeVC), [Diff-HierVC](https://github.com/hayeong0/Diff-HierVC), [Tacotron2](https://github.com/NVIDIA/tacotron2), [SuperTonic](https://github.com/supertone-inc/supertonic), [ElevenLabs](https://elevenlabs.io)\*, [Typecast](https://typecast.ai)\* |
 
-\* Commercial APIs. Their outputs are **not** redistributed; see [Data](#data).
+\* Commercial APIs.
 
 <details>
 <summary>Code versions and checkpoints used for generation</summary>
@@ -164,7 +164,7 @@ Bold marks the better of M+M and M+K within each augmentation setting. M+K − M
 
 ## Detailed analyses
 
-The scripts in [`analysis/`](analysis/) recompute the numbers in this section from model score files and evaluation metadata; the score files will be released with the checkpoints. Full tables with short summaries are in [`docs/analyses.md`](docs/analyses.md).
+The scripts in [`analysis/`](analysis/) recompute the numbers in this section from model score files and evaluation metadata; the score files are not included in this repository. Full tables with short summaries are in [`docs/analyses.md`](docs/analyses.md).
 
 ### Per-generator, codec and RIR breakdown
 
@@ -238,9 +238,18 @@ Data preparation also needs `ffmpeg` built with `libopus`, `libvorbis`, `libmp3l
 
 ## Data
 
-### Download
+### Availability
 
-To be announced on Hugging Face after redistribution approval. Commercial-API outputs (ElevenLabs, Typecast) are excluded from the public release.
+| Item | Status |
+|---|---|
+| Code, configuration files, aggregated results | in this repository |
+| Utterance lists (file names, splits, attack IDs, codec/RIR settings; no transcripts) | planned |
+| Detector weights | planned |
+| Bona fide, spoofed and codec/RIR-processed audio; transcripts | not released |
+
+The source corpus is available from [AI-Hub](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=542) on individual application. AI-Hub limits access to Korean nationals residing in Korea, and the data may not be shared with others or taken abroad, which includes uploading it to overseas cloud or AI services.
+
+With the source corpus and the utterance lists, the bona fide set and its codec/RIR versions can be rebuilt with the scripts in [`data_prep/`](data_prep/). Spoofed speech has to be generated again with the [listed generators](#generators); the result will not be identical to the audio used in the paper, so EERs can differ.
 
 ### Expected layout
 
@@ -428,7 +437,7 @@ python analysis/make_figures.py
 python tests/test_eer.py                # EER/FAR/FRR conventions on synthetic scores
 ```
 
-Every script stops with the list of missing inputs; `post_experiments.py --allow-partial` aggregates only what is present. The scripts also check that the common cohort has 101,897 trials (7,284 bona fide); set `KDFC_EXPECT_COHORT=0` to analyse another subset, such as the public release without the commercial-API generators. Set `KDFC_DATA` (default `data/KDFC`) and `KDFC_EXP_ROOT` (directory that contains `exp_result/`) if your layout differs.
+Every script stops with the list of missing inputs; `post_experiments.py --allow-partial` aggregates only what is present. The scripts also check that the common cohort has 101,897 trials (7,284 bona fide); set `KDFC_EXPECT_COHORT=0` to analyse another subset, such as a rebuilt set with fewer generators. Set `KDFC_DATA` (default `data/KDFC`) and `KDFC_EXP_ROOT` (directory that contains `exp_result/`) if your layout differs.
 
 UTMOSv2 needs its own environment (Python 3.10; the UTMOSv2 code at commit `cc2700d`, installed with `pip install git+https://github.com/sarulab-speech/UTMOSv2.git@cc2700db57bb83ee13dc31ebe1b868c254e15d09`).
 
@@ -491,4 +500,4 @@ Code and tools used, with the versions in this work:
 
 ## License
 
-The code is released under the MIT license. Files derived from AASIST and SSL_Anti-spoofing keep their original notices ([`NOTICE`](NOTICE), [`LICENSE.AASIST`](LICENSE.AASIST), [`LICENSE.SSL_Anti-spoofing`](LICENSE.SSL_Anti-spoofing)). One exception to the MIT license: the EER and t-DCF functions in [`evaluation.py`](evaluation.py) (`compute_det_curve`, `compute_eer`, `compute_tDCF` and `obtain_asv_error_rates`) come from the [ASVspoof 2019 t-DCF package](https://www.asvspoof.org/resources/tDCF_python_v2.zip) and are under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license. The dataset license will be announced with the data release. Generated speech is subject to the terms of the respective generator licenses, which will be listed with the data release.
+The code is released under the MIT license. Files derived from AASIST and SSL_Anti-spoofing keep their original notices ([`NOTICE`](NOTICE), [`LICENSE.AASIST`](LICENSE.AASIST), [`LICENSE.SSL_Anti-spoofing`](LICENSE.SSL_Anti-spoofing)). One exception to the MIT license: the EER and t-DCF functions in [`evaluation.py`](evaluation.py) (`compute_det_curve`, `compute_eer`, `compute_tDCF` and `obtain_asv_error_rates`) come from the [ASVspoof 2019 t-DCF package](https://www.asvspoof.org/resources/tDCF_python_v2.zip) and are under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license. The license does not cover the AI-Hub data, which is subject to AI-Hub's terms of use.
