@@ -2,7 +2,7 @@
 """Speaker-cluster bootstrap CIs for KDFC attack-macro EERs and paired model differences.
 
 The 28 evaluation speakers are resampled with replacement; every bona fide and spoof trial of a
-drawn speaker (spoofs are indexed by their target speaker) enters the replicate. This captures
+drawn speaker (by the protocol's speaker label) enters the replicate. This captures
 test-set uncertainty with within-speaker dependence; it does not capture training-seed variance.
 """
 

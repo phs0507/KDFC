@@ -825,7 +825,7 @@ Frozen SSL-AASIST trained on KDFC with codec/RIR augmentation of both classes, c
 
 ## 7. Statistical uncertainty
 
-**Speaker-cluster bootstrap** (B = 2,000). The 28 evaluation speakers are resampled with replacement; every bona fide trial of a drawn speaker and every spoof that targets that speaker enter the replicate. The intervals describe evaluation uncertainty for fixed trained models; they do not include training-seed variance. Paired differences use the same resampled speakers for both models. * = 95% CI excludes zero. p<sub>boot</sub> = 0 means that no replicate crossed zero in the 2,000 draws.
+**Speaker-cluster bootstrap** (B = 2,000). The 28 evaluation speakers are resampled with replacement; every bona fide and spoof trial labeled with a drawn speaker enters the replicate. SuperTonic, ElevenLabs, Typecast and Tacotron2 do not imitate corpus speakers, so for them the label is not the voice. The intervals describe evaluation uncertainty for fixed trained models; they do not include training-seed variance. Paired differences use the same resampled speakers for both models. * = 95% CI excludes zero. p<sub>boot</sub> = 0 means that no replicate crossed zero in the 2,000 draws.
 
 | Model | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

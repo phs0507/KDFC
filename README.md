@@ -71,14 +71,14 @@ Counts are before codec/RIR processing.
 | CosyVoice | unseen | TTS | [FunAudioLLM/CosyVoice](https://github.com/FunAudioLLM/CosyVoice/tree/e15222b17cb0c48c810a0b014405c1a42f3a080c) `e15222b` | `Fun-CosyVoice3-0.5B` |
 | FreeVC | unseen | VC | [OlaWod/FreeVC](https://github.com/OlaWod/FreeVC/tree/60032a7b1b030831ae17a4b6959656d88df6cc9c) `60032a7` | `freevc.pth` (official) |
 | Diff-HierVC | unseen | VC | [hayeong0/Diff-HierVC](https://github.com/hayeong0/Diff-HierVC/tree/3ed2253cbe5bdd13f3934eae7e40ab5102ab2bde) `3ed2253` | `model_diffhier.pth` + BigVGAN vocoder (official) |
-| Tacotron2 | unseen | TTS | [NVIDIA/tacotron2](https://github.com/NVIDIA/tacotron2) | Tacotron2 + WaveGlow, fine-tuned on Korean speech |
+| Tacotron2 | unseen | TTS | [NVIDIA/tacotron2](https://github.com/NVIDIA/tacotron2) | Tacotron2 + WaveGlow, fine-tuned on KSS (single speaker) |
 | SuperTonic | unseen | TTS | [supertone-inc/supertonic](https://github.com/supertone-inc/supertonic/tree/6fc89ea89eb29defb0ff2230b77c5a519acfe2a9) `6fc89ea` | Supertonic v2 (ONNX) |
 | ElevenLabs\* | unseen | TTS (API) | [elevenlabs-python v2.34.0](https://github.com/elevenlabs/elevenlabs-python/tree/v2.34.0) | `eleven_multilingual_v2` |
 | Typecast\* | unseen | TTS (API) | [typecast-python 0.1.5](https://pypi.org/project/typecast-python/0.1.5/) ([source](https://github.com/neosapience/typecast-sdk/tree/main/typecast-python)) | `ssfm-v21` (5 voices), `ssfm-v30` (5 voices) |
 
 </details>
 
-TTS target texts are sampled within each split (texts can be reused across generators but never across splits), and reference-conditioned generators use speaker references from the same split. Zero-shot generators use their public pretrained checkpoints; target-adapted generators are adapted on split-local speaker data. Generator adaptation is part of corpus construction and separate from detector training.
+TTS target texts are sampled within each split (texts can be reused across generators but never across splits), and reference-conditioned generators use speaker references from the same split. Zero-shot generators use their public pretrained checkpoints; target-adapted generators are adapted on split-local speaker data. Four evaluation-only generators do not imitate corpus speakers: SuperTonic, ElevenLabs and Typecast use built-in voices, and Tacotron2 is fine-tuned on the single-speaker KSS corpus. Their utterances still carry an evaluation-speaker label in the protocol. Generator adaptation is part of corpus construction and separate from detector training.
 
 All synthesized speech was filtered by character error rate ([Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) large-v2, CER ≤ 15%). Neither class was silence-trimmed or loudness-normalized.
 
@@ -189,7 +189,7 @@ Training SSL-AASIST on KDFC with channel (codec/RIR) augmentation lowers Both K/
 
 <p align="center"><img src="assets/adaptation_bootstrap_ci.png" width="80%" alt="M+K minus M+M EER differences with 95% CIs for each condition, with and without augmentation"></p>
 
-We resample the 28 evaluation speakers with replacement (B = 2,000). Every bona fide trial of a drawn speaker and every spoof that targets that speaker enters the replicate, so the CIs account for within-speaker dependence; they describe evaluation uncertainty for fixed trained models.
+We resample the 28 evaluation speakers with replacement (B = 2,000). Every bona fide and spoof trial labeled with a drawn speaker enters the replicate, so the CIs account for dependence within speaker labels (for the four generators that do not imitate corpus speakers, the label is not the voice); they describe evaluation uncertainty for fixed trained models.
 - M+K − M+M is significant (95% CI excludes zero) in all eight Clean/Codec comparisons (K/U, with and without augmentation).
 - For unseen generators, both RIR intervals include zero. Under Both, only the augmented comparison excludes zero (−0.62 points, 95% CI [−1.20, −0.06]). The paper does not claim an adaptation benefit for RIR-U or Both-U.
 - Over three training seeds, the seed SD is ≤ 0.21 points, and M+K beats M+M in every seed on Clean and Codec ([`results/seed_sweep.md`](results/seed_sweep.md)).
