@@ -244,7 +244,7 @@ Data preparation also needs `ffmpeg` built with `libopus`, `libvorbis`, `libmp3l
 |---|---|
 | Code, configuration files, aggregated results | in this repository |
 | Utterance lists (file names, splits, attack IDs, codec/RIR settings; no transcripts) | planned |
-| Detector weights | planned |
+| Weights of the four Table 4 detectors | [`weights/`](weights/) (see [Pre-trained detectors](#pre-trained-detectors)) |
 | Bona fide, spoofed and codec/RIR-processed audio; transcripts | not released |
 
 The source corpus is available from [AI-Hub](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=542) on individual application. AI-Hub limits access to Korean nationals residing in Korea, and the data may not be shared with others or taken abroad, which includes uploading it to overseas cloud or AI services.
@@ -279,6 +279,26 @@ Protocol rows have the form `<speaker> <utterance_id> - <attack_id|-> <bonafide|
 ## Training and evaluation
 
 All commands run from the repository root and write to `exp_result/` with the layout that [`analysis/`](analysis/) reads (see [Reproducing the analyses](#reproducing-the-analyses)). Each detector is evaluated with its best development-set checkpoint (`weights/best.pth` or `best.pt`), except the equal-budget branches, which use the final checkpoint.
+
+### Pre-trained detectors
+
+[`weights/`](weights/) holds the Table 4 detectors, trained on KDFC Clean. The files contain model parameters only.
+
+| File | Used for |
+|---|---|
+| `RawNet2_best.pth`, `RawGAT-ST_best.pth` | all conditions |
+| `AASIST_best.pth` | Codec, RIR, Both |
+| `AASIST_swa.pth` | Clean |
+| `SSL-AASIST_backend.pth` | all conditions; back-end only, the frozen front-end is loaded from `pretrained/xlsr2_300m.pt` |
+
+```bash
+python main.py --config config/AASIST.conf --eval --eval_set codec --eval_model_weights weights/AASIST_best.pth \
+    --output_dir exp_result/pretrained --experiment_name AASIST
+python main_ssl_kdfc.py --config config/ssl_before_silence_trim.conf --eval --eval_name clean \
+    --model_path weights/SSL-AASIST_backend.pth --output_dir exp_result/pretrained --experiment_name SSL-AASIST
+```
+
+### Training from scratch
 
 **Raw-waveform baselines (Table 4)**
 

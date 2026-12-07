@@ -4,6 +4,7 @@ data/
 pretrained/
 exp_result/
 *.pth
+!/weights/*.pth
 *.pt
 *.flac
 *.wav
