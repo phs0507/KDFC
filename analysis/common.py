@@ -32,7 +32,7 @@ SILENCE_ONLY = RES / "silence_only_fcnn"   # features/ (analysis/silence_only_fc
 SCORE_FILE = "eval_scores_using_best_dev_model.txt"
 TABLE4_MODELS = ("RawNet2", "RawGAT-ST", "AASIST", "SSL-AASIST")
 
-# The paper's evaluation cohort. Set KDFC_EXPECT_COHORT=0 for other subsets (e.g. the public release).
+# The paper's evaluation cohort. Set KDFC_EXPECT_COHORT=0 for other subsets (e.g. a rebuilt set with fewer generators).
 EXPECTED_COHORT = (101897, 7284)
 CHECK_COHORT = os.environ.get("KDFC_EXPECT_COHORT", "1") != "0"
 
