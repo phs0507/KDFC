@@ -784,7 +784,7 @@ For each detector, the threshold is the one at which its development-set FAR and
 <p align="center"><img src="../assets/fixed_threshold_errors.png" width="100%" alt="Bar charts of FRR and known/unseen FAR per condition at the development-set EER threshold"></p>
 
 **Observations.**
-- For the raw-waveform detectors, processing raises FRR far more than FAR (AASIST under Both: FRR 62.1% vs. known-attack FAR 2.8%). This suggests that these detectors treat codec/RIR artifacts as evidence of spoofing. These are rates; spoof trials outnumber bona fide trials 13 to 1.
+- For the raw-waveform detectors, processing raises FRR far more than FAR (AASIST under RIR: FRR 44.0% vs. known-attack FAR 2.7%). This suggests that these detectors treat codec/RIR artifacts as evidence of spoofing. These are rates; spoof trials outnumber bona fide trials 13 to 1.
 - SSL-AASIST behaves differently: under RIR and Both its FAR also rises (K 17.6–19.6%, U 27.4–29.9%).
 - The four conditions contain the same source utterances, so these changes are not due to differences in content.
 
