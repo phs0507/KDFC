@@ -175,7 +175,7 @@ UTMOSv2 needs its own environment (Python 3.10; the UTMOSv2 code at commit `cc27
 | Item | Value |
 |---|---|
 | Trials | 101,897 source IDs present in all four conditions (7,284 bona fide, 94,613 spoof); silence-trim comparison: 101,876 |
-| EER | Threshold sweep over observed scores, higher score = bona fide ([`analysis/common.py`](../analysis/common.py)). The paper tables use the ASVspoof DET scorer ([`evaluation.py`](../evaluation.py)); the two count a trial at the threshold differently, so recomputed values can differ from the paper by 0.01 points. |
+| EER | Threshold sweep over observed scores, higher score = bona fide ([`analysis/common.py`](../analysis/common.py)). The paper tables use the ASVspoof DET scorer ([`evaluation.py`](../evaluation.py)); the two count a trial at the threshold differently, so recomputed values can differ from the paper by 0.01 pp. |
 | Attack-macro K/U | Mean of per-generator EERs over the 6 known / 9 unseen generators, each against all bona fide trials |
 | Checkpoints | Best development-set EER (Tables 4 and 5, M0); final checkpoint after 20 epochs (equal-budget branches). Exception: the AASIST Clean column of Table 4 was scored with the SWA-averaged weights that `main.py` saves at the end of training (`swa.pth`; K/U 0.06/2.11). Scoring `best.pth`, as in the commands above, gives 0.01/1.37. The analyses use the same score files as the paper. |
 | Seeds | 1234 for all runs; 1235 and 1236 for the equal-budget seed sweep |

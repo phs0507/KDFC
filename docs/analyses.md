@@ -4,8 +4,8 @@ Supplementary analyses of the KDFC evaluation set, each followed by a short summ
 is recomputed from score files on the **101,897 common trials** (7,284 bona fide, 94,613 spoof): the source IDs present
 in all four processing conditions. EERs are in %. *K* and *U* are attack-macro EERs: the equal-weight mean of
 per-generator EERs over the 6 known and 9 unseen generators, each generator scored against all bona fide trials.
-K/U refer to exposure in KDFC training. Differences are in percentage points ("points"). Recomputed values can differ
-from the paper tables by 0.01 points because the paper tables use the ASVspoof DET scorer; see
+K/U refer to exposure in KDFC training. Differences are in percentage points (pp). Recomputed values can differ
+from the paper tables by 0.01 pp because the paper tables use the ASVspoof DET scorer; see
 [result provenance](reproduce.md#result-provenance). Scripts are in [`analysis/`](../analysis/) and machine-readable results in
 [`results/`](../results/).
 
@@ -821,7 +821,7 @@ Frozen SSL-AASIST trained on KDFC with codec/RIR augmentation of both classes, c
 | SSL-AASIST | RIR | 29.06 | 29.08 ± 0.21 | 29.62 | 28.75 |
 | SSL-AASIST | Both | 33.33 | 33.33 ± 0.27 | 33.86 | 33.01 |
 
-**Observations.** Subsampling spoofs to 1:1 (200 random draws) changes the mean pooled EER by at most 0.03 points (SD across draws ≤ 0.27). Pooled and attack-macro EER differ mainly because generators differ in difficulty and in score distribution, which pooling weights by trial count.
+**Observations.** Subsampling spoofs to 1:1 (200 random draws) changes the mean pooled EER by at most 0.03 pp (SD across draws ≤ 0.27). Pooled and attack-macro EER differ mainly because generators differ in difficulty and in score distribution, which pooling weights by trial count.
 
 ## 7. Statistical uncertainty
 
@@ -854,7 +854,7 @@ Negative values favour M+K. Each difference compares M+K with M+M trained with t
 <details>
 <summary>Other paired differences</summary>
 
-| Difference (points) | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
+| Difference (pp) | Clean K | Clean U | Codec K | Codec U | RIR K | RIR U | Both K | Both U |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | M+K aug − M+K | +1.23 [+0.54, +1.96]* | +1.75 [+0.68, +2.83]* | −1.18 [−2.01, −0.40]* | +0.07 [−0.90, +1.05] | −3.48 [−4.42, −2.49]* | −0.95 [−1.83, −0.01]* | −5.21 [−6.11, −4.35]* | −1.82 [−2.61, −1.01]* |
 | M+M aug − M+M | −0.09 [−1.00, +0.79] | +0.67 [−0.35, +1.74] | −1.81 [−2.50, −1.13]* | −0.59 [−1.36, +0.25] | −3.75 [−4.90, −2.63]* | −1.10 [−2.16, +0.02] | −4.59 [−5.45, −3.84]* | −1.29 [−2.10, −0.43]* |
@@ -876,10 +876,10 @@ Negative values favour M+K. Each difference compares M+K with M+M trained with t
 | M+K aug | 11.02 ± 0.06 | 17.64 ± 0.11 | 15.94 ± 0.10 | 24.01 ± 0.03 | 34.67 ± 0.07 | 39.72 ± 0.08 | 36.01 ± 0.10 | 40.85 ± 0.07 |
 
 **Observations.**
-- M+K − M+M excludes zero in all eight Clean/Codec × K/U comparisons, with and without augmentation (Clean-K without augmentation: −5.18 [−6.05, −4.36]).
-- For unseen generators, both RIR intervals include zero. Under Both, only the augmented comparison excludes zero (−0.62 points, 95% CI [−1.20, −0.06]). The paper does not claim an adaptation benefit for RIR-U or Both-U.
+- M+K − M+M excludes zero in all eight Clean/Codec × K/U comparisons, with and without augmentation (Clean-K without augmentation: −5.18 pp, 95% CI: [−6.05, −4.36]).
+- For unseen generators, both RIR intervals include zero. Under Both, only the augmented comparison excludes zero (−0.62 pp, 95% CI [−1.20, −0.06]). The paper does not claim an adaptation benefit for RIR-U or Both-U.
 - The SSL-AASIST rows of paper Tables 4 and 5 come from separate training runs (Clean-K 2.00 and 2.71).
-- **Training seeds.** The equal-budget adaptation was repeated with seeds 1235 and 1236 (the paper uses 1234), starting from the same M0. The seed SD is at most 0.21 points, and M+K is better than M+M in every seed on Clean and Codec (K and U), with and without augmentation. Per-seed values: [`results/seed_sweep.md`](../results/seed_sweep.md).
+- **Training seeds.** The equal-budget adaptation was repeated with seeds 1235 and 1236 (the paper uses 1234), starting from the same M0. The seed SD is at most 0.21 pp, and M+K is better than M+M in every seed on Clean and Codec (K and U), with and without augmentation. Per-seed values: [`results/seed_sweep.md`](../results/seed_sweep.md).
 
 ## 8. Silence
 
@@ -909,7 +909,7 @@ Leading-silence-only detector, using the leading-silence feature of Müller et a
 
 **Observations.**
 - After trimming, Clean-K EER is 0.3–1.7% for the raw-waveform detectors and 5.29% for SSL-AASIST (from 2.00%).
-- Clean-U rises by 0.8–8.0 points (e.g., SSL-AASIST 8.29 → 11.67%). Silence is a partial cue, mainly for unseen generators; substantial discriminative information remains after trimming.
+- Clean-U rises by 0.8–8.0 pp (e.g., SSL-AASIST 8.29 → 11.67%). Detectors partially rely on silence cues, mainly for unseen generators, but retain substantial discriminative ability after trimming.
 - Under processing the effect depends on the detector: RawNet2 changes little (Both-K 35.97 → 33.80), RawGAT-ST degrades mainly under Codec (Codec-U 15.95 → 26.39), and SSL-AASIST rises in every condition.
 - [`data_prep/build_silence_trim.py`](../data_prep/build_silence_trim.py) builds the silence-trimmed variant of the dataset.
 
@@ -973,7 +973,7 @@ Per-class distributions for the training and evaluation sets: [`results/signal_s
 | AASIST | 0.06 / 2.11 | 0.23 / 1.35 |
 | SSL-AASIST | 2.00 / 8.29 | 4.08 / 8.49 |
 
-Normalizing the level at test time changes Clean EER by at most 2.1 points; the largest change is SSL-AASIST Clean-K (2.00 → 4.08%).
+Normalizing the level at test time changes Clean EER by at most 2.1 pp; the largest change is SSL-AASIST Clean-K (2.00 → 4.08%).
 
 ## 10. Cross-dataset evaluation on SpeechFake-KO
 
@@ -995,5 +995,5 @@ Cross-dataset evaluation (no SpeechFake data in training) on the Korean subset o
 **Observations.**
 - **Single-source training.** The KDFC-only detector has the lowest SpeechFake-KO EER among the single-source detectors (25.6%; ASVspoof 5 31.2%, MLAAD subset 54.8%, ASVspoof 2019 LA 70.1%). This is one external corpus and does not establish general cross-corpus superiority (paper Sec. 4).
 - **Spoof class.** Against KDFC bona fide speech, SpeechFake-KO spoofs give 1.7–12.6% EER for the KDFC- and MLAAD-based detectors.
-- **Bona fide class.** Replacing CV bona fide speech with KDFC bona fide speech reduces the KDFC-only detector's EER from 25.6% to 1.7%. At each detector's KDFC Clean EER threshold, 62–95% of CV bona fide speech is rejected, including by M0, which never saw KDFC (94.9%). CV bona fide speech is therefore the main source of the remaining errors for all training sources. The EER columns and the FRR column are different metrics and do not add up.
+- **Bona fide class.** Replacing CV bona fide speech with KDFC bona fide speech reduces the KDFC-only detector's EER from 25.6% to 1.7%. At each detector's KDFC Clean EER threshold, 62–95% of CV bona fide speech is rejected, including by M0, which never saw KDFC (94.9%). This suggests that CV bona fide speech is a major contributor to the remaining errors for all training sources. The EER columns and the FRR column are different metrics and do not add up.
 - **Equal-budget adaptation.** Without augmentation, M+K had a higher SpeechFake-KO EER than M+M (52.7% vs. 45.2%) and rejected more CV bona fide speech at the respective KDFC thresholds (93.8% vs. 89.6%), while its EER against KDFC bona fide speech was lower (9.8% vs. 12.6%). With matched channel augmentation, M+K had the lower SpeechFake-KO EER (41.4% vs. 43.0%). The paper states the single bona fide corpus as a limitation (Sec. 4).

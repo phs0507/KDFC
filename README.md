@@ -118,7 +118,7 @@ The evaluation sets contain 102,128 (Clean), 101,897 (Codec), 102,128 (RIR) and 
 
 ## Main results
 
-The tables below are the paper tables: attack-macro EER (%) on the common trials. Values recomputed from score files in [`docs/analyses.md`](docs/analyses.md) can differ by 0.01 points because the analysis scripts and the paper tables count a trial at the EER threshold differently (see [result provenance](docs/reproduce.md#result-provenance)).
+The tables below are the paper tables: attack-macro EER (%) on the common trials. Values recomputed from score files in [`docs/analyses.md`](docs/analyses.md) can differ by 0.01 pp because the analysis scripts and the paper tables count a trial at the EER threshold differently (see [result provenance](docs/reproduce.md#result-provenance)).
 
 **In-domain robustness (paper Table 4).** All models are trained on KDFC Clean.
 
@@ -158,11 +158,10 @@ Bold marks the better of M+M and M+K within each augmentation setting. Confidenc
 
 Full tables and figures are in [`docs/analyses.md`](docs/analyses.md).
 
-- **Where detectors fail.** Speex, EnCodec and AMR-WB are the hardest codecs for the raw-waveform detectors; for the same detectors, measured RIRs give 26.7–33.9% EER even in the lowest wet range, against 4.6–6.1% for simulated RIRs. Unseen FreeVC and CosyVoice are among the four hardest generators in every condition ([§1–4](docs/analyses.md#1-per-generator-eer)).
-- **Fixed threshold.** For the raw-waveform detectors, processing raises false rejections far more than false acceptances (AASIST, Both: FRR 62.1% vs. known-attack FAR 2.8%) ([§5](docs/analyses.md#5-errors-at-a-fixed-threshold)).
-- **Uncertainty.** With a speaker-cluster bootstrap, M+K − M+M is significant in all eight Clean/Codec comparisons; for unseen generators under RIR it is not ([§7](docs/analyses.md#7-statistical-uncertainty)).
-- **Shortcut cues.** Silence is a partial cue: after silence trimming, Clean-K EER is 0.3–1.7% for the raw-waveform detectors and 5.29% for SSL-AASIST (from 2.00%). Loudness normalization changes Clean EER by at most 2.1 points ([§8](docs/analyses.md#8-silence), [§9](docs/analyses.md#9-signal-statistics-and-perceptual-quality)).
-- **SpeechFake-KO.** The KDFC-only detector has the lowest EER among single-source detectors (25.6%); most remaining errors come from rejected Common Voice bona fide speech. This is one external corpus and does not establish general cross-corpus superiority ([§10](docs/analyses.md#10-cross-dataset-evaluation-on-speechfake-ko)).
+- **Out-of-corpus generalization.** On SpeechFake-KO, the KDFC-only detector has the lowest EER among single-source detectors (25.6%). Class-wise substitution with KDFC data suggests that Common Voice bona fide speech is a major contributor to the remaining errors. This is one external corpus and does not establish general cross-corpus superiority ([§10](docs/analyses.md#10-cross-dataset-evaluation-on-speechfake-ko)).
+- **Statistical reliability.** With a speaker-cluster bootstrap, M+K − M+M is significant in all eight Clean/Codec comparisons, e.g., Clean-K: −5.18 pp (95% CI: [−6.1, −4.4]); for unseen generators under RIR it is not ([§7](docs/analyses.md#7-statistical-uncertainty)).
+- **Fine-grained analysis.** For the raw-waveform detectors, codec-induced degradation is mainly attributable to Speex, EnCodec, and AMR-WB, and measured RIRs give 26.7–33.9% EER even in the lowest wet range, against 4.6–6.1% for simulated RIRs. Unseen FreeVC and CosyVoice are among the four hardest generators in every condition ([§1–4](docs/analyses.md#1-per-generator-eer)). At a fixed threshold, processing raises the raw-waveform detectors' false rejections far more than false acceptances (AASIST, Both: FRR 62.1% vs. known-attack FAR 2.8%) ([§5](docs/analyses.md#5-errors-at-a-fixed-threshold)).
+- **Shortcut cues.** Detectors partially rely on silence cues but retain substantial discriminative ability after trimming: Clean-K EER is 0.3–1.7% for the raw-waveform detectors and 5.29% for SSL-AASIST (from 2.00%). Loudness normalization changes Clean EER by at most 2.1 pp ([§8](docs/analyses.md#8-silence), [§9](docs/analyses.md#9-signal-statistics-and-perceptual-quality)).
 
 ---
 
